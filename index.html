@@ -2133,7 +2133,7 @@ body.auth-locked #appMain { display: none; }
             return reloadAll();
           }
           var d = r2.data;
-          $("joinInfo").innerHTML = '🎥 <b>' + escapeHtml(fmtDateKst(d.slot_date)) + ' ' + hmOf(d.start_time) + ' ~ ' +
+          $("joinInfo").innerHTML = '🎥 <b>' + escapeHtml(fmtDateKst(d.slot_date)) + ' ' + hmTime(d.start_time) + ' ~ ' +
             hmOf(Date.parse(d.start_time ? (String(d.slot_date) + "T" + String(d.start_time).slice(0, 5) + ":00+09:00") : "") + (d.duration_min || 30) * 60000) +
             ' KST</b><br>입장 가능: ' + escapeHtml(fmtKst(d.join_opens_at)) + ' ~ ' + escapeHtml(fmtKst(d.join_closes_at)) + ' KST';
           $("joinUrlBox").textContent = d.zoom_url;
