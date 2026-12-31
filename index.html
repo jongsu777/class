@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>강의실 보드 · class.jskim.kr</title>
-<meta name="description" content="jskim.kr 줌 강의실 운영 보드 — 30분 수업 슬롯 열기 · 예약 · 입장 (승인된 강의보드 회원 전용)">
+<meta name="description" content="jskim.kr 화상 강의실 운영 보드 — 30분 수업 슬롯 열기 · 예약 · 입장 (승인된 강의보드 회원 전용)">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="강의실 보드">
 <meta property="og:title" content="🏫 강의실 보드 · class.jskim.kr">
-<meta property="og:description" content="jskim.kr 줌 강의실 운영 보드 — 30분 슬롯 열기 · 예약 · 입장">
+<meta property="og:description" content="jskim.kr 화상 강의실 운영 보드 — 30분 슬롯 열기 · 예약 · 입장">
 <meta property="og:url" content="https://class.jskim.kr/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='32' font-weight='800' text-anchor='middle' fill='%23fff'%3E%F0%9F%8F%AB%3C/text%3E%3C/svg%3E">
@@ -698,7 +698,7 @@ body.auth-locked #appMain { display: none; }
   <nav class="main-menu" id="mainMenu" role="tablist" aria-label="주요 메뉴">
     <button type="button" class="mm-tab active" data-menu="slots" role="tab" aria-selected="true" aria-controls="viewSlots" id="tabSlots">📅 수업 예약</button>
     <button type="button" class="mm-tab" data-menu="mine" role="tab" aria-selected="false" aria-controls="viewMine" id="tabMine">🗓️ 내 일정</button>
-    <button type="button" class="mm-tab" data-menu="host" role="tab" aria-selected="false" aria-controls="viewHost" id="tabHost">🕒 시간 열기 / 내 Zoom</button>
+    <button type="button" class="mm-tab" data-menu="host" role="tab" aria-selected="false" aria-controls="viewHost" id="tabHost">🕒 시간 열기</button>
     <button type="button" class="mm-tab" data-menu="admin" role="tab" aria-selected="false" aria-controls="viewAdmin" id="tabAdmin" hidden>🛠️ 관리자</button>
   </nav>
 </header>
@@ -732,7 +732,7 @@ body.auth-locked #appMain { display: none; }
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🗓️ 내 일정</b></nav>
       <h2 class="ph-title">🗓️ 내 일정 (호스트 · 게스트)</h2>
-      <p class="ph-sub">내가 <b>호스트</b>로 열어 둔 슬롯에 들어온 예약과 내가 <b>게스트</b>로 신청한 예약을 한곳에서 봅니다. 확정된 예약은 <b>시작 10분 전 ~ 종료 후 10분</b> 사이에 <b>🎥 입장</b>을 누르면 Zoom 링크가 열립니다.</p>
+      <p class="ph-sub">내가 <b>호스트</b>로 열어 둔 슬롯에 들어온 예약과 내가 <b>게스트</b>로 신청한 예약을 한곳에서 봅니다. 확정된 예약은 <b>시작 10분 전 ~ 종료 후 10분</b> 사이에 <b>🎥 입장</b>을 누르면 그 수업 전용 화상 수업실이 열립니다. 앱 설치 없이 브라우저에서 바로 열립니다.</p>
     </section>
 
     <section class="panel" aria-label="내 예약">
@@ -749,32 +749,30 @@ body.auth-locked #appMain { display: none; }
     </section>
   </div>
 
-  <!-- ===== 🕒 시간 열기 / 내 Zoom ===== -->
+  <!-- ===== 🕒 시간 열기 ===== -->
   <div class="view-pane" id="viewHost" role="tabpanel" aria-labelledby="tabHost" hidden>
     <section class="page-header ph-hero" aria-label="페이지 안내">
-      <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🕒 시간 열기 / 내 Zoom</b></nav>
-      <h2 class="ph-title">🕒 시간 열기 / 내 Zoom</h2>
-      <p class="ph-sub">수업을 열려면 <b>표시 이름</b>과 <b>Zoom 개인 회의실 링크</b>를 먼저 프로필에 저장해야 합니다. 링크는 예약이 확정되고 <b>입장 가능 시간</b> 안에 당사자만 받아 갑니다. Zoom 설정에서 <b>대기실(Waiting Room) ON</b>을 권장합니다.</p>
+      <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🕒 시간 열기</b></nav>
+      <h2 class="ph-title">🕒 시간 열기</h2>
+      <p class="ph-sub">수업을 열려면 날짜와 시각만 고르면 됩니다. <b>표시 이름</b>은 비워 두어도 이메일 앞자리로 자동 설정됩니다. 화상 수업실은 따로 등록할 필요 없이 <b>[🎥 입장]</b>을 누를 때 그 수업 전용으로 자동으로 만들어지고, 끝나면 자동으로 사라집니다.</p>
     </section>
 
-    <section class="panel" aria-label="내 프로필과 Zoom 링크">
+    <section class="panel" aria-label="내 프로필">
       <div class="panel-head">
         <div class="panel-title-wrap">
-          <h3 class="panel-title">👤 내 프로필 · Zoom 링크</h3>
+          <h3 class="panel-title">👤 내 프로필</h3>
           <div class="panel-summary" id="profileSummary">불러오는 중…</div>
         </div>
       </div>
-      <div class="notice n-warn" id="zoomGuide">🔒 <b>대기실(Waiting Room) ON 필수 권장</b> — Zoom 웹 설정(Zoom → 설정 → 회의 → 대기실)에서 대기실을 켜 두세요. 게스트는 호스트가 입장을 허용할 때까지 대기실에 머물며, Zoom 링크는 입장 창 안에서만 보입니다.</div>
       <form id="profileForm" class="form" novalidate>
         <div class="field-row">
-          <label class="field"><span>표시 이름 (필수 · 최대 60자)</span><input id="pfName" type="text" maxlength="60" autocomplete="nickname" placeholder="예: 김종수"></label>
-          <label class="field"><span>Zoom 개인 회의실 링크 (시간 열 때 필요)</span><input id="pfZoom" type="url" maxlength="500" inputmode="url" autocomplete="off" placeholder="https://us05web.zoom.us/j/1234567890"></label>
+          <label class="field"><span>표시 이름 (선택 · 최대 60자 · 비워 두면 이메일 앞자리)</span><input id="pfName" type="text" maxlength="60" autocomplete="nickname" placeholder="예: 김종수"></label>
         </div>
         <label class="field"><span>소개 (선택 · 최대 300자)</span><textarea id="pfBio" rows="2" maxlength="300" placeholder="수업 소개 한 줄"></textarea></label>
         <div class="form-msg" id="profileMsg" role="status"></div>
         <div class="setting-row">
           <button type="submit" class="btn primary" id="btnSaveProfile">프로필 저장</button>
-          <span class="field-hint">Zoom 링크 형식: <code>https://&lt;호스트&gt;.zoom.us/...</code> · 저장된 링크는 다른 회원에게 직접 보이지 않습니다.</span>
+          <span class="field-hint">표시 이름은 예약 상대에게 보입니다. 화상 수업실 링크는 등록하지 않아도 입장할 때 자동으로 만들어집니다.</span>
         </div>
       </form>
     </section>
@@ -795,7 +793,7 @@ body.auth-locked #appMain { display: none; }
         <div class="form-msg" id="slotMsg" role="status"></div>
         <div class="setting-row">
           <button type="submit" class="btn primary" id="btnOpenSlot">시간 열기</button>
-          <span class="field-hint">같은 시간대에 겹치는 슬롯은 열 수 없습니다.</span>
+          <span class="field-hint">같은 시간대에 겹치는 슬롯은 열 수 없습니다. 표시 이름을 저장하지 않아도 이메일 앞자리로 바로 열립니다.</span>
         </div>
       </form>
     </section>
@@ -900,7 +898,7 @@ body.auth-locked #appMain { display: none; }
 <section id="authGate" class="gate" hidden aria-label="접근 안내">
   <div class="gate-ico" aria-hidden="true">🏫</div>
   <h2 class="gate-title">강의실 보드 · class.jskim.kr</h2>
-  <p class="gate-desc">승인된 강의보드 회원이 30분 줌 수업 슬롯을 열고<br>예약·입장하는 보드입니다.<br>로그인 후 이용할 수 있습니다.</p>
+  <p class="gate-desc">승인된 강의보드 회원이 30분 화상 수업 슬롯을 열고<br>예약·입장하는 보드입니다.<br>로그인 후 이용할 수 있습니다.</p>
   <button type="button" class="gate-btn" id="gateLoginBtn">로그인 / 회원가입</button>
   <div class="gate-note" id="gateNote" hidden></div>
   <div class="gate-foot">jskim.kr 통합 회원 계정 · 회원가입 시 가입 경로 <b>class</b> 로 신청됩니다.</div>
@@ -952,7 +950,7 @@ body.auth-locked #appMain { display: none; }
   </div>
 </div>
 
-<!-- 입장 (Zoom 링크) 모달 -->
+<!-- 입장 (전용 화상 수업실) 모달 -->
 <div class="modal" id="joinModal" hidden role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
   <div class="modal-card narrow">
     <div class="modal-head">
@@ -961,10 +959,11 @@ body.auth-locked #appMain { display: none; }
     </div>
     <div class="notice n-ok" id="joinInfo"></div>
     <div class="notice" id="joinUrlBox" style="overflow-wrap:anywhere"></div>
+    <div class="field-hint" id="joinHint" style="margin-top:8px">🌐 <b>브라우저에서 바로 열립니다 · 앱 설치 없음</b> — 아래 버튼을 누르면 이 수업 전용 수업실이 새 창에서 열립니다.</div>
     <div class="modal-foot">
       <span class="spacer"></span>
       <button type="button" class="btn ghost" data-close="joinModal">닫기</button>
-      <a class="btn primary" id="joinOpenLink" href="#" target="_blank" rel="noopener noreferrer">Zoom 열기 ↗</a>
+      <a class="btn primary" id="joinOpenLink" href="#" target="_blank" rel="noopener noreferrer">수업실 열기 ↗</a>
     </div>
   </div>
 </div>
@@ -991,14 +990,12 @@ body.auth-locked #appMain { display: none; }
   var REFRESH_INTERVAL_MS = 25 * 60 * 1000;
   var STALE_MS = 15 * 60 * 1000;
   var EXP_MARGIN_MS = 10 * 60 * 1000;
-  var ZOOM_RE = /^https:\/\/([a-z0-9-]+\.)*zoom\.us\/[^\s]+$/i;
+  var JOIN_FN_URL = SB_URL + "/functions/v1/class-join-room";
   var DEFAULT_SETTINGS = {
     id: 1, auto_approve_bookings: false, slot_minutes: 30,
     join_open_before_min: 10, noshow_after_min: 10, auto_end_after_min: 10
   };
   var ERR_MAP = {
-    invalid_zoom_url: "Zoom 링크는 https://...zoom.us/... 형식의 개인 회의실 링크만 등록할 수 있습니다.",
-    zoom_url_required: "시간을 열기 전에 먼저 Zoom 개인 회의실 링크(대기실 ON)를 프로필에 등록해 주세요.",
     display_name_required: "시간을 열기 전에 먼저 표시 이름을 프로필에 저장해 주세요.",
     display_name_too_long: "표시 이름은 60자 이하로 입력해 주세요.",
     bio_too_long: "소개는 300자 이하로 입력해 주세요.",
@@ -1017,7 +1014,14 @@ body.auth-locked #appMain { display: none; }
     join_too_early: "수업 시작 전 입장 가능 시간이 아닙니다. 입장 가능 시각을 확인해 주세요.",
     join_window_closed: "입장 가능 시간이 지났습니다.",
     already_ended: "이미 종료된 수업입니다.",
-    zoom_url_missing: "호스트가 Zoom 링크를 등록하지 않았습니다.",
+    daily_not_configured: "영상 수업실 서버 설정(DAILY_API_KEY)이 아직 완료되지 않았습니다. 관리자에게 알려 주세요.",
+    daily_error: "영상 수업실을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    daily_token_failed: "입장 토큰을 발급하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    invalid_booking_id: "예약 번호가 올바르지 않습니다. 새로고침 후 다시 시도해 주세요.",
+    invalid_request: "요청 형식이 올바르지 않습니다. 새로고침 후 다시 시도해 주세요.",
+    invalid_booking_time: "예약 시간 정보를 읽지 못했습니다. 관리자에게 알려 주세요.",
+    internal_error: "일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
+    network_error: "네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
     admin_only: "관리자만 할 수 있는 작업입니다.",
     forbidden: "권한이 없습니다.",
     class_member_only: "승인된 강의보드 회원만 이용할 수 있습니다.",
@@ -1315,7 +1319,7 @@ body.auth-locked #appMain { display: none; }
       html =
         '<div class="gate-ico" aria-hidden="true">🏫</div>' +
         '<h2 class="gate-title">강의실 보드 · class.jskim.kr</h2>' +
-        '<p class="gate-desc">승인된 강의보드 회원이 30분 줌 수업 슬롯을 열고<br>예약·입장하는 보드입니다.<br>로그인 후 이용할 수 있습니다.</p>' +
+        '<p class="gate-desc">승인된 강의보드 회원이 30분 화상 수업 슬롯을 열고<br>예약·입장하는 보드입니다.<br>로그인 후 이용할 수 있습니다.</p>' +
         '<button type="button" class="gate-btn" id="gateLoginBtn">로그인 / 회원가입</button>' +
         (note ? '<div class="gate-note">' + escapeHtml(note) + '</div>' : '') +
         '<div class="gate-foot">jskim.kr 통합 회원 계정 · 회원가입 시 가입 경로 <b>class</b> 로 신청됩니다.</div>';
@@ -1534,7 +1538,7 @@ body.auth-locked #appMain { display: none; }
     sum.innerHTML = "예약 가능 <b>" + slots.length + "</b>개 · 향후 14일 · " +
       (STATE.settings.auto_approve_bookings ? "자동 승인 <b>ON</b> (신청 즉시 확정)" : "관리자 승인 후 확정");
     if (!slots.length) {
-      list.innerHTML = '<div class="empty">지금 열려 있는 예약 가능한 슬롯이 없습니다.<br>🕒 <b>시간 열기 / 내 Zoom</b> 탭에서 본인이 30분 슬롯을 열어 보세요.</div>';
+      list.innerHTML = '<div class="empty">지금 열려 있는 예약 가능한 슬롯이 없습니다.<br>🕒 <b>시간 열기</b> 탭에서 본인이 30분 슬롯을 열어 보세요.</div>';
       return;
     }
     var html = "";
@@ -1637,7 +1641,7 @@ body.auth-locked #appMain { display: none; }
     );
   }
 
-  /* ================= 렌더: 시간 열기 / 내 Zoom ================= */
+  /* ================= 렌더: 시간 열기 ================= */
   function fillSlotTimeOptions() {
     var sel = $("slotTime");
     if (!sel) return;
@@ -1658,15 +1662,14 @@ body.auth-locked #appMain { display: none; }
     var p = STATE.profile;
     var sum = $("profileSummary");
     if (sum) {
-      sum.innerHTML = p && (p.display_name || p.zoom_url)
-        ? '표시 이름 <b>' + escapeHtml(p.display_name || "—") + '</b> · Zoom ' + (p.has_zoom_url || p.zoom_url ? '<b>등록됨 ✅</b>' : '<b>미등록 ⚠️</b>')
-        : '프로필이 아직 없습니다. 표시 이름과 Zoom 링크를 저장해 주세요.';
+      sum.innerHTML = p && p.display_name
+        ? '표시 이름 <b>' + escapeHtml(p.display_name) + '</b>'
+        : '표시 이름 미등록 — 비워 두고 <b>시간 열기</b>를 누르면 이메일 앞자리로 자동 설정됩니다.';
     }
     // 폼 값은 사용자가 편집 중이 아닐 때만 채운다
     var f = $("profileForm");
     if (f && !f.contains(document.activeElement)) {
       $("pfName").value = (p && p.display_name) || "";
-      $("pfZoom").value = (p && p.zoom_url) || "";
       $("pfBio").value = (p && p.bio) || "";
     }
     var ss = $("slotMinutesSummary");
@@ -2123,25 +2126,53 @@ body.auth-locked #appMain { display: none; }
       setMsg($("bookMsg"), "err", "네트워크 오류가 발생했습니다.");
     });
   }
+  function joinErrText(d, status) {
+    if (d && typeof d.message === "string" && d.message) return d.message;
+    if (d && d.error && ERR_MAP[d.error]) return ERR_MAP[d.error];
+    if (d && d.error) return String(d.error);
+    if (d) { var t = rpcErrText(d, status); if (t) return t; }
+    return "입장에 실패했습니다. (HTTP " + status + ")";
+  }
+  // [🎥 입장] → Edge Function class-join-room (Daily.co 임시 방 + 당사자 전용 토큰)
+  function callJoinRoom(bookingId, retried) {
+    var s = currentSession();
+    var token = (s && s.access_token) || "";
+    if (!token) return Promise.resolve({ ok: false, status: 401, data: { error: "not_authenticated", message: ERR_MAP.not_authenticated } });
+    return fetch(JOIN_FN_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": SB_KEY, "Authorization": "Bearer " + token },
+      body: JSON.stringify({ booking_id: Number(bookingId) })
+    }).then(function (res) {
+      if (res.status === 401 && !retried && s && s.refresh_token) {
+        return refreshSession().then(function (r) {
+          if (r && r.access_token) return callJoinRoom(bookingId, true);
+          return res.json().catch(function () { return null; }).then(function (d) { return { ok: false, status: res.status, data: d }; });
+        });
+      }
+      return res.json().catch(function () { return null; }).then(function (d) { return { ok: res.ok, status: res.status, data: d }; });
+    }).catch(function () {
+      return { ok: false, status: 0, data: { error: "network_error", message: ERR_MAP.network_error } };
+    });
+  }
   function doJoin(id, btn) {
     return withBusy(btn, function () {
-      return apiRpc("mark_booking_joined", { p_booking_id: Number(id) }).then(function (r) {
-        if (!r.ok) { toast("⚠️ " + rpcErrText(r.data, r.status)); return reloadAll(); }
-        return apiRpc("get_booking_join_url", { p_booking_id: Number(id) }).then(function (r2) {
-          if (!r2.ok || !r2.data || !r2.data.zoom_url) {
-            toast("⚠️ " + rpcErrText(r2.data, r2.status));
-            return reloadAll();
-          }
-          var d = r2.data;
-          $("joinInfo").innerHTML = '🎥 <b>' + escapeHtml(fmtDateKst(d.slot_date)) + ' ' + hmTime(d.start_time) + ' ~ ' +
-            hmOf(Date.parse(d.start_time ? (String(d.slot_date) + "T" + String(d.start_time).slice(0, 5) + ":00+09:00") : "") + (d.duration_min || 30) * 60000) +
-            ' KST</b><br>입장 가능: ' + escapeHtml(fmtKst(d.join_opens_at)) + ' ~ ' + escapeHtml(fmtKst(d.join_closes_at)) + ' KST';
-          $("joinUrlBox").textContent = d.zoom_url;
-          var a = $("joinOpenLink");
-          a.href = d.zoom_url;
-          $("joinModal").hidden = false;
+      return callJoinRoom(id, false).then(function (r) {
+        if (!r.ok || !r.data || !r.data.room_url) {
+          toast("⚠️ " + joinErrText(r.data, r.status));
           return reloadAll();
-        });
+        }
+        var d = r.data;
+        var st = slotStartMs(d.slot_date, d.start_time);
+        var dur = d.duration_min || 30;
+        $("joinInfo").innerHTML = '🎥 <b>' + escapeHtml(fmtDateKst(d.slot_date)) + ' ' + hmTime(d.start_time) + ' ~ ' +
+          hmOf(st + dur * 60000) + ' KST</b> · ' + (d.role === "host" ? "🎤 호스트" : "🙋 게스트") +
+          '<br>전용 수업실이 준비되었습니다 · 유효 시간 ' + escapeHtml(fmtKst(d.expires_at)) + '까지 (KST)';
+        // 표시는 토큰 없는 기본 주소만, 링크(href)에는 이 수업 전용 토큰이 붙은 주소
+        $("joinUrlBox").textContent = String(d.room_url).split("?")[0];
+        var a = $("joinOpenLink");
+        a.href = d.room_url;
+        $("joinModal").hidden = false;
+        return reloadAll();
       });
     });
   }
@@ -2173,6 +2204,25 @@ body.auth-locked #appMain { display: none; }
         toast("승인 완료 — " + (m.email || "") + " (강의보드 권한 부여)");
         return loadAdminMembers().then(function () { renderAdmin(); });
       });
+    });
+  }
+  // 슬롯을 열기 전에 프로필 입력칸(표시 이름 · 소개)에 바뀐 값이 있으면 먼저 저장한다.
+  // (둘 다 비어 있고 기존 프로필도 없으면 건너뛴다 — 서버 open_class_slot 이 이메일 앞자리로 자동 저장)
+  function ensureProfileSaved() {
+    var name = $("pfName").value.trim();
+    var bio = $("pfBio").value.trim();
+    var p = STATE.profile;
+    var curName = (p && p.display_name) || "";
+    var curBio = (p && p.bio) || "";
+    if (name.length > 60) return Promise.resolve({ ok: false, status: 400, data: { message: "표시 이름은 60자 이하입니다." } });
+    if (bio.length > 300) return Promise.resolve({ ok: false, status: 400, data: { message: "소개는 300자 이하입니다." } });
+    if (name === curName && bio === curBio) return Promise.resolve({ ok: true, skipped: true });
+    if (!name && !bio) return Promise.resolve({ ok: true, skipped: true });
+    return apiRpc("save_class_profile", { p_display_name: name || null, p_zoom_url: null, p_bio: bio || null }).then(function (r) {
+      if (r.ok && r.data) STATE.profile = r.data;
+      return r;
+    }, function () {
+      return { ok: false, status: 0, data: { message: "네트워크 오류가 발생했습니다." } };
     });
   }
 
@@ -2318,22 +2368,17 @@ body.auth-locked #appMain { display: none; }
       }
     });
 
-    // 프로필 저장
+    // 프로필 저장 (v2: 표시 이름 + 소개만 — Zoom 링크 입력 없음, p_zoom_url 은 항상 null 로 비운다)
     $("profileForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var name = $("pfName").value.trim();
-      var zoom = $("pfZoom").value.trim();
       var bio = $("pfBio").value.trim();
       if (name.length > 60) { setMsg($("profileMsg"), "err", "표시 이름은 60자 이하입니다."); return; }
       if (bio.length > 300) { setMsg($("profileMsg"), "err", "소개는 300자 이하입니다."); return; }
-      if (zoom && !ZOOM_RE.test(zoom)) {
-        setMsg($("profileMsg"), "err", "Zoom 링크는 https://<호스트>.zoom.us/... 형식의 개인 회의실 링크만 등록할 수 있습니다.");
-        return;
-      }
       var btn = $("btnSaveProfile");
       btn.disabled = true;
       setMsg($("profileMsg"), "", "저장 중...");
-      apiRpc("save_class_profile", { p_display_name: name || null, p_zoom_url: zoom || null, p_bio: bio || null }).then(function (r) {
+      apiRpc("save_class_profile", { p_display_name: name || null, p_zoom_url: null, p_bio: bio || null }).then(function (r) {
         btn.disabled = false;
         if (!r.ok) { setMsg($("profileMsg"), "err", rpcErrText(r.data, r.status)); return; }
         STATE.profile = r.data;
@@ -2346,37 +2391,36 @@ body.auth-locked #appMain { display: none; }
       });
     });
 
-    // 슬롯 열기
+    // 슬롯 열기 (v2: 표시 이름이 비어 있어도 그대로 열린다 — 서버가 이메일 앞자리로 자동 저장)
     $("openSlotForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var date = $("slotDate").value;
       var time = $("slotTime").value;
       var note = $("slotNote").value.trim();
       if (!date || !time) { setMsg($("slotMsg"), "err", "날짜와 시작 시각을 선택해 주세요."); return; }
-      var p = STATE.profile;
-      if (!p || !p.display_name) {
-        setMsg($("slotMsg"), "err", "시간을 열기 전에 먼저 표시 이름을 프로필에 저장해 주세요.");
-        try { $("pfName").focus(); } catch (err) {}
-        return;
-      }
-      if (!(p.has_zoom_url || p.zoom_url)) {
-        setMsg($("slotMsg"), "err", "시간을 열기 전에 먼저 Zoom 개인 회의실 링크(대기실 ON)를 프로필에 등록해 주세요.");
-        try { $("pfZoom").focus(); } catch (err) {}
-        return;
-      }
       var btn = $("btnOpenSlot");
       btn.disabled = true;
       setMsg($("slotMsg"), "", "여는 중...");
-      apiRpc("open_class_slot", { p_slot_date: date, p_start_time: time, p_note: note || null }).then(function (r) {
-        btn.disabled = false;
-        if (!r.ok) { setMsg($("slotMsg"), "err", rpcErrText(r.data, r.status)); return; }
-        setMsg($("slotMsg"), "ok", "슬롯을 열었습니다 — " + fmtDateKst(date) + " " + time + " KST");
-        toast("슬롯을 열었습니다.");
-        $("slotNote").value = "";
-        reloadAll();
-      }).catch(function () {
-        btn.disabled = false;
-        setMsg($("slotMsg"), "err", "네트워크 오류가 발생했습니다.");
+      ensureProfileSaved().then(function (pr) {
+        if (!pr.ok) {
+          btn.disabled = false;
+          setMsg($("slotMsg"), "err", rpcErrText(pr.data, pr.status));
+          return null;
+        }
+        return apiRpc("open_class_slot", { p_slot_date: date, p_start_time: time, p_note: note || null }).then(function (r) {
+          btn.disabled = false;
+          if (!r.ok) { setMsg($("slotMsg"), "err", rpcErrText(r.data, r.status)); return; }
+          var autoTxt = (r.data && r.data.display_name_auto)
+            ? " · 표시 이름이 없어 이메일 앞자리로 자동 설정되었습니다 (" + (r.data.display_name || "") + ")"
+            : "";
+          setMsg($("slotMsg"), "ok", "슬롯을 열었습니다 — " + fmtDateKst(date) + " " + time + " KST" + autoTxt);
+          toast("슬롯을 열었습니다.");
+          $("slotNote").value = "";
+          reloadAll();
+        }).catch(function () {
+          btn.disabled = false;
+          setMsg($("slotMsg"), "err", "네트워크 오류가 발생했습니다.");
+        });
       });
     });
 
