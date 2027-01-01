@@ -2141,8 +2141,8 @@ body.auth-locked #appMain { display: none; }
     }
     var times = "";
     if (b.host_joined_at || b.guest_joined_at || b.ended_at) {
-      times = '<div class="bk-times">입장: 호스트 ' + (b.host_joined_at ? fmtKst(b.host_joined_at) : "—") +
-        ' · 게스트 ' + (b.guest_joined_at ? fmtKst(b.guest_joined_at) : "—") +
+      times = '<div class="bk-times">입장: 👨‍🏫 강사 ' + (b.host_joined_at ? fmtKst(b.host_joined_at) : "—") +
+        ' · 👨‍🎓 학생 ' + (b.guest_joined_at ? fmtKst(b.guest_joined_at) : "—") +
         (b.ended_at ? ' · 종료 ' + fmtKst(b.ended_at) : "") + '</div>';
     }
     return (
@@ -2347,10 +2347,10 @@ body.auth-locked #appMain { display: none; }
               '<div class="bk-badges">' + (isClosed ? statusBadge(b) : '<span class="badge stg-' + attr(stg.key) + '">' + stg.emoji + ' ' + escapeHtml(stg.label) + '</span>') + '</div>' +
             '</div>' +
             '<div class="bk-title">📝 ' + escapeHtml(classTitleOf(b)) + '</div>' +
-            '<div class="bk-meta">' + (b.host_id === b.guest_id ? '신청자: <b>' + escapeHtml(profileName(b.guest_id)) + '</b>' : '호스트 <b>' + escapeHtml(profileName(b.host_id)) + '</b> · 게스트 <b>' + escapeHtml(profileName(b.guest_id)) + '</b>') +
+            '<div class="bk-meta">' + (b.host_id === b.guest_id ? '신청자: <b>' + escapeHtml(profileName(b.guest_id)) + '</b>' : '강사 <b>' + escapeHtml(profileName(b.host_id)) + '</b> · 학생 <b>' + escapeHtml(profileName(b.guest_id)) + '</b>') +
               (b.teacher_id ? ' · 👨‍🏫 담당 선생님: <b>' + escapeHtml(teacherName(b.teacher_id)) + '</b>' : '') + '</div>' +
-            '<div class="bk-times">입장: 호스트 ' + (b.host_joined_at ? fmtKst(b.host_joined_at) : "—") +
-              ' · 게스트 ' + (b.guest_joined_at ? fmtKst(b.guest_joined_at) : "—") +
+            '<div class="bk-times">입장: 👨‍🏫 강사 ' + (b.host_joined_at ? fmtKst(b.host_joined_at) : "—") +
+              ' · 👨‍🎓 학생 ' + (b.guest_joined_at ? fmtKst(b.guest_joined_at) : "—") +
               (b.ended_at ? ' · 종료 ' + fmtKst(b.ended_at) : "") + '</div>' +
             actions +
           '</div>'
