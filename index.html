@@ -1942,7 +1942,7 @@ body.auth-locked #appMain { display: none; }
     var cntConf = active.filter(function (b) { return b.status === "confirmed"; }).length;
     var todayActive = active.filter(function (b) { return b.slot_date === today; }).length;
     sum.innerHTML = "선택한 날짜 <b>" + escapeHtml(fmtDateKst(sel)) + "</b> · 오늘 수업 <b>" + todayActive + "</b>건 · 진행 중 <b>" + active.length + "</b>건 (승인 대기 " + cntReq + " · 확정 " + cntConf + ")";
-    var onSel = active.filter(function (b) { return b.slot_date === sel; }).concat(closed.filter(function (b) { return b.slot_date === sel; }));
+    var onSel = active.filter(function (b) { return b.slot_date === sel; }).concat(closed.filter(function (b) { return b.slot_date === sel; })).sort(sortByStartDesc);
     if (!onSel.length) {
       list.innerHTML = '<div class="empty">' + escapeHtml(fmtDateKst(sel)) + '에 예정된 수업이 없습니다.<br>📝 <b>수업요청</b> 탭에서 날짜·시간·수업명을 정해 수업을 요청해 보세요.</div>';
     } else {
