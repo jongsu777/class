@@ -841,6 +841,80 @@ body.auth-locked #appMain { display: none; }
 #reqTime { font-weight: 800; }
 #resultEditText { min-height: 120px; }
 #btnOpenRequest { font-size: 13px; padding: 7px 14px; }
+/* v12 — 📊 수업관리자 (실시간 강의실 모니터 · 관리자 전용 · 기존 DB 컬럼·Realtime 만 사용 · SQL 변경 0) */
+.mon-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 8px; min-width: 0; }
+.mon-kpi { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 9px 11px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mon-kpi .k-label { font-size: 11.5px; font-weight: 800; color: var(--quiet); line-height: 1.4; }
+.mon-kpi .k-num { font-size: 23px; font-weight: 800; line-height: 1.15; }
+.mon-kpi .k-num small { font-size: 11.5px; font-weight: 800; color: var(--quiet); margin-left: 2px; }
+.mon-kpi.k-student_wait { border-color: rgb(217 119 6 / .75); background: rgb(245 158 11 / .12); }
+.mon-kpi.k-student_wait .k-num { color: var(--wait-fg); }
+.mon-kpi.k-noshow { border-color: rgb(220 38 38 / .55); background: var(--noshow-bg); }
+.mon-kpi.k-noshow .k-num { color: var(--noshow-fg); }
+.mon-kpi.k-teacher_wait { border-color: rgb(234 179 8 / .55); background: var(--wait-bg); }
+.mon-kpi.k-teacher_wait .k-num { color: var(--wait-fg); }
+.mon-kpi.k-live { border-color: rgb(22 163 74 / .5); background: var(--live-bg); }
+.mon-kpi.k-live .k-num { color: var(--live-fg); }
+.mon-kpi.k-upcoming .k-num { color: var(--mute-fg); }
+.mon-kpi.k-done { border-style: dashed; }
+.mon-kpi.k-done .k-num { color: var(--ok-fg); }
+.mon-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.mon-chip { appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.3; transition: background .12s, border-color .12s, color .12s; }
+.mon-chip:hover { border-color: var(--blue); }
+.mon-chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.mon-chip b { font-size: 12.5px; }
+.mon-chip.active { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
+.mon-chip.c-student_wait.active { background: #B45309; border-color: #B45309; color: #fff; }
+.mon-chip.c-noshow.active { background: #B91C1C; border-color: #B91C1C; color: #fff; }
+.mon-chip.c-teacher_wait.active { background: #A16207; border-color: #A16207; color: #fff; }
+.mon-chip.c-live.active { background: #15803D; border-color: #15803D; color: #fff; }
+.mon-chip.c-upcoming.active { background: #4B5563; border-color: #4B5563; color: #fff; }
+.mon-showdone { appearance: none; border: 1px dashed var(--border); background: transparent; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.3; }
+.mon-showdone:hover { border-color: var(--green); }
+.mon-showdone[aria-pressed="true"] { background: var(--ok-bg); border-style: solid; border-color: rgb(22 163 74 / .5); color: var(--ok-fg); }
+.mon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; min-width: 0; align-items: start; }
+@media (max-width: 700px) { .mon-grid { grid-template-columns: 1fr; gap: 10px; } }
+.mon-card { position: relative; border: 1.5px solid var(--border); border-radius: 14px; background: var(--card); padding: 12px 13px; display: flex; flex-direction: column; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
+.mon-card.pri-1 { border: 2px solid #F59E0B; box-shadow: 0 0 0 3px rgb(245 158 11 / .24), var(--shadow); background: linear-gradient(180deg, rgb(245 158 11 / .14), var(--card) 56%); }
+.mon-card.pri-2 { border: 2px solid var(--red); box-shadow: 0 0 0 3px rgb(220 38 38 / .16); background: linear-gradient(180deg, rgb(220 38 38 / .09), var(--card) 56%); }
+.mon-card.pri-3 { border: 1.5px solid rgb(234 179 8 / .75); }
+.mon-card.pri-4 { border: 1.5px solid rgb(22 163 74 / .75); }
+.mon-card.pri-5 { border: 1.5px solid var(--border); }
+.mon-card.pri-7 { border: 1px solid var(--border); opacity: .82; }
+.mon-card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 5px 8px; min-width: 0; }
+.mon-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; min-width: 0; }
+.mon-when b { font-size: 13.5px; font-weight: 800; }
+.mon-when span { font-size: 12.5px; font-weight: 800; color: var(--info-fg); }
+.mon-when .mon-dur { color: var(--quiet); font-weight: 700; font-size: 12px; }
+.mon-status { display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; line-height: 1.45; white-space: nowrap; }
+.mon-status.st-student_wait { background: #B45309; color: #fff; }
+.mon-status.st-noshow { background: var(--noshow-bg); color: var(--noshow-fg); border: 1px solid rgb(220 38 38 / .5); }
+.mon-status.st-teacher_wait { background: var(--wait-bg); color: var(--wait-fg); border: 1px solid rgb(234 179 8 / .45); }
+.mon-status.st-live { background: var(--live-bg); color: var(--live-fg); border: 1px solid rgb(22 163 74 / .4); }
+.mon-status.st-upcoming { background: var(--mute-bg); color: var(--mute-fg); }
+.mon-status.st-done { background: var(--ok-bg); color: var(--ok-fg); }
+.mon-title { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.35; overflow-wrap: anywhere; }
+.mon-alert { font-size: 12px; font-weight: 800; color: #7C2D12; background: rgb(245 158 11 / .24); border: 1px solid rgb(217 119 6 / .6); border-radius: 9px; padding: 6px 9px; line-height: 1.5; }
+.mon-alert.mon-alert-red { color: var(--noshow-fg); background: var(--noshow-bg); border-color: rgb(220 38 38 / .45); }
+@media (prefers-color-scheme: dark) { .mon-alert { color: #FDE68A; } .mon-alert.mon-alert-red { color: var(--noshow-fg); } }
+.mon-row { font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; min-width: 0; }
+.mon-row b { color: var(--text); font-weight: 800; }
+.mon-room { font-size: 12px; font-weight: 700; color: var(--quiet); background: var(--fill); border-radius: 9px; padding: 6px 9px; line-height: 1.55; overflow-wrap: anywhere; }
+.mon-room.on { color: var(--text); }
+.mon-room .zoom-id { font-weight: 800; letter-spacing: .01em; }
+.mon-joins { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.mon-join { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--ok-bg); color: var(--ok-fg); white-space: nowrap; }
+.mon-join.miss { background: var(--mute-bg); color: var(--mute-fg); }
+.mon-join.miss.amber { background: var(--wait-bg); color: var(--wait-fg); border: 1px solid rgb(234 179 8 / .5); }
+.mon-join.miss.alert { background: var(--noshow-bg); color: var(--noshow-fg); border: 1px solid rgb(220 38 38 / .45); }
+.mon-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; min-width: 0; border-top: 1px dashed var(--border); padding-top: 7px; }
+.mon-count { font-size: 12px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.mon-count b { font-size: 15px; font-weight: 800; color: var(--text); }
+.mon-count.c1 b { color: var(--wait-fg); }
+.mon-count.c2 b { color: var(--ok-fg); }
+.mon-count.c0 b { color: var(--mute-fg); }
+.mon-elapsed { font-size: 12px; font-weight: 800; color: var(--info-fg); white-space: nowrap; }
+.mon-empty { font-size: 13px; font-weight: 700; color: var(--quiet); padding: 22px 14px; border: 1px dashed var(--border); border-radius: 12px; text-align: center; line-height: 1.6; }
 </style>
 </head>
 <body class="auth-locked">
@@ -856,6 +930,7 @@ body.auth-locked #appMain { display: none; }
   </div>
   <nav class="main-menu" id="mainMenu" role="tablist" aria-label="주요 메뉴">
     <button type="button" class="mm-tab active" data-menu="mine" role="tab" aria-selected="true" aria-controls="viewMine" id="tabMine">🗓️ 나의 강의실</button>
+    <button type="button" class="mm-tab" data-menu="monitor" role="tab" aria-selected="false" aria-controls="viewMonitor" id="tabMonitor" hidden>📊 수업관리자</button>
     <button type="button" class="mm-tab" data-menu="admin" role="tab" aria-selected="false" aria-controls="viewAdmin" id="tabAdmin" hidden>🛠️ 관리자</button>
     <button type="button" class="mm-refresh" id="btnMenuRefresh" title="새로고침" aria-label="최신 데이터 새로고침">🔄</button>
   </nav>
@@ -912,6 +987,32 @@ body.auth-locked #appMain { display: none; }
           </div>
         </form>
       </details>
+    </section>
+  </div>
+
+  <!-- ===== 📊 수업관리자 (관리자 전용 · 실시간 강의실 모니터 · v12) ===== -->
+  <div class="view-pane" id="viewMonitor" role="tabpanel" aria-labelledby="tabMonitor" hidden>
+    <section class="page-header ph-hero" aria-label="페이지 안내">
+      <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>📊 수업관리자</b></nav>
+      <h2 class="ph-title">📊 수업관리자 — 실시간 강의실 현황</h2>
+      <p class="ph-sub">오늘(KST) 진행 중인 여러 강의실을 한눈에 지켜보고, <b>학생은 입장했는데 강사가 아직 들어오지 않은 강의실</b>을 바로 찾아냅니다. 입장 표시는 <b>[🎥 입장] 버튼 클릭 기록 기준</b>이며 실제 Zoom 접속 인원이 아닙니다. <b>실시간 Zoom 접속 인원·퇴장 시각은 Zoom 심사 후 Webhook 연동 예정</b>입니다.</p>
+    </section>
+
+    <section class="panel" aria-label="실시간 강의실 현황">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <h3 class="panel-title">📊 실시간 강의실 현황</h3>
+          <div class="panel-summary" id="monSummary">불러오는 중…</div>
+        </div>
+        <div class="panel-actions">
+          <span class="rt-status off" id="rtStatusMon">⚪ 실시간 꺼짐</span>
+          <button type="button" class="btn ghost" id="btnMonReload" title="Supabase에서 다시 불러오기">🔄 새로고침</button>
+        </div>
+      </div>
+      <div class="notice n-info" id="monHonestNote">ℹ️ 입장 인원은 <b>입장 버튼 기준</b>입니다(실제 Zoom 접속 인원이 아님). <b>실시간 Zoom 인원·퇴장 시각은 심사 완료 후 Webhook 연동 예정</b>입니다.</div>
+      <div class="mon-kpis" id="monKpis" aria-label="상태별 요약"></div>
+      <div class="mon-chips" id="monFilterChips" role="group" aria-label="상태 필터"></div>
+      <div class="mon-grid" id="monGrid" aria-live="polite"></div>
     </section>
   </div>
 
@@ -1271,6 +1372,8 @@ body.auth-locked #appMain { display: none; }
     resultEditing: false,
     calMonth: null,
     calSelected: null,
+    monFilter: "all",
+    monShowDone: false,
     zoom: null,
     zoomBusy: false,
     rt: { ws: null, status: "off", refSeq: 0, hbTimer: null, reconnectTimer: null, reloadTimer: null, inFlight: false, manualClose: false }
@@ -2498,16 +2601,18 @@ body.auth-locked #appMain { display: none; }
     if (sum) sum.innerHTML = s.updated_at ? "마지막 변경 <b>" + escapeHtml(fmtKst(s.updated_at)) + '</b> KST' : "";
   }
   function renderRtStatus() {
-    var el = $("rtStatus");
-    if (!el) return;
     var labels = {
       live: "🟢 실시간 연결됨",
       connecting: "🟡 실시간 연결 중…",
       reconnecting: "🟡 실시간 재연결 중…",
       off: "⚪ 실시간 꺼짐"
     };
-    el.className = "rt-status " + STATE.rt.status;
-    el.textContent = labels[STATE.rt.status] || labels.off;
+    ["rtStatus", "rtStatusMon"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.className = "rt-status " + STATE.rt.status;
+      el.textContent = labels[STATE.rt.status] || labels.off;
+    });
   }
 
   /* ================= Realtime (관리자 상태판) ================= */
@@ -2537,7 +2642,7 @@ body.auth-locked #appMain { display: none; }
       rt.inFlight = true;
       loadAdminBoard().then(function () {
         rt.inFlight = false;
-        if (isAdmin()) renderAdmin();
+        if (isAdmin()) { renderAdmin(); renderMonitor(); }
       }, function () { rt.inFlight = false; });
     }, 250);
   }
@@ -2659,12 +2764,214 @@ body.auth-locked #appMain { display: none; }
     } catch (e) {}
   }
 
+  /* ================= v12 — 📊 수업관리자 (실시간 강의실 모니터 · 관리자 전용) =================
+     · 기존 class_bookings 컬럼(status·teacher_id·host/guest_id·room_created_at·zoom_meeting_id·
+       host/guest_joined_at)과 기존 Realtime 채널만 사용한다. (SQL 변경 0 · Zoom Webhook 미연동)
+     · 입장 인원은 [🎥 입장] 버튼 클릭 기록 기준이다. 실제 Zoom 접속 인원이 아니다.
+     · host_joined_at = 👨‍🏫 강사, guest_joined_at = 👨‍🎓 학생 (v11 716ad58 라벨 규약과 동일). */
+  var MON_PRI = { student_wait: 1, noshow: 2, teacher_wait: 3, live: 4, upcoming: 5, done: 7 };
+  var MON_LABEL = {
+    student_wait: { emoji: "🟡", label: "학생만 대기 · 강사 미입장" },
+    noshow: { emoji: "🔴", label: "노쇼 의심" },
+    teacher_wait: { emoji: "🟡", label: "강사만 대기 · 학생 미입장" },
+    live: { emoji: "🟢", label: "양쪽 입장 완료" },
+    upcoming: { emoji: "⬜", label: "시작 전" },
+    done: { emoji: "✅", label: "종료" }
+  };
+  var MON_FILTERS = [
+    { key: "all", label: "전체(진행 대상)" },
+    { key: "student_wait", label: "🟡 학생만 대기(강사 미입장)" },
+    { key: "live", label: "🟢 양쪽 입장" },
+    { key: "teacher_wait", label: "🟡 강사만 대기" },
+    { key: "noshow", label: "🔴 노쇼 의심" },
+    { key: "upcoming", label: "⬜ 시작 전" }
+  ];
+  function monJoinCount(b) { return (b.host_joined_at ? 1 : 0) + (b.guest_joined_at ? 1 : 0); }
+  function monKeyOf(b) {
+    if (b.status === "done" || b.ended_at) return "done";
+    var hostIn = !!b.host_joined_at, guestIn = !!b.guest_joined_at;
+    var t = bookingTimes(b);
+    var noshowMin = Number(STATE.settings && STATE.settings.noshow_after_min) || 10;
+    if (hostIn && guestIn) return "live";
+    if (guestIn && !hostIn) return "student_wait";
+    if (Date.now() >= t.start + noshowMin * 60000) return "noshow";
+    if (hostIn && !guestIn) return "teacher_wait";
+    return "upcoming";
+  }
+  function monStatusLabel(b, key) {
+    var base = MON_LABEL[key] || MON_LABEL.upcoming;
+    if (key === "noshow") {
+      var hostIn = !!b.host_joined_at, guestIn = !!b.guest_joined_at;
+      if (hostIn && !guestIn) return base.emoji + " " + base.label + " · 학생 미입장";
+      if (!hostIn && !guestIn) return base.emoji + " " + base.label + " · 양쪽 미입장";
+    }
+    return base.emoji + " " + base.label;
+  }
+  // 경과 타이머 — 방 생성 시각 → (없으면) 가장 이른 입장 시각 → (없으면) 시작 시각 초과분 기준
+  function monElapsedText(b, now) {
+    now = now || Date.now();
+    var t = bookingTimes(b);
+    var base = null, label = "경과";
+    if (b.room_created_at) { base = Date.parse(b.room_created_at); }
+    else {
+      var a = b.host_joined_at ? Date.parse(b.host_joined_at) : 0;
+      var g = b.guest_joined_at ? Date.parse(b.guest_joined_at) : 0;
+      var firstJoin = (a && g) ? Math.min(a, g) : (a || g);
+      if (firstJoin) base = firstJoin;
+    }
+    if (!base && now >= t.start) { base = t.start; label = "시작 후 경과"; }
+    if (!base) {
+      var lm = Math.floor((t.start - now) / 60000);
+      return "⏳ 시작까지 " + (lm < 1 ? "1분 이내" : lm + "분");
+    }
+    var sec = Math.max(0, Math.floor((now - base) / 1000));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    var txt = h > 0 ? (h + ":" + pad2(m) + ":" + pad2(s)) : (pad2(m) + ":" + pad2(s));
+    return "⏱ " + label + " " + txt;
+  }
+  function monFirstClicker(b) {
+    var h = b.host_joined_at ? Date.parse(b.host_joined_at) : 0;
+    var g = b.guest_joined_at ? Date.parse(b.guest_joined_at) : 0;
+    if (h && (!g || h <= g)) return "👨‍🏫 강사 " + (b.teacher_id ? teacherName(b.teacher_id) : profileName(b.host_id));
+    if (g) return "👨‍🎓 학생 " + profileName(b.guest_id);
+    if (b.room_creator_id) return "👨‍🏫 강사 " + teacherName(b.room_creator_id);
+    return "";
+  }
+  function monKpi(key, label, n) {
+    return '<div class="mon-kpi k-' + attr(key) + '" data-mon-kpi="' + attr(key) + '">' +
+      '<span class="k-label">' + escapeHtml(label) + '</span>' +
+      '<span class="k-num">' + n + '<small>건</small></span></div>';
+  }
+  function monCardHtml(b, key) {
+    var t = bookingTimes(b);
+    var n = monJoinCount(b);
+    var hostIn = !!b.host_joined_at, guestIn = !!b.guest_joined_at;
+    var stg = monStatusLabel(b, key);
+    var noshowMin = Number(STATE.settings && STATE.settings.noshow_after_min) || 10;
+    var roomOn = !!(b.room_created_at || b.zoom_meeting_id);
+    var firstAt = b.room_created_at || b.host_joined_at || b.guest_joined_at;
+    var clicker = monFirstClicker(b);
+    var roomHtml = roomOn
+      ? '<div class="mon-room on">🏠 방: <b>개설됨</b>' +
+          (clicker ? ' · ' + escapeHtml(clicker) + ' 클릭' : '') +
+          (firstAt ? ' · ' + escapeHtml(fmtKst(firstAt)) : '') +
+          (b.zoom_meeting_id ? '<br>Zoom ID: <span class="zoom-id">' + escapeHtml(b.zoom_meeting_id) + '</span>' : '') +
+        '</div>'
+      : '<div class="mon-room">🏠 방: <b>개설 전</b> (아직 아무도 [🎥 입장]을 누르지 않음)</div>';
+    var hostCls = hostIn ? "mon-join" : ("mon-join miss" + (key === "student_wait" ? " amber" : (key === "noshow" ? " alert" : "")));
+    var guestCls = guestIn ? "mon-join" : ("mon-join miss" + (key === "teacher_wait" ? " amber" : (key === "noshow" ? " alert" : "")));
+    var alertHtml = "";
+    if (key === "student_wait") {
+      alertHtml = '<div class="mon-alert">⚠️ 학생은 [🎥 입장]을 눌렀는데 담당 강사가 아직 미입장입니다.</div>';
+    } else if (key === "noshow") {
+      alertHtml = '<div class="mon-alert mon-alert-red">⚠️ 수업 시작 후 ' + noshowMin + '분이 지났습니다. ' +
+        (hostIn && !guestIn ? "학생" : (!hostIn && !guestIn ? "양쪽 모두" : "")) + ' 미입장 상태입니다.</div>';
+    }
+    var elapsedHtml = key === "done"
+      ? '<span class="mon-elapsed">' + (b.ended_at ? '✅ 종료 ' + escapeHtml(fmtKst(b.ended_at)) : '✅ 종료') + '</span>'
+      : '<span class="mon-elapsed" data-mon-elapsed="' + attr(b.id) + '">' + escapeHtml(monElapsedText(b)) + '</span>';
+    return '<article class="mon-card pri-' + MON_PRI[key] + '" data-mon-booking="' + attr(b.id) + '" data-mon-key="' + attr(key) + '" data-mon-pri="' + MON_PRI[key] + '">' +
+      '<div class="mon-card-top">' +
+        '<div class="mon-when"><b>' + escapeHtml(fmtDateKst(b.slot_date)) + '</b><span>' + hmOf(t.start) + ' ~ ' + hmOf(t.end) + ' KST</span><span class="mon-dur">' + durationOf(b) + '분</span></div>' +
+        '<span class="mon-status st-' + attr(key) + '">' + escapeHtml(stg) + '</span>' +
+      '</div>' +
+      '<div class="mon-title">📝 ' + escapeHtml(classTitleOf(b)) + '</div>' +
+      alertHtml +
+      '<div class="mon-row">👨‍🏫 담당 강사 (Zoom 호스트): <b>' + escapeHtml(b.teacher_id ? teacherName(b.teacher_id) : "미배정") + '</b></div>' +
+      '<div class="mon-row">👨‍🎓 학생: <b>' + escapeHtml(profileName(b.guest_id)) + '</b></div>' +
+      roomHtml +
+      '<div class="mon-joins">' +
+        '<span class="' + hostCls + '" data-mon-host-join>' + (hostIn ? '👨‍🏫 강사 · ' + escapeHtml(fmtKst(b.host_joined_at)) : '👨‍🏫 강사 · 미입장') + '</span>' +
+        '<span class="' + guestCls + '" data-mon-guest-join>' + (guestIn ? '👨‍🎓 학생 · ' + escapeHtml(fmtKst(b.guest_joined_at)) : '👨‍🎓 학생 · 미입장') + '</span>' +
+      '</div>' +
+      '<div class="mon-foot">' +
+        '<span class="mon-count c' + n + '">입장 버튼 기준: <b>' + n + '/2명</b></span>' +
+        elapsedHtml +
+      '</div>' +
+    '</article>';
+  }
+  function renderMonitor() {
+    if (!isAdmin()) return;
+    renderRtStatus();
+    var kpis = $("monKpis"), chips = $("monFilterChips"), grid = $("monGrid"), sum = $("monSummary");
+    if (!kpis || !chips || !grid) return;
+    var today = todayKstStr();
+    var todayRows = (STATE.allBookings || []).filter(function (b) {
+      if (String(b.slot_date || "").slice(0, 10) !== today) return false;
+      if (b.status === "confirmed" && !b.ended_at) return true;
+      return b.status === "done";
+    });
+    var activeRows = todayRows.filter(function (b) { return b.status === "confirmed" && !b.ended_at; });
+    var doneRows = todayRows.filter(function (b) { return !(b.status === "confirmed" && !b.ended_at); });
+    var rows = activeRows.map(function (b) { return { b: b, key: monKeyOf(b) }; });
+    var counts = { student_wait: 0, noshow: 0, teacher_wait: 0, live: 0, upcoming: 0 };
+    rows.forEach(function (r) { if (counts[r.key] !== undefined) counts[r.key]++; });
+    var showDone = !!STATE.monShowDone;
+    if (showDone) doneRows.forEach(function (b) { rows.push({ b: b, key: "done" }); });
+    var filter = STATE.monFilter || "all";
+    if (filter !== "all" && !counts.hasOwnProperty(filter)) filter = "all";
+    var shown = rows.filter(function (r) {
+      if (filter === "all") return r.key !== "done" || showDone;
+      return r.key === filter;
+    });
+    shown.sort(function (a, b) {
+      var d = MON_PRI[a.key] - MON_PRI[b.key];
+      if (d) return d;
+      var st = slotStartMs(a.b.slot_date, a.b.start_time) - slotStartMs(b.b.slot_date, b.b.start_time);
+      if (st) return st;
+      return Number(a.b.id) - Number(b.b.id);
+    });
+
+    kpis.innerHTML =
+      monKpi("student_wait", "🟡 학생만 대기 (강사 미입장)", counts.student_wait) +
+      monKpi("noshow", "🔴 노쇼 의심", counts.noshow) +
+      monKpi("teacher_wait", "🟡 강사만 대기 (학생 미입장)", counts.teacher_wait) +
+      monKpi("live", "🟢 양쪽 입장 (수업 중)", counts.live) +
+      monKpi("upcoming", "⬜ 시작 전", counts.upcoming) +
+      monKpi("done", "✅ 오늘 종료", doneRows.length);
+
+    chips.innerHTML = MON_FILTERS.map(function (f) {
+      var on = filter === f.key;
+      var cnt = f.key === "all" ? (activeRows.length + (showDone ? doneRows.length : 0)) : (counts[f.key] || 0);
+      return '<button type="button" class="mon-chip c-' + attr(f.key) + (on ? ' active' : '') + '" data-mon-filter="' + attr(f.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        escapeHtml(f.label) + ' <b>' + cnt + '</b></button>';
+    }).join("") +
+      '<button type="button" class="mon-showdone" id="monShowDone" data-mon-showdone="1" aria-pressed="' + (showDone ? 'true' : 'false') + '">✅ 오늘 종료 포함 (' + doneRows.length + ')</button>';
+
+    if (sum) {
+      sum.innerHTML = "오늘 <b>" + escapeHtml(fmtDateKst(today)) + "</b> · 진행 대상 <b>" + activeRows.length + "</b>건 · 표시 <b>" + shown.length + "</b>건" +
+        (showDone && doneRows.length ? " (종료 " + doneRows.length + "건 포함)" : "");
+    }
+
+    if (!shown.length) {
+      var msg = filter === "all"
+        ? "오늘(KST) 진행 대상으로 표시할 강의실이 없습니다."
+        : "선택한 상태의 강의실이 없습니다. 다른 상태 필터를 눌러 보세요.";
+      grid.innerHTML = '<div class="mon-empty">' + escapeHtml(msg) + '<br>실시간 변경은 자동으로 반영됩니다.</div>';
+      return;
+    }
+    grid.innerHTML = shown.map(function (r) { return monCardHtml(r.b, r.key); }).join("");
+  }
+  // 1초마다 경과 타이머 글자만 조용히 갱신(전체 재렌더 없이 · 모니터 탭일 때만)
+  function updateMonitorTimers() {
+    if (STATE.menu !== "monitor" || !isAdmin()) return;
+    var els = document.querySelectorAll("#monGrid [data-mon-elapsed]");
+    if (!els.length) return;
+    var now = Date.now(), list = STATE.allBookings || [];
+    Array.prototype.forEach.call(els, function (el) {
+      var id = el.getAttribute("data-mon-elapsed");
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].id) === String(id)) { el.textContent = monElapsedText(list[i], now); return; }
+      }
+    });
+  }
+
   /* ================= 렌더 전체 · 메뉴 ================= */
   function renderAll() {
     if (document.body.classList.contains("auth-locked")) return;
     renderZoomBars();
     renderMine();
-    if (isAdmin()) renderAdmin();
+    if (isAdmin()) { renderAdmin(); renderMonitor(); }
     if (STATE.loadError && STATE.loadError.length) {
       var el = $("mineSummary");
       if (el) el.innerHTML += ' <span style="color:var(--bad-fg)">⚠️ 일부 데이터 실패</span>';
@@ -2673,11 +2980,13 @@ body.auth-locked #appMain { display: none; }
   function updateMenuVisibility() {
     var adminTab = $("tabAdmin");
     if (adminTab) adminTab.hidden = !isAdmin();
+    var monTab = $("tabMonitor");
+    if (monTab) monTab.hidden = !isAdmin();
   }
   function setMenu(m) {
-    // v10: 탭은 🗓️ 나의 강의실 · 🛠️ 관리자 2개뿐 — 나의 강의실이 기본 첫 화면
-    if (m !== "admin" && m !== "mine") m = "mine";
-    if (m === "admin" && !isAdmin()) m = "mine";
+    // v12: 탭은 🗓️ 나의 강의실 · 📊 수업관리자 · 🛠️ 관리자 (관리자 전용 2개) — 기본 첫 화면은 나의 강의실
+    if (m !== "admin" && m !== "mine" && m !== "monitor") m = "mine";
+    if ((m === "admin" || m === "monitor") && !isAdmin()) m = "mine";
     STATE.menu = m;
     try { localStorage.setItem(MENU_KEY, m); } catch (e) {}
     var tabs = document.querySelectorAll("#mainMenu .mm-tab");
@@ -2686,7 +2995,7 @@ body.auth-locked #appMain { display: none; }
       t.classList.toggle("active", on);
       t.setAttribute("aria-selected", on ? "true" : "false");
     });
-    var views = { mine: $("viewMine"), admin: $("viewAdmin") };
+    var views = { mine: $("viewMine"), monitor: $("viewMonitor"), admin: $("viewAdmin") };
     Object.keys(views).forEach(function (k) { if (views[k]) views[k].hidden = (k !== m); });
   }
   function applyInitialMenu() {
@@ -3252,6 +3561,7 @@ body.auth-locked #appMain { display: none; }
       var m = b.getAttribute("data-menu");
       setMenu(m);
       if (m === "admin" && isAdmin()) renderAdmin();
+      if (m === "monitor" && isAdmin()) renderMonitor();
       if (m === "mine") renderMine();
       // 탭 이동(또는 재클릭) 시 항상 DB에서 최신 데이터를 새로 불러와 갱신
       if (STATE.session) reloadAll();
@@ -3344,7 +3654,7 @@ body.auth-locked #appMain { display: none; }
     });
 
     // 새로고침 버튼들
-    ["btnMineReload"].forEach(function (id) {
+    ["btnMineReload", "btnMonReload"].forEach(function (id) {
       var b = $(id);
       if (!b) return;
       b.addEventListener("click", function () {
@@ -3353,6 +3663,25 @@ body.auth-locked #appMain { display: none; }
           function () { b.disabled = false; toast("⚠️ 다시 불러오지 못했습니다."); });
       });
     });
+    // v12 — 📊 수업관리자: 상태 필터 칩 · 오늘 종료 포함 토글 (로컬 상태만 바뀌고 즉시 다시 그린다)
+    var viewMonitor = $("viewMonitor");
+    if (viewMonitor) {
+      viewMonitor.addEventListener("click", function (e) {
+        if (!isAdmin()) return;
+        var chip = e.target.closest("[data-mon-filter]");
+        if (chip) {
+          STATE.monFilter = chip.getAttribute("data-mon-filter") || "all";
+          renderMonitor();
+          return;
+        }
+        if (e.target.closest("[data-mon-showdone]")) {
+          STATE.monShowDone = !STATE.monShowDone;
+          if (!STATE.monShowDone && STATE.monFilter === "done") STATE.monFilter = "all";
+          renderMonitor();
+          return;
+        }
+      });
+    }
     $("btnAdmReload").addEventListener("click", function () {
       this.disabled = true;
       var btn = this;
@@ -3630,8 +3959,11 @@ body.auth-locked #appMain { display: none; }
     setInterval(function () {
       if (document.body.classList.contains("auth-locked")) return;
       if (STATE.menu === "admin" && isAdmin()) renderAdminBoard();
+      if (STATE.menu === "monitor" && isAdmin()) renderMonitor();
       if (STATE.menu === "mine") renderMine();
     }, 30000);
+    // v12 — 📊 수업관리자 경과 타이머: 모니터 탭에 있는 동안 1초마다 글자만 갱신
+    setInterval(updateMonitorTimers, 1000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
