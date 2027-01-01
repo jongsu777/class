@@ -550,6 +550,10 @@ body.auth-locked #appMain { display: none; }
 .form-msg.ok { color: var(--ok-fg); }
 .modal-foot { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
 .modal-foot .spacer { flex: 1 1 auto; }
+/* 2027-01-02 — 가능 강사 0명 안내 팝업(#noTeacherModal): 수업요청 모달 위에 겹치는 확인 모달 */
+.modal.modal-confirm { z-index: 340; }
+.no-teacher-body { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.55; word-break: keep-all; }
+@media (max-width: 480px) { .no-teacher-foot .btn { flex: 1 1 auto; justify-content: center; padding: 9px 12px; font-size: 13px; } }
 
 /* 로그인 탭 */
 .auth-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
@@ -1480,7 +1484,7 @@ body.auth-locked #appMain { display: none; }
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>📊 수업관리자</b></nav>
       <h2 class="ph-title">📊 수업관리자 — 실시간 강의실 현황</h2>
-      <p class="ph-sub">오늘(KST) 진행 중인 여러 강의실을 한눈에 지켜보고, <b>학생은 입장했는데 강사가 아직 들어오지 않은 강의실</b>을 바로 찾아냅니다. 강의실은 <b>한 줄에 한 강의실</b>씩 가로로 길게 배열되어 시간·우선순위대로 위에서 아래로 읽힙니다. 방이 열린 강의실은 각 줄 오른쪽 <b>[👀 참관]</b> 버튼으로 관리자가 <b>참관자</b>로 들어갈 수 있으며(강사·학생 입장 기록에는 남지 않음), 방이 아직 안 열렸거나 종료된 수업은 버튼이 <b>개설 전 · 종료됨</b>으로 비활성화됩니다. 입장 표시는 <b>[🎥 입장] 버튼 클릭 기록 기준</b>이며 실제 Zoom 접속 인원이 아닙니다. <b>실시간 Zoom 접속 인원·퇴장 시각은 Zoom 심사 후 Webhook 연동 예정</b>입니다.</p>
+      <p class="ph-sub">오늘(KST) 진행 중인 여러 강의실을 한눈에 지켜보고, <b>학생은 입장했는데 강사가 아직 들어오지 않은 강의실</b>을 바로 찾아냅니다. 강의실은 <b>한 줄에 한 강의실</b>씩 가로로 길게 배열되어 <b>늦은 강의시간순</b>(같은 시간이면 우선순위순)으로 위에서 아래로 읽힙니다. 방이 열린 강의실은 각 줄 오른쪽 <b>[👀 참관]</b> 버튼으로 관리자가 <b>참관자</b>로 들어갈 수 있으며(강사·학생 입장 기록에는 남지 않음), 방이 아직 안 열렸거나 종료된 수업은 버튼이 <b>개설 전 · 종료됨</b>으로 비활성화됩니다. 입장 표시는 <b>[🎥 입장] 버튼 클릭 기록 기준</b>이며 실제 Zoom 접속 인원이 아닙니다. <b>실시간 Zoom 접속 인원·퇴장 시각은 Zoom 심사 후 Webhook 연동 예정</b>입니다.</p>
     </section>
 
     <section class="panel" aria-label="실시간 강의실 현황">
@@ -1779,6 +1783,22 @@ body.auth-locked #appMain { display: none; }
   </div>
 </div>
 
+<!-- 가능 강사 0명 안내 팝업 (2027-01-02: 시간 먼저 + 선택안함 + 가능 강사 조회 정상 완료 0명일 때만 표시) -->
+<div class="modal modal-confirm" id="noTeacherModal" hidden role="dialog" aria-modal="true" aria-labelledby="noTeacherTitle" aria-describedby="noTeacherDesc">
+  <div class="modal-card narrow">
+    <div class="modal-head">
+      <h3 id="noTeacherTitle">⚠️ 지금은 가능한 선생님이 없습니다</h3>
+    </div>
+    <div class="notice n-warn no-teacher-body" id="noTeacherDesc">지금 이 시간에는 수업이 가능한 선생님이 안 계십니다. 다른 시간을 선택해 주세요.</div>
+    <p class="modal-sub" id="noTeacherSub">계속 진행하시면 관리자가 확인 후 별도 배정·안내해 드립니다.</p>
+    <div class="modal-foot no-teacher-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn primary" id="btnNoTeacherOther">다른 시간 선택</button>
+      <button type="button" class="btn ghost" id="btnNoTeacherProceed">계속 진행</button>
+    </div>
+  </div>
+</div>
+
 <!-- 수업종료 · Feedback 모달 (v9: 담당 선생님 전용 · Feedback 필수) -->
 <div class="modal" id="feedbackModal" hidden role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
   <div class="modal-card narrow">
@@ -1985,6 +2005,7 @@ body.auth-locked #appMain { display: none; }
     reqAvailLoading: false,
     reqAvailError: null,
     reqAvailSeq: 0,
+    reqAvailFor: null,   // 2027-01-02 — 가능 강사 조회가 정상 완료된 슬롯("YYYY-MM-DD|HH:MM") · 0명 안내 팝업의 거짓 경고 방지용
     reqV14Missing: false,
     reqAvailQuery: "",
     reqAvailZoomOnly: false,
@@ -2857,10 +2878,11 @@ body.auth-locked #appMain { display: none; }
     STATE.reqAvailSeq = (STATE.reqAvailSeq || 0) + 1;
     var seq = STATE.reqAvailSeq;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}/.test(time)) {
-      STATE.reqAvailTeachers = []; STATE.reqAvailLoading = false; renderReqTeacherCards(); return;
+      STATE.reqAvailTeachers = []; STATE.reqAvailLoading = false; STATE.reqAvailFor = null; renderReqTeacherCards(); return;
     }
     STATE.reqAvailLoading = true;
     STATE.reqAvailError = null;
+    STATE.reqAvailFor = null;
     renderReqTeacherCards();
     return apiRpc("list_available_teachers_for_slot", { p_date: date, p_start_time: time.slice(0, 5) }).then(function (r) {
       if (seq !== STATE.reqAvailSeq) return;
@@ -2868,6 +2890,7 @@ body.auth-locked #appMain { display: none; }
       if (r && r.ok && Array.isArray(r.data)) {
         STATE.reqV14Missing = false;
         STATE.reqAvailTeachers = r.data;
+        STATE.reqAvailFor = date + "|" + time.slice(0, 5);
         if (STATE.reqSelectedTeacherId && !r.data.some(function (t) { return t.user_id === STATE.reqSelectedTeacherId; })) {
           STATE.reqSelectedTeacherId = "";
         }
@@ -2885,8 +2908,38 @@ body.auth-locked #appMain { display: none; }
       if (seq !== STATE.reqAvailSeq) return;
       STATE.reqAvailLoading = false;
       STATE.reqAvailTeachers = [];
+      STATE.reqAvailFor = null;
       renderReqTeacherCards();
     });
+  }
+  // 2027-01-02 — 가능 강사 0명 안내 팝업: '시간 먼저' + '선택안함(관리자 배정)' + 조회가 정상 완료(!loading · !error · !v14Missing)된
+  // 바로 그 날짜·시간의 결과가 0명일 때만 true (조회 중/실패/v14 미적용이면 '0명'이라고 거짓 경고하지 않는다)
+  function reqNoTeacherZero(date, time) {
+    if (STATE.reqMode !== "time") return false;
+    if (STATE.reqSelectedTeacherId) return false;
+    if (STATE.reqAvailLoading || STATE.reqAvailError || STATE.reqV14Missing) return false;
+    if (!Array.isArray(STATE.reqAvailTeachers) || STATE.reqAvailTeachers.length > 0) return false;
+    return STATE.reqAvailFor === (date + "|" + String(time || "").slice(0, 5));
+  }
+  function openNoTeacherModal() {
+    var el = $("noTeacherModal");
+    if (!el) return;
+    el.hidden = false;
+    setTimeout(function () { try { $("btnNoTeacherOther").focus(); } catch (e) {} }, 30);
+  }
+  // [다른 시간 선택] · Esc · 배경 클릭: 팝업만 닫고 수업요청 모달 유지 + 시간 입력에 포커스
+  function noTeacherPickOther() {
+    closeModal("noTeacherModal");
+    var t = $("reqTime");
+    if (t) {
+      try { t.focus(); } catch (e) {}
+      try { t.scrollIntoView({ block: "center" }); } catch (e) {}
+    }
+  }
+  // [계속 진행]: 팝업을 닫고 기존 request_class_session RPC(또는 선택 강사가 있으면 v2)로 요청 접수 진행
+  function noTeacherProceed() {
+    closeModal("noTeacherModal");
+    submitRequest(null, true);
   }
   // --- 모드 2: 강사 먼저 → 가능한 강사 → 가능한 날짜 → 가능한 시간 ---
   function loadReqBookableTeachers() {
@@ -3182,6 +3235,7 @@ body.auth-locked #appMain { display: none; }
     STATE.reqAvailTeachers = [];
     STATE.reqAvailLoading = false;
     STATE.reqAvailError = null;
+    STATE.reqAvailFor = null;
     STATE.reqV14Missing = false;
     STATE.reqAvailQuery = "";
     STATE.reqAvailZoomOnly = false;
@@ -3200,6 +3254,7 @@ body.auth-locked #appMain { display: none; }
     reqApplyModeUI();
     renderReqTeacherCards();
     setMsg($("reqMsg"), "", "");
+    closeModal("noTeacherModal");
     $("requestModal").hidden = false;
     loadReqAvailableTeachers();
     setTimeout(function () { try { dateEl.focus(); } catch (e) {} }, 30);
@@ -4154,12 +4209,13 @@ body.auth-locked #appMain { display: none; }
       if (filter === "all") return r.key !== "done" || showDone;
       return r.key === filter;
     });
+    // 2027-01-02 — 강의시간이 늦을수록 위로: 시작 시각 내림차순이 최우선, 같은 시간일 때만 우선순위(MON_PRI) 오름차순 → id 내림차순
     shown.sort(function (a, b) {
+      var st = slotStartMs(b.b.slot_date, b.b.start_time) - slotStartMs(a.b.slot_date, a.b.start_time);
+      if (st) return st;
       var d = MON_PRI[a.key] - MON_PRI[b.key];
       if (d) return d;
-      var st = slotStartMs(a.b.slot_date, a.b.start_time) - slotStartMs(b.b.slot_date, b.b.start_time);
-      if (st) return st;
-      return Number(a.b.id) - Number(b.b.id);
+      return Number(b.b.id) - Number(a.b.id);
     });
 
     kpis.innerHTML =
@@ -4990,8 +5046,8 @@ body.auth-locked #appMain { display: none; }
       return { ok: false, status: 0, data: { message: "네트워크 오류가 발생했습니다." } };
     });
   }
-  function submitRequest(e) {
-    e.preventDefault();
+  function submitRequest(e, skipNoTeacherWarn) {
+    if (e && e.preventDefault) e.preventDefault();
     var mode = STATE.reqMode === "teacher" ? "teacher" : "time";
     var date, time, selTeacher = null;
     if (mode === "teacher") {
@@ -5020,6 +5076,11 @@ body.auth-locked #appMain { display: none; }
     if (mode === "time" && !isValidSlotTime(time)) { setMsg($("reqMsg"), "err", ERR_MAP.invalid_start_time); return; }
     if (!title) { setMsg($("reqMsg"), "err", "수업명을 입력해 주세요."); return; }
     if (title.length > 120) { setMsg($("reqMsg"), "err", ERR_MAP.title_too_long); return; }
+    // 2027-01-02 — 가능 강사 0명 안내 팝업: 시간 먼저 + 선택안함(관리자 배정) + 조회 정상 완료 0명일 때만 (조회 중·실패·v14 미적용은 거짓 경고 금지)
+    if (!skipNoTeacherWarn && mode === "time" && !selTeacher && reqNoTeacherZero(date, time)) {
+      openNoTeacherModal();
+      return;
+    }
     var btn = $("btnRequest");
     btn.disabled = true;
     setMsg($("reqMsg"), "", "요청 중...");
@@ -5292,10 +5353,19 @@ body.auth-locked #appMain { display: none; }
     document.addEventListener("click", function (e) {
       var c = e.target.closest("[data-close]");
       if (c) { closeModal(c.getAttribute("data-close")); return; }
-      if (e.target.classList && e.target.classList.contains("modal")) closeModal(e.target.id);
+      if (e.target.classList && e.target.classList.contains("modal")) {
+        // 2027-01-02 — 가능 강사 0명 안내 팝업: 배경 클릭은 [다른 시간 선택]과 동일하게 취소 동작
+        if (e.target.id === "noTeacherModal") { noTeacherPickOther(); return; }
+        closeModal(e.target.id);
+      }
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { closeModal("authModal"); closeModal("iosInstallModal"); closeModal("joinModal"); closeModal("teacherModal"); closeModal("feedbackModal"); closeModal("resultModal"); }
+      if (e.key === "Escape") {
+        // 2027-01-02 — 가능 강사 0명 안내 팝업: Esc도 [다른 시간 선택]과 동일하게 취소 동작
+        var ntm = $("noTeacherModal");
+        if (ntm && !ntm.hidden) { noTeacherPickOther(); return; }
+        closeModal("authModal"); closeModal("iosInstallModal"); closeModal("joinModal"); closeModal("teacherModal"); closeModal("feedbackModal"); closeModal("resultModal");
+      }
     });
     // 인증 탭
     Array.prototype.forEach.call(document.querySelectorAll(".auth-tab"), function (t) {
@@ -5416,6 +5486,9 @@ body.auth-locked #appMain { display: none; }
     $("btnOpenRequest").addEventListener("click", openRequestModal);
     if ($("btnOpenRequestTop")) $("btnOpenRequestTop").addEventListener("click", openRequestModal);
     $("requestForm").addEventListener("submit", submitRequest);
+    // 2027-01-02 — 가능 강사 0명 안내 팝업 버튼: [다른 시간 선택] 취소 · [계속 진행] 기존 RPC로 접수
+    if ($("btnNoTeacherOther")) $("btnNoTeacherOther").addEventListener("click", noTeacherPickOther);
+    if ($("btnNoTeacherProceed")) $("btnNoTeacherProceed").addEventListener("click", noTeacherProceed);
     $("reqDate").addEventListener("change", function () {
       syncRequestTitle(false); renderReqTimeChips();
       if (STATE.reqMode === "time") loadReqAvailableTeachers();
