@@ -754,10 +754,35 @@ body.auth-locked #appMain { display: none; }
 .zoom-bar .zoom-hint { font-size: 11.5px; font-weight: 600; color: var(--faint); }
 .zoom-bar .btn { padding: 4px 9px; font-size: 12px; border-radius: 8px; }
 .zoom-bar .zoom-note { font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.5; }
-/* v6 — 담당 선생님 셀렉트 (관리자 승인 대기 수업) */
+/* v6 → v8 — 담당 강사 배정 배지 · 강사배정 모달 (승인 대기 수업 시간대별 가능 선생님 선택) */
 .teacher-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 2px; min-width: 0; }
-.teacher-pick-label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--quiet); min-width: 0; max-width: 100%; }
-.teacher-select { max-width: 100%; padding: 5px 8px; font-size: 12.5px; font-weight: 700; border-radius: 8px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); }
+.assign-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--ok-bg); border: 1px solid rgb(22 163 74 / .35); color: var(--ok-fg); font-size: 12px; font-weight: 800; max-width: 100%; line-height: 1.45; }
+.assign-badge b { font-weight: 800; }
+.assign-badge.none { background: var(--fill); border-color: var(--border); color: var(--quiet); }
+.assign-badge .z-badge.no { color: var(--warn-fg); }
+.teacher-modal-info { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--fill); border: 1px solid var(--border); min-width: 0; }
+.teacher-modal-title { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.4; }
+.teacher-modal-when { font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.5; }
+.teacher-modal-when b { color: var(--text); }
+.tp-section { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tp-heading { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
+.tp-heading.ok { color: var(--ok-fg); }
+.tp-heading.busy { color: var(--bad-fg); }
+.tp-cards { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tp-card { appearance: none; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgb(22 163 74 / .35); background: var(--card); color: var(--text); cursor: pointer; font-family: inherit; min-width: 0; transition: background .12s, border-color .12s; }
+.tp-card:hover { background: var(--ok-bg); border-color: var(--green); }
+.tp-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.tp-card.busy { cursor: not-allowed; border-color: var(--border); background: var(--fill); color: var(--quiet); opacity: .72; }
+.tp-card.busy:hover { background: var(--fill); border-color: var(--border); }
+.tp-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.tp-card-name { font-size: 14px; font-weight: 800; color: inherit; }
+.tp-card-zoom { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.tp-card-zoom.on { color: var(--ok-fg); background: var(--ok-bg); }
+.tp-card-zoom.off { color: var(--warn-fg); background: var(--warn-bg); }
+.tp-card-meta { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+.tp-card-conflict { font-size: 12px; font-weight: 700; color: var(--bad-fg); line-height: 1.45; }
+.tp-card-picked { font-size: 11px; font-weight: 800; color: var(--host-fg); background: var(--host-bg); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.tp-none { font-size: 12.5px; font-weight: 600; color: var(--quiet); padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px; line-height: 1.55; }
 .join-open-wrap { margin: 2px 0 4px; }
 .join-open-link { width: 100%; justify-content: center; padding: 10px 14px; font-size: 13.5px; }
 </style>
@@ -1014,6 +1039,23 @@ body.auth-locked #appMain { display: none; }
   </div>
 </div>
 
+<!-- 강사배정 모달 (v8: 승인 대기 수업의 [starts_at, ends_at) 시간대에 수업 가능한 선생님 선택) -->
+<div class="modal" id="teacherModal" hidden role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="teacherModalTitle">👨‍🏫 강사배정</h3>
+      <button type="button" class="modal-x" data-close="teacherModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="teacher-modal-info" id="teacherModalInfo"></div>
+    <div class="tp-section" id="teacherModalAvail" aria-live="polite"></div>
+    <div class="tp-section" id="teacherModalBusy" aria-live="polite"></div>
+    <div class="modal-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-close="teacherModal">닫기</button>
+    </div>
+  </div>
+</div>
+
 <footer class="site-foot" aria-label="사이트 정보">
   <span class="visitor-chip"><span>총 방문자</span><b id="visTotal">–</b></span>
   <span class="visitor-chip"><span>금일 방문자</span><b id="visToday">–</b></span>
@@ -1118,7 +1160,8 @@ body.auth-locked #appMain { display: none; }
     roleRpcOk: false,
     teachers: [],
     teachersError: null,
-    teacherPick: {},
+    adminAssignTeacher: {},
+    teacherModalBookingId: null,
     calMonth: null,
     calSelected: null,
     zoom: null,
@@ -1548,6 +1591,7 @@ body.auth-locked #appMain { display: none; }
   function closeModal(id) {
     var el = $(id);
     if (el) el.hidden = true;
+    if (id === "teacherModal") STATE.teacherModalBookingId = null;
   }
 
   /* ================= 데이터 ================= */
@@ -1976,35 +2020,80 @@ body.auth-locked #appMain { display: none; }
     renderAdminSettings();
     renderRtStatus();
   }
-  // v6 — 승인 대기 수업의 담당 선생님 드폽다운 (Zoom 연결된 선생님을 기본 선택 · 선택값은 재렌더에도 유지)
-  function defaultTeacherId(b) {
-    var teachers = STATE.teachers || [];
-    if (!teachers.length) return "";
-    if (b.teacher_id) {
-      for (var i = 0; i < teachers.length; i++) if (teachers[i].user_id === b.teacher_id) return b.teacher_id;
-    }
-    for (var j = 0; j < teachers.length; j++) if (teachers[j].zoom_connected) return teachers[j].user_id;
-    return teachers[0].user_id;
+  // v8 — 강사배정: 승인 대기 수업의 [starts_at, ends_at) 시간대에 수업 가능한 선생님 판정 + 배정 모달
+  //  · 선생님 목록 = list_class_teachers() 결과(STATE.teachers: user_id, display_name, zoom_connected)
+  //  · 겹침 판정 = 기존 class_bookings 중 활성(confirmed · requested/pending) 이고 현재 요청 건 본인 제외,
+  //    담당 선생님(teacher_id) 또는 teacher_id 가 없으면 host_id 가 그 선생님인 수업과 [start, end) 반개구간 겹침
+  function findBookingById(id) {
+    var list = STATE.allBookings || [];
+    for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(id)) return list[i];
+    return null;
   }
-  function teacherPickFor(b) {
-    var teachers = STATE.teachers || [];
-    var picked = STATE.teacherPick[String(b.id)];
-    if (picked) {
-      for (var i = 0; i < teachers.length; i++) if (teachers[i].user_id === picked) return picked;
-    }
-    return defaultTeacherId(b);
+  function teacherRecord(uid) {
+    if (!uid) return null;
+    var list = STATE.teachers || [];
+    for (var i = 0; i < list.length; i++) if (list[i].user_id === uid) return list[i];
+    return null;
   }
-  function teacherOptionsHtml(b, selectedId) {
-    var teachers = STATE.teachers || [];
-    if (!teachers.length) {
-      var msg = STATE.teachersError ? "선생님 목록 없음 (v6 SQL 적용 후)" : "등록된 선생님 없음";
-      return '<option value="">' + escapeHtml(msg) + '</option>';
+  function assignedTeacherId(b) {
+    if (!b) return "";
+    var picked = STATE.adminAssignTeacher[String(b.id)];
+    if (picked) return picked;
+    if (b.teacher_id) return b.teacher_id;
+    return "";
+  }
+  function isActiveBooking(b) {
+    return !!b && (b.status === "confirmed" || b.status === "requested" || b.status === "pending");
+  }
+  function bookingOwnerTeacher(b) {
+    return b.teacher_id ? b.teacher_id : b.host_id;
+  }
+  function teacherOverlapFor(teacherId, target) {
+    var targetT = bookingTimes(target);
+    var list = STATE.allBookings || [];
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (String(b.id) === String(target.id)) continue;
+      if (!isActiveBooking(b)) continue;
+      if (bookingOwnerTeacher(b) !== teacherId) continue;
+      var t = bookingTimes(b);
+      if (t.start < targetT.end && targetT.start < t.end) return { booking: b, start: t.start, end: t.end };
     }
-    var sel = selectedId || "";
-    return teachers.map(function (t) {
-      var nm = (t.display_name || "선생님") + (t.zoom_connected ? " (✅ Zoom)" : " (미연결)");
-      return '<option value="' + attr(t.user_id) + '"' + (t.user_id === sel ? ' selected' : '') + '>' + escapeHtml(nm) + '</option>';
-    }).join("");
+    return null;
+  }
+  function teacherDayBookingCount(teacherId, dateStr, excludeId) {
+    var d = String(dateStr || "").slice(0, 10), n = 0;
+    var list = STATE.allBookings || [];
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (String(b.id) === String(excludeId)) continue;
+      if (String(b.slot_date || "").slice(0, 10) !== d) continue;
+      if (!isActiveBooking(b)) continue;
+      if (bookingOwnerTeacher(b) !== teacherId) continue;
+      n++;
+    }
+    return n;
+  }
+  function sortTeachersForPick(a, b) {
+    var za = a.zoom_connected ? 1 : 0, zb = b.zoom_connected ? 1 : 0;
+    if (zb !== za) return zb - za;
+    var c = String(a.display_name || "").localeCompare(String(b.display_name || ""), "ko");
+    if (c !== 0) return c;
+    return String(a.user_id) < String(b.user_id) ? -1 : (String(a.user_id) > String(b.user_id) ? 1 : 0);
+  }
+  function teacherAvailabilityFor(b) {
+    var teachers = (STATE.teachers || []).slice().sort(sortTeachersForPick);
+    var available = [], busy = [];
+    teachers.forEach(function (t) {
+      var ov = teacherOverlapFor(t.user_id, b);
+      var row = { teacher: t, overlap: ov, dayCount: teacherDayBookingCount(t.user_id, b.slot_date, b.id) };
+      if (ov) busy.push(row); else available.push(row);
+    });
+    return { available: available, busy: busy };
+  }
+  function teacherZoomLabel(t) {
+    if (!t) return "";
+    return t.zoom_connected ? "✅ Zoom 연결됨" : "⚠️ Zoom 미연결";
   }
   function renderAdminBoard() {
     var reqList = $("admRequests");
@@ -2045,6 +2134,16 @@ body.auth-locked #appMain { display: none; }
         var applicant = selfReq
           ? profileName(b.guest_id)
           : (profileName(b.host_id) + " ← " + profileName(b.guest_id));
+        // v8 — 담당 강사 배정 상태(미배정 / 배정 강사: 이름 ✅ Zoom) + [👨‍🏫 강사배정] 버튼
+        var assignedId = assignedTeacherId(b);
+        var assignedRec = assignedId ? teacherRecord(assignedId) : null;
+        var assignedName = assignedId ? ((assignedRec && assignedRec.display_name) ? assignedRec.display_name : teacherName(assignedId)) : "";
+        var assignBadge = assignedId
+          ? '<span class="assign-badge" data-assign-badge="' + attr(b.id) + '">👨‍🏫 배정 강사: <b>' + escapeHtml(assignedName) + '</b>' +
+              (assignedRec ? ' <span class="z-badge' + (assignedRec.zoom_connected ? '' : ' no') + '">' + (assignedRec.zoom_connected ? '✅ Zoom' : '⚠️ Zoom 미연결') + '</span>' : '') +
+            '</span>'
+          : '<span class="assign-badge none" data-assign-badge="' + attr(b.id) + '">👨‍🏫 배정 강사: <b>미배정</b></span>';
+        var assignBtnText = assignedId ? ("👨‍🏫 " + assignedName + " 변경") : "👨‍🏫 강사배정";
         return (
           '<div class="bk-card st-requested" data-admin-booking="' + attr(b.id) + '">' +
             '<div class="bk-top">' +
@@ -2053,14 +2152,9 @@ body.auth-locked #appMain { display: none; }
             '</div>' +
             '<div class="bk-title">📝 ' + escapeHtml(classTitleOf(b)) + '</div>' +
             '<div class="bk-meta">신청자: <b>' + escapeHtml(applicant) + '</b> · ' + durationOf(b) + '분 수업</div>' +
-            '<div class="teacher-pick">' +
-              '<label class="teacher-pick-label">👨‍🏫 담당 선생님' +
-                '<select class="teacher-select" data-teacher-select="' + attr(b.id) + '" aria-label="담당 선생님 선택">' +
-                  teacherOptionsHtml(b, teacherPickFor(b)) +
-                '</select>' +
-              '</label>' +
-            '</div>' +
+            '<div class="teacher-pick" data-assign-row="' + attr(b.id) + '">' + assignBadge + '</div>' +
             '<div class="bk-actions">' +
+              '<button type="button" class="btn ghost" data-adm-assign="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="teacherModal">' + escapeHtml(assignBtnText) + '</button>' +
               '<button type="button" class="btn primary" data-adm-approve="' + attr(b.id) + '">승인</button>' +
               '<button type="button" class="btn danger" data-adm-reject="' + attr(b.id) + '">반려</button>' +
               '<button type="button" class="btn danger" data-adm-delete="' + attr(b.id) + '">🗑️ 삭제</button>' +
@@ -2101,6 +2195,93 @@ body.auth-locked #appMain { display: none; }
         );
       }).join("");
     }
+  }
+  /* ================= v8 — 강사배정 모달 ================= */
+  function openTeacherModal(bookingId) {
+    var b = findBookingById(bookingId);
+    if (!b) { toast("⚠️ 수업 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return; }
+    STATE.teacherModalBookingId = String(b.id);
+    renderTeacherModal();
+    var m = $("teacherModal");
+    if (m) m.hidden = false;
+  }
+  function closeTeacherModal() {
+    STATE.teacherModalBookingId = null;
+    closeModal("teacherModal");
+  }
+  function renderTeacherModal() {
+    var id = STATE.teacherModalBookingId;
+    if (!id) return;
+    var b = findBookingById(id);
+    if (!b) { closeTeacherModal(); return; }
+    var info = $("teacherModalInfo"), availEl = $("teacherModalAvail"), busyEl = $("teacherModalBusy");
+    if (!info || !availEl || !busyEl) return;
+    var t = bookingTimes(b);
+    var dateStr = String(b.slot_date || "").slice(0, 10);
+    var dow = ["일", "월", "화", "수", "목", "금", "토"];
+    var dt = new Date(dateStr + "T00:00:00Z");
+    var dowTxt = isNaN(dt.getTime()) ? "" : " (" + dow[dt.getUTCDay()] + ")";
+    info.innerHTML =
+      '<div class="teacher-modal-title">📝 ' + escapeHtml(classTitleOf(b)) + '</div>' +
+      '<div class="teacher-modal-when"><b>' + escapeHtml(dateStr) + escapeHtml(dowTxt) + '</b> · <b>' + hmOf(t.start) + '~' + hmOf(t.end) + '</b> KST</div>';
+
+    var pickedId = assignedTeacherId(b);
+    var r = teacherAvailabilityFor(b);
+
+    var availHtml = '<h4 class="tp-heading ok" id="teacherAvailHeading">🟢 수업 가능 (' + r.available.length + '명)</h4>';
+    if (!r.available.length) {
+      availHtml += '<div class="tp-none" id="teacherAvailEmpty">이 시간대에 수업 가능한 선생님이 없습니다.' +
+        (STATE.teachersError ? '<br>(' + escapeHtml(STATE.teachersError) + ')' :
+          (!(STATE.teachers || []).length ? '<br>선생님 역할(class_role=teacher) 회원이 없습니다. dev.jskim.kr에서 선생님 역할을 지정하세요.' : '')) + '</div>';
+    } else {
+      availHtml += '<div class="tp-cards">' + r.available.map(function (row) {
+        var tt = row.teacher;
+        var isPicked = tt.user_id === pickedId;
+        var dayTxt = row.dayCount > 0 ? ("이 날 예정 수업 " + row.dayCount + "건") : "이 날 예정 수업 없음";
+        return '<button type="button" class="tp-card" data-assign-teacher="' + attr(tt.user_id) + '">' +
+            '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "선생님") + '</span>' +
+              '<span class="tp-card-zoom ' + (tt.zoom_connected ? 'on' : 'off') + '">' + teacherZoomLabel(tt) + '</span>' +
+              (isPicked ? '<span class="tp-card-picked">현재 배정</span>' : '') + '</span>' +
+            '<span class="tp-card-meta">' + dayTxt + '</span>' +
+          '</button>';
+      }).join("") + '</div>';
+    }
+    availEl.innerHTML = availHtml;
+
+    var busyHtml = '<h4 class="tp-heading busy" id="teacherBusyHeading">🔴 시간 겹침 (' + r.busy.length + '명)</h4>';
+    if (!r.busy.length) {
+      busyHtml += '<div class="tp-none" id="teacherBusyEmpty">이 시간대에 겹치는 선생님이 없습니다.</div>';
+    } else {
+      busyHtml += '<div class="tp-cards">' + r.busy.map(function (row) {
+        var tt = row.teacher;
+        var ob = row.overlap.booking;
+        var conflict = classTitleOf(ob) + ' (' + hmOf(row.overlap.start) + '~' + hmOf(row.overlap.end) + ')';
+        return '<button type="button" class="tp-card busy" data-overlap-teacher="' + attr(tt.user_id) + '" disabled aria-disabled="true">' +
+            '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "선생님") + '</span>' +
+              '<span class="tp-card-zoom ' + (tt.zoom_connected ? 'on' : 'off') + '">' + teacherZoomLabel(tt) + '</span></span>' +
+            '<span class="tp-card-conflict">🔴 겹치는 수업: ' + escapeHtml(conflict) + '</span>' +
+          '</button>';
+      }).join("") + '</div>';
+    }
+    busyEl.innerHTML = busyHtml;
+  }
+  function assignTeacherFromModal(teacherId) {
+    var id = STATE.teacherModalBookingId;
+    if (!id) return;
+    var b = findBookingById(id);
+    if (!b) return;
+    var t = teacherRecord(teacherId);
+    if (!t) { toast("⚠️ 선생님 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return; }
+    // 겹침 재확인 (더블부킹 방지) — 그 사이 다른 수업이 생겼으면 배정하지 않고 모달만 갱신
+    if (teacherOverlapFor(teacherId, b)) {
+      renderTeacherModal();
+      toast("⚠️ 그 선생님은 이 시간대에 다른 수업이 있어 배정할 수 없습니다.");
+      return;
+    }
+    STATE.adminAssignTeacher[String(b.id)] = teacherId;
+    closeTeacherModal();
+    renderAdminBoard();
+    toast("담당 강사로 " + (t.display_name || "선생님") + "님을 배정했습니다. [승인]을 누르면 확정됩니다.");
   }
   function renderAdminSettings() {
     var s = STATE.settings;
@@ -2413,7 +2594,7 @@ body.auth-locked #appMain { display: none; }
           return reloadAll();
         }
         var d = (r.data && typeof r.data === "object") ? r.data : {};
-        delete STATE.teacherPick[String(id)];
+        delete STATE.adminAssignTeacher[String(id)];
         var nm = d.teacher_name || teacherName(d.teacher_id) || "선생님";
         toast("✅ 수업을 승인했습니다 — 👨‍🏫 담당 선생님: " + nm);
         return reloadAll();
@@ -2433,7 +2614,7 @@ body.auth-locked #appMain { display: none; }
           if (r.status === 404 || code === "PGRST202") { toast("⚠️ " + ERR_MAP.db_v7_delete_pending); return; }
           toast("⚠️ " + rpcErrText(r.data, r.status)); return;
         }
-        delete STATE.teacherPick[String(id)];
+        delete STATE.adminAssignTeacher[String(id)];
         toast("수업을 삭제했습니다.");
         return reloadAll();
       });
@@ -2659,7 +2840,7 @@ body.auth-locked #appMain { display: none; }
       if (e.target.classList && e.target.classList.contains("modal")) closeModal(e.target.id);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { closeModal("authModal"); closeModal("joinModal"); }
+      if (e.key === "Escape") { closeModal("authModal"); closeModal("joinModal"); closeModal("teacherModal"); }
     });
     // 인증 탭
     Array.prototype.forEach.call(document.querySelectorAll(".auth-tab"), function (t) {
@@ -2826,20 +3007,34 @@ body.auth-locked #appMain { display: none; }
       });
     });
 
-    // 관리자: 승인 대기 수업 담당 선생님 드롭다운 (선택값 유지)
-    $("viewAdmin").addEventListener("change", function (e) {
-      var sel = e.target.closest("[data-teacher-select]");
-      if (!sel) return;
-      STATE.teacherPick[String(sel.getAttribute("data-teacher-select"))] = sel.value;
+    // v8 — 관리자: 강사배정 모달에서 선생님 카드 클릭 → 배정 (겹치는 선생님 카드는 disabled 라 클릭 자체가 안 됨)
+    $("teacherModal").addEventListener("click", function (e) {
+      var card = e.target.closest("[data-assign-teacher]");
+      if (card) { assignTeacherFromModal(card.getAttribute("data-assign-teacher")); return; }
     });
-    // 관리자: 매칭 승인/거절/종료
+    // 관리자: 매칭 승인/거절/종료 · [👨‍🏫 강사배정] 모달 열기
     $("viewAdmin").addEventListener("click", function (e) {
       var btn;
+      if ((btn = e.target.closest("[data-adm-assign]"))) {
+        openTeacherModal(btn.getAttribute("data-adm-assign")); return;
+      }
       if ((btn = e.target.closest("[data-adm-approve]"))) {
         var id = btn.getAttribute("data-adm-approve");
-        var card = btn.closest("[data-admin-booking]");
-        var sel = card ? card.querySelector("[data-teacher-select]") : null;
-        doApproveBooking(id, sel ? sel.value : "", btn); return;
+        var bk = findBookingById(id);
+        var tid = assignedTeacherId(bk);
+        // 배정된 강사가 없으면 친절하게 안내하고 강사배정 모달을 자동으로 연다 (실수 방지)
+        if (!tid) {
+          toast("👨‍🏫 먼저 담당 강사를 배정해 주세요. 강사배정 창을 엽니다.");
+          openTeacherModal(id);
+          return;
+        }
+        // 배정 후 그 사이 다른 수업이 생겼으면 승인하지 않고 모달에서 다시 고르게 한다 (더블부킹 방지)
+        if (bk && teacherOverlapFor(tid, bk)) {
+          toast("⚠️ 배정한 선생님이 이 시간대에 다른 수업이 있습니다. 다른 선생님을 배정해 주세요.");
+          openTeacherModal(id);
+          return;
+        }
+        doApproveBooking(id, tid, btn); return;
       }
       if ((btn = e.target.closest("[data-adm-reject]"))) {
         doBookingAction("reject_class_booking", btn.getAttribute("data-adm-reject"), btn, "수업 요청을 반려했습니다."); return;
