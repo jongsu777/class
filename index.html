@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>수업 스케줄링 보드 · class.jskim.kr</title>
-<meta name="description" content="jskim.kr 수업 스케줄링 보드 — 30분 시간 등록 · 매칭(신청) · 입장 (승인된 강의보드 회원 전용)">
+<title>수업요청 · 나의 강의실 · class.jskim.kr</title>
+<meta name="description" content="jskim.kr 강의실 보드 — 수업요청 · 관리자 승인 · 나의 강의실 캘린더 · 10분 전 입장 (승인된 강의보드 회원 전용)">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="강의실 보드">
-<meta property="og:title" content="🏫 수업 스케줄링 보드 · class.jskim.kr">
-<meta property="og:description" content="jskim.kr 수업 스케줄링 보드 — 30분 시간 등록 · 매칭(신청) · 입장">
+<meta property="og:title" content="📝 수업요청 · 🗓️ 나의 강의실 · class.jskim.kr">
+<meta property="og:description" content="jskim.kr 강의실 보드 — 수업요청 · 관리자 승인 · 나의 강의실 캘린더 · 10분 전 입장">
 <meta property="og:url" content="https://class.jskim.kr/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='32' font-weight='800' text-anchor='middle' fill='%23fff'%3E%F0%9F%8F%AB%3C/text%3E%3C/svg%3E">
@@ -538,6 +538,7 @@ body.auth-locked #appMain { display: none; }
 .bk-meta { font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
 .bk-meta b { color: var(--text); }
 .bk-memo { font-size: 12px; font-weight: 600; color: var(--text); background: var(--fill); border-radius: 8px; padding: 5px 9px; line-height: 1.5; overflow-wrap: anywhere; }
+.bk-title { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.35; overflow-wrap: anywhere; }
 .bk-window { font-size: 11.5px; font-weight: 700; color: var(--faint); line-height: 1.5; }
 .bk-times { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
 .bk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
@@ -581,9 +582,14 @@ body.auth-locked #appMain { display: none; }
   display: inline-flex; align-items: center; padding: 0 5px; border-radius: 999px;
   background: var(--live-bg); color: var(--live-fg); font-size: 9px; font-weight: 800; line-height: 1.5; white-space: nowrap;
 }
+.cal-class {
+  display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 8.5px; font-weight: 800; color: var(--info-fg); line-height: 1.25;
+}
 @media (max-width: 420px) {
   .cal-cell { min-height: 44px; font-size: 12px; }
   .cal-grid { gap: 3px; }
+  .cal-class { font-size: 8px; }
 }
 .past-wrap { margin-top: 2px; }
 .past-wrap summary { cursor: pointer; font-size: 12.5px; font-weight: 800; color: var(--quiet); padding: 6px 2px; }
@@ -740,34 +746,72 @@ body.auth-locked #appMain { display: none; }
     </div>
   </div>
   <nav class="main-menu" id="mainMenu" role="tablist" aria-label="주요 메뉴">
-    <button type="button" class="mm-tab active" data-menu="slots" role="tab" aria-selected="true" aria-controls="viewSlots" id="tabSlots">📅 수업 일정(매칭)</button>
+    <button type="button" class="mm-tab active" data-menu="request" role="tab" aria-selected="true" aria-controls="viewRequest" id="tabRequest">📝 수업요청</button>
     <button type="button" class="mm-tab" data-menu="mine" role="tab" aria-selected="false" aria-controls="viewMine" id="tabMine">🗓️ 나의 강의실</button>
-    <button type="button" class="mm-tab" data-menu="host" role="tab" aria-selected="false" aria-controls="viewHost" id="tabHost">🕒 시간 등록</button>
     <button type="button" class="mm-tab" data-menu="admin" role="tab" aria-selected="false" aria-controls="viewAdmin" id="tabAdmin" hidden>🛠️ 관리자</button>
   </nav>
 </header>
 
 <main class="wrap" id="appMain">
 
-  <!-- ===== 📅 수업 일정(매칭) ===== -->
-  <div class="view-pane" id="viewSlots" role="tabpanel" aria-labelledby="tabSlots">
+  <!-- ===== 📝 수업요청 ===== -->
+  <div class="view-pane" id="viewRequest" role="tabpanel" aria-labelledby="tabRequest">
     <section class="page-header ph-hero" aria-label="페이지 안내">
-      <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>📅 수업 일정(매칭)</b></nav>
-      <h2 class="ph-title">📅 수업 일정(매칭) — 등록된 시간표</h2>
-      <p class="ph-sub">회원이 등록한 <b>30분 수업 시간</b>입니다. 원하는 시간의 <b>[신청]</b>을 누르면 매칭이 접수되고, 관리자 승인 후 확정됩니다. (<b>자동 승인 ON</b>이면 즉시 확정) 모든 시각은 <b>KST(한국시간)</b> 기준입니다.</p>
+      <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>📝 수업요청</b></nav>
+      <h2 class="ph-title">📝 수업요청</h2>
+      <p class="ph-sub"><b>수업일자 · 수업시간 · 수업명</b> 세 가지만 정해서 <b>[수업요청]</b>을 누르세요. 관리자가 승인하면 <b>🗓️ 나의 강의실</b> 월간 캘린더에 해당 날짜 배지·수업명으로 등록되고, <b>수업 시작 10분 전 ~ 수업 종료 시각</b> 사이에만 <b>[🎥 입장]</b> 버튼이 열립니다. 모든 시각은 <b>KST(한국시간)</b> 기준입니다.</p>
     </section>
 
-    <section class="panel" aria-label="등록된 시간 목록">
+    <section class="panel" aria-label="수업 요청">
       <div class="panel-head">
         <div class="panel-title-wrap">
-          <h3 class="panel-title">🗓️ 등록된 시간</h3>
-          <div class="panel-summary" id="slotsSummary">불러오는 중…</div>
-        </div>
-        <div class="panel-actions">
-          <button type="button" class="btn ghost" id="btnSlotsReload" title="Supabase에서 다시 불러오기">🔄 새로고침</button>
+          <h3 class="panel-title">📝 수업 요청하기</h3>
+          <div class="panel-summary" id="requestSummary">입력 항목 3개 — 수업일자 · 수업시간 · 수업명</div>
         </div>
       </div>
-      <div class="list" id="slotList" aria-live="polite"></div>
+      <form id="requestForm" class="form" novalidate>
+        <div class="field-row">
+          <label class="field"><span>수업일자 (KST)</span><input id="reqDate" type="date" required></label>
+          <label class="field"><span>수업시간 (KST)</span><select id="reqTime" required></select></label>
+        </div>
+        <label class="field"><span>수업명 (날짜·시간을 바꾸면 자동 변경 — 직접 입력해도 됩니다)</span><input id="reqTitle" type="text" maxlength="120" autocomplete="off" placeholder="20270101_2000 수업" required></label>
+        <div class="setting-row">
+          <span class="field-hint" id="titleHint">날짜·시간을 바꾸면 <b>YYYYMMDD_HHMM 수업</b> 형식으로 자동으로 바뀝니다. 직접 고친 뒤에는 <b>↺ 자동</b>을 누르면 되돌아갑니다.</span>
+          <button type="button" class="btn ghost" id="btnTitleAuto" title="수업일자·수업시간 기준 수업명으로 되돌리기">↺ 자동</button>
+        </div>
+        <div class="form-msg" id="reqMsg" role="status"></div>
+        <div class="setting-row">
+          <button type="submit" class="btn primary" id="btnRequest">수업요청</button>
+          <span class="field-hint">요청 후 <b>관리자 승인</b>을 기다립니다. 승인되면 <b>🗓️ 나의 강의실</b> 캘린더에 해당 날짜 배지·수업명으로 표시됩니다.</span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-label="내 수업요청 내역">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <h3 class="panel-title">📋 내 수업요청 내역</h3>
+          <div class="panel-summary" id="myReqSummary">불러오는 중…</div>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn ghost" id="btnReqReload" title="Supabase에서 다시 불러오기">🔄 새로고침</button>
+        </div>
+      </div>
+      <div class="list" id="myReqList" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-label="표시 이름">
+      <details class="past-wrap" id="profileWrap">
+        <summary>👤 표시 이름 (선택) — <span id="profileSummary">불러오는 중…</span></summary>
+        <form id="profileForm" class="form" novalidate style="margin-top:8px">
+          <label class="field"><span>표시 이름 (선택 · 최대 60자 · 비워 두면 이메일 앞자리)</span><input id="pfName" type="text" maxlength="60" autocomplete="nickname" placeholder="예: 김종수"></label>
+          <div class="form-msg" id="profileMsg" role="status"></div>
+          <div class="setting-row">
+            <button type="submit" class="btn primary" id="btnSaveProfile">표시 이름 저장</button>
+            <span class="field-hint">관리자 승인 대기열에 신청자 이름으로 보입니다.</span>
+          </div>
+        </form>
+      </details>
     </section>
   </div>
 
@@ -776,7 +820,7 @@ body.auth-locked #appMain { display: none; }
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🗓️ 나의 강의실</b></nav>
       <h2 class="ph-title">🗓️ 나의 강의실</h2>
-      <p class="ph-sub">내가 등록한 시간에 들어온 매칭과 내가 신청한 매칭을 <b>월간 캘린더</b>에서 한눈에 봅니다. 오늘 날짜를 기본으로 보여 주고, 다른 날짜를 누르면 그 날의 수업이 나타납니다. 확정된 매칭은 <b>수업 시작 10분 전 ~ 종료 10분 후</b> 사이에만 <b>[🎥 입장]</b> 버튼이 열립니다. <b>먼저 입장을 누른 분이 Zoom 강의실을 개설</b>하고, 다음 분은 같은 방으로 합류합니다.</p>
+      <p class="ph-sub">승인 대기·승인된 내 수업을 <b>월간 캘린더</b>에서 한눈에 봅니다. 오늘 날짜를 기본으로 보여 주고, 다른 날짜를 누르면 그 날의 수업이 나타납니다. 승인된 수업은 <b>수업 시작 10분 전 ~ 수업 종료 시각</b> 사이에만 <b>[🎥 입장]</b> 버튼이 열리고, 그 전에는 <b>시작 10분 전 열림</b> 안내만 보입니다. <b>먼저 입장을 누른 분이 Zoom 강의실을 개설</b>하고, 다음 분은 같은 방으로 합류합니다.</p>
     </section>
 
     <section class="panel" aria-label="수업 캘린더">
@@ -801,72 +845,9 @@ body.auth-locked #appMain { display: none; }
       </div>
       <div class="list" id="mineList" aria-live="polite"></div>
       <details class="past-wrap" id="minePastWrap" hidden>
-        <summary>지난 매칭 보기 (<span id="minePastCount">0</span>)</summary>
+        <summary>지난 수업 보기 (<span id="minePastCount">0</span>)</summary>
         <div class="list" id="minePastList" aria-live="polite" style="margin-top:6px"></div>
       </details>
-    </section>
-  </div>
-
-  <!-- ===== 🕒 시간 등록 ===== -->
-  <div class="view-pane" id="viewHost" role="tabpanel" aria-labelledby="tabHost" hidden>
-    <section class="page-header ph-hero" aria-label="페이지 안내">
-      <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🕒 시간 등록</b></nav>
-      <h2 class="ph-title">🕒 시간 등록</h2>
-      <p class="ph-sub">내가 수업할 수 있는 날짜와 시각을 <b>30분 단위</b>로 등록합니다. 메모를 남기면 다른 회원이 보고 <b>[신청]</b>할 수 있습니다. <b>표시 이름</b>은 비워 두어도 이메일 앞자리로 자동 설정됩니다. Zoom 링크는 따로 등록하지 않습니다 — 약속 시간에 <b>[🎥 입장]</b>을 누르면 강의실이 자동으로 열립니다.</p>
-    </section>
-
-    <section class="panel" aria-label="내 프로필">
-      <div class="panel-head">
-        <div class="panel-title-wrap">
-          <h3 class="panel-title">👤 내 프로필</h3>
-          <div class="panel-summary" id="profileSummary">불러오는 중…</div>
-        </div>
-      </div>
-      <form id="profileForm" class="form" novalidate>
-        <div class="field-row">
-          <label class="field"><span>표시 이름 (선택 · 최대 60자 · 비워 두면 이메일 앞자리)</span><input id="pfName" type="text" maxlength="60" autocomplete="nickname" placeholder="예: 김종수"></label>
-        </div>
-        <label class="field"><span>소개 (선택 · 최대 300자)</span><textarea id="pfBio" rows="2" maxlength="300" placeholder="수업 소개 한 줄"></textarea></label>
-        <div class="form-msg" id="profileMsg" role="status"></div>
-        <div class="setting-row">
-          <button type="submit" class="btn primary" id="btnSaveProfile">프로필 저장</button>
-          <span class="field-hint">표시 이름은 신청하는 상대에게 보입니다. 비워 두고 시간을 등록해도 이메일 앞자리로 자동 저장됩니다. Zoom 링크 입력칸은 없습니다.</span>
-        </div>
-      </form>
-    </section>
-
-    <section class="panel" aria-label="스케줄 등록">
-      <div class="panel-head">
-        <div class="panel-title-wrap">
-          <h3 class="panel-title">🕒 스케줄 등록</h3>
-          <div class="panel-summary" id="slotMinutesSummary"></div>
-        </div>
-      </div>
-      <form id="openSlotForm" class="form" novalidate>
-        <div class="field-row">
-          <label class="field"><span>날짜 (KST)</span><input id="slotDate" type="date" required></label>
-          <label class="field"><span>시작 시각 (KST)</span><select id="slotTime" required></select></label>
-        </div>
-        <label class="field"><span>메모 (선택 · 최대 200자)</span><input id="slotNote" type="text" maxlength="200" placeholder="예: 수학 심화 — 질문 환영"></label>
-        <div class="form-msg" id="slotMsg" role="status"></div>
-        <div class="setting-row">
-          <button type="submit" class="btn primary" id="btnOpenSlot">시간 등록</button>
-          <span class="field-hint">같은 시간대에 겹치는 일정은 등록할 수 없습니다. 표시 이름을 저장하지 않아도 이메일 앞자리로 바로 등록됩니다.</span>
-        </div>
-      </form>
-    </section>
-
-    <section class="panel" aria-label="내가 등록한 시간">
-      <div class="panel-head">
-        <div class="panel-title-wrap">
-          <h3 class="panel-title">📌 내가 등록한 시간</h3>
-          <div class="panel-summary" id="mySlotsSummary">불러오는 중…</div>
-        </div>
-        <div class="panel-actions">
-          <button type="button" class="btn ghost" id="btnHostReload" title="Supabase에서 다시 불러오기">🔄 새로고침</button>
-        </div>
-      </div>
-      <div class="list" id="mySlotsList" aria-live="polite"></div>
     </section>
   </div>
 
@@ -874,8 +855,8 @@ body.auth-locked #appMain { display: none; }
   <div class="view-pane" id="viewAdmin" role="tabpanel" aria-labelledby="tabAdmin" hidden>
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🛠️ 관리자</b></nav>
-      <h2 class="ph-title">🛠️ 관리자 — 승인 대기 · 실시간 상태판 · 설정</h2>
-      <p class="ph-sub">강의보드 가입 신청자를 승인하고, 매칭 승인·거절과 수업 상태(<b>⬜ 매칭 · 🟡 대기 · 🟢 수업 중 · 🔴 노쇼 의심 · ✅ 종료</b>)를 실시간으로 지켜봅니다. <b>자동 승인</b> 스위치를 켜면 신청이 즉시 매칭 확정됩니다.</p>
+      <h2 class="ph-title">🛠️ 관리자 — 수업 승인 · 실시간 상태판 · 설정</h2>
+      <p class="ph-sub">강의보드 가입 신청자를 승인하고, <b>수업 요청</b>을 승인·반려하며 수업 상태(<b>⬜ 매칭 · 🟡 대기 · 🟢 수업 중 · 🔴 노쇼 의심 · ✅ 종료</b>)를 실시간으로 지켜봅니다. <b>자동 승인</b> 스위치를 켜면 수업 요청이 즉시 확정됩니다.</p>
     </section>
 
     <section class="panel" aria-label="승인 대기 회원">
@@ -904,10 +885,10 @@ body.auth-locked #appMain { display: none; }
       </div>
       <div class="stage-chips" id="admStageChips" aria-label="상태별 건수"></div>
 
-      <h4 class="panel-title" style="font-size:14px;margin-top:4px">⏳ 승인 대기 매칭 (신청)</h4>
+      <h4 class="panel-title" style="font-size:14px;margin-top:4px">⏳ 승인 대기 수업 (요청)</h4>
       <div class="list" id="admRequests" aria-live="polite"></div>
 
-      <h4 class="panel-title" style="font-size:14px;margin-top:4px">📋 진행 상태판 (매칭 확정 · 종료)</h4>
+      <h4 class="panel-title" style="font-size:14px;margin-top:4px">📋 진행 상태판 (승인됨 · 종료)</h4>
       <div class="list" id="admBoardList" aria-live="polite"></div>
     </section>
 
@@ -918,14 +899,14 @@ body.auth-locked #appMain { display: none; }
           <div class="panel-summary" id="admSettingsSummary"></div>
         </div>
       </div>
-      <div class="notice n-info" id="autoApproveNotice">매칭 승인 방식: <b id="autoApproveDesc">관리자 수동 승인 (신청 → 승인 후 확정)</b></div>
+      <div class="notice n-info" id="autoApproveNotice">수업 승인 방식: <b id="autoApproveDesc">관리자 수동 승인 (신청 → 승인 후 확정)</b></div>
       <div class="setting-row">
         <label class="switch" id="autoApproveLabel">
           <input type="checkbox" id="setAutoApprove" aria-label="자동 승인">
           <span class="track" aria-hidden="true"></span>
           <span class="switch-text off" id="autoApproveText">자동 승인 OFF</span>
         </label>
-        <span class="field-hint">켜면 신청이 즉시 <b>매칭 확정(confirmed)</b>됩니다. 끄면 신청(requested) → 관리자 승인.</span>
+        <span class="field-hint">켜면 신청이 즉시 <b>수업 확정(confirmed)</b>됩니다. 끄면 신청(requested) → 관리자 승인.</span>
       </div>
       <form id="settingsForm" class="form" novalidate>
         <div class="settings-grid">
@@ -955,8 +936,8 @@ body.auth-locked #appMain { display: none; }
 <!-- 잠금 게이트 -->
 <section id="authGate" class="gate" hidden aria-label="접근 안내">
   <div class="gate-ico" aria-hidden="true">🏫</div>
-  <h2 class="gate-title">수업 스케줄링 보드 · class.jskim.kr</h2>
-  <p class="gate-desc">승인된 강의보드 회원이 30분 수업 시간을 등록하고<br>매칭(신청)·입장하는 스케줄링 보드입니다.<br>로그인 후 이용할 수 있습니다.</p>
+  <h2 class="gate-title">수업 요청 · 나의 강의실 · class.jskim.kr</h2>
+  <p class="gate-desc">승인된 강의보드 회원이 수업을 요청하고<br>관리자 승인 후 나의 강의실 캘린더에서 입장하는 보드입니다.<br>로그인 후 이용할 수 있습니다.</p>
   <button type="button" class="gate-btn" id="gateLoginBtn">로그인 / 회원가입</button>
   <div class="gate-note" id="gateNote" hidden></div>
   <div class="gate-foot">jskim.kr 통합 회원 계정 · 회원가입 시 가입 경로 <b>class</b> 로 신청됩니다.</div>
@@ -988,26 +969,6 @@ body.auth-locked #appMain { display: none; }
   </div>
 </div>
 
-<!-- 매칭 신청 모달 -->
-<div class="modal" id="bookModal" hidden role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
-  <div class="modal-card narrow">
-    <div class="modal-head">
-      <h3 id="bookModalTitle">📅 수업 신청</h3>
-      <button type="button" class="modal-x" data-close="bookModal" aria-label="닫기">✕</button>
-    </div>
-    <div class="notice n-info" id="bookInfo"></div>
-    <form id="bookForm" class="form" novalidate>
-      <label class="field"><span>메모 (선택 · 최대 300자)</span><textarea id="bookMemo" rows="2" maxlength="300" placeholder="예: 질문할 내용 한 줄"></textarea></label>
-      <div class="form-msg" id="bookMsg" role="status"></div>
-      <div class="modal-foot">
-        <span class="spacer"></span>
-        <button type="button" class="btn ghost" data-close="bookModal">취소</button>
-        <button type="submit" class="btn primary" id="bookSubmit">신청</button>
-      </div>
-    </form>
-  </div>
-</div>
-
 <!-- 입장 안내 모달 (v3: Zoom 연동 준비 중 — 먼저 누른 사람이 강의실 개설, 다음 사람은 같은 방 합류) -->
 <div class="modal" id="joinModal" hidden role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
   <div class="modal-card narrow">
@@ -1020,7 +981,7 @@ body.auth-locked #appMain { display: none; }
     <ol class="join-flow" id="joinFlow" aria-label="입장 흐름 안내">
       <li><b>먼저 입장</b>을 누른 분이 <b>Zoom 강의실을 1번 개설</b>합니다. (고정 호스트·방장 없음)</li>
       <li>늦게 들어오는 분은 이미 만들어진 <b>같은 방</b>으로 합류합니다.</li>
-      <li>입장 버튼은 약속 <b>시작 10분 전 ~ 종료 10분 후</b>에만 열립니다.</li>
+      <li>입장 버튼은 약속 <b>시작 10분 전 ~ 수업 종료 시각</b>에만 열립니다.</li>
     </ol>
     <div class="field-hint" id="joinHint">Zoom OAuth 연결이 완료되면 이 버튼 하나로 강의실이 자동 생성·입장됩니다. 지금은 안내만 표시되며 링크나 방은 만들지 않습니다.</div>
     <div class="modal-foot">
@@ -1064,14 +1025,17 @@ body.auth-locked #appMain { display: none; }
     memo_too_long: "메모는 300자 이하로 입력해 주세요.",
     date_time_required: "날짜와 시작 시각을 선택해 주세요.",
     invalid_start_time: "시작 시각은 슬롯 단위에 맞춰 선택해 주세요.",
-    slot_in_past: "이미 지난 시간은 등록하거나 신청할 수 없습니다.",
+    slot_in_past: "이미 지난 시간에는 수업을 요청할 수 없습니다.",
     slot_conflict: "같은 시간대에 이미 등록된 시간이 있습니다.",
     slot_has_active_bookings: "진행 중인 신청·매칭을 먼저 거절·취소한 뒤 닫아 주세요.",
     slot_closed: "닫힌 시간은 신청할 수 없습니다.",
     slot_already_booked: "이미 신청되었거나 매칭된 시간입니다.",
     self_booking_not_allowed: "본인이 등록한 시간은 신청할 수 없습니다.",
+    already_requested: "같은 시간에 이미 승인 대기 또는 승인된 수업 요청이 있습니다.",
+    title_too_long: "수업명은 1~120자로 입력해 주세요.",
+    db_v4_pending: "DB 업데이트(v4 SQL) 적용 대기 중입니다.",
     booking_conflict: "같은 시간에 이미 매칭(호스트 또는 게스트)이 있어 신청할 수 없습니다.",
-    not_confirmed: "확정된 매칭만 입장할 수 있습니다. (관리자 승인 대기 중)",
+    not_confirmed: "승인된 수업만 입장할 수 있습니다. (관리자 승인 대기 중)",
     join_too_early: "입장 버튼은 수업 시작 전 입장 가능 시간에 열립니다.",
     join_window_closed: "입장 가능 시간이 지났습니다.",
     already_ended: "이미 종료된 수업입니다.",
@@ -1102,12 +1066,12 @@ body.auth-locked #appMain { display: none; }
     lastRefreshAt: 0,
     refreshInFlight: null,
     keepAliveTimer: null,
-    menu: "slots",
+    menu: "request",
+    titleManual: false,
     loaded: false,
     loadError: [],
     settings: null,
     profile: null,
-    openSlots: [],
     myBookings: [],
     mySlots: [],
     hosts: {},
@@ -1115,7 +1079,6 @@ body.auth-locked #appMain { display: none; }
     allSlots: [],
     members: [],
     membersError: null,
-    pendingSlotId: null,
     calMonth: null,
     calSelected: null,
     rt: { ws: null, status: "off", refSeq: 0, hbTimer: null, reconnectTimer: null, reloadTimer: null, inFlight: false, manualClose: false }
@@ -1171,6 +1134,7 @@ body.auth-locked #appMain { display: none; }
     if (i >= 0) { rest = code.slice(i + 2); code = code.slice(0, i); }
     if (rest) return rest;
     if (ERR_MAP[code]) return ERR_MAP[code];
+    if (/Could not find the function|PGRST202/i.test(raw)) return ERR_MAP.db_v4_pending;
     if (/Invalid login/i.test(raw)) return "이메일 또는 비밀번호가 올바르지 않습니다.";
     if (/already registered/i.test(raw)) return "이미 가입된 이메일입니다.";
     if (/Email not confirmed/i.test(raw)) return "이메일 인증이 완료되지 않았습니다. 메일함을 확인해 주세요.";
@@ -1375,12 +1339,12 @@ body.auth-locked #appMain { display: none; }
         '<p class="gate-desc"><b>' + escapeHtml(email) + '</b> 계정은 승인된 강의보드 회원이 아닙니다.<br>관리자에게 강의보드(class) 권한을 요청해 주세요.</p>' +
         (note ? '<div class="gate-note">' + escapeHtml(note) + '</div>' : '') +
         '<div class="gate-actions"><button type="button" class="gate-btn secondary" id="gateLogoutBtn">로그아웃</button></div>' +
-        '<div class="gate-foot">승인된 회원은 시간 등록(호스트)과 신청(게스트)을 모두 할 수 있습니다.</div>';
+        '<div class="gate-foot">승인된 회원은 수업을 요청하고, 관리자 승인 후 입장할 수 있습니다.</div>';
     } else {
       html =
         '<div class="gate-ico" aria-hidden="true">🏫</div>' +
-        '<h2 class="gate-title">수업 스케줄링 보드 · class.jskim.kr</h2>' +
-        '<p class="gate-desc">승인된 강의보드 회원이 30분 수업 시간을 등록하고<br>매칭(신청)·입장하는 스케줄링 보드입니다.<br>로그인 후 이용할 수 있습니다.</p>' +
+        '<h2 class="gate-title">수업 요청 · 나의 강의실 · class.jskim.kr</h2>' +
+        '<p class="gate-desc">승인된 강의보드 회원이 수업을 요청하고<br>관리자 승인 후 나의 강의실 캘린더에서 입장하는 보드입니다.<br>로그인 후 이용할 수 있습니다.</p>' +
         '<button type="button" class="gate-btn" id="gateLoginBtn">로그인 / 회원가입</button>' +
         (note ? '<div class="gate-note">' + escapeHtml(note) + '</div>' : '') +
         '<div class="gate-foot">jskim.kr 통합 회원 계정 · 회원가입 시 가입 경로 <b>class</b> 로 신청됩니다.</div>';
@@ -1464,7 +1428,6 @@ body.auth-locked #appMain { display: none; }
     var tasks = {
       settings: apiGet("/rest/v1/class_settings?select=*&id=eq.1"),
       profile: apiRpc("get_my_class_profile", {}),
-      openSlots: apiRpc("list_open_slots_public", { p_days: 14 }),
       myBookings: apiGet("/rest/v1/class_bookings?select=*&or=(host_id.eq." + encodeURIComponent(uid) + ",guest_id.eq." + encodeURIComponent(uid) + ")&order=slot_date.asc,start_time.asc"),
       mySlots: apiGet("/rest/v1/class_slots?select=*&host_id=eq." + encodeURIComponent(uid) + "&order=slot_date.asc,start_time.asc"),
       hosts: apiGet("/rest/v1/class_public_hosts?select=user_id,display_name,bio")
@@ -1482,7 +1445,6 @@ body.auth-locked #appMain { display: none; }
       STATE.settings = (res.settings.ok && Array.isArray(res.settings.data) && res.settings.data[0])
         ? normalizeSettings(res.settings.data[0]) : normalizeSettings(null);
       STATE.profile = (res.profile.ok && res.profile.data && typeof res.profile.data === "object") ? res.profile.data : null;
-      STATE.openSlots = (res.openSlots.ok && Array.isArray(res.openSlots.data)) ? res.openSlots.data : [];
       STATE.myBookings = (res.myBookings.ok && Array.isArray(res.myBookings.data)) ? res.myBookings.data : [];
       STATE.mySlots = (res.mySlots.ok && Array.isArray(res.mySlots.data)) ? res.mySlots.data : [];
       STATE.hosts = {};
@@ -1529,7 +1491,7 @@ body.auth-locked #appMain { display: none; }
     return "이름 미등록 회원";
   }
   function durationOf(b) {
-    var pools = [STATE.allSlots || [], STATE.mySlots || [], STATE.openSlots || []];
+    var pools = [STATE.allSlots || [], STATE.mySlots || []];
     for (var p = 0; p < pools.length; p++) {
       for (var i = 0; i < pools[p].length; i++) {
         var s = pools[p][i];
@@ -1563,14 +1525,15 @@ body.auth-locked #appMain { display: none; }
   function statusBadge(b) {
     switch (b.status) {
       case "requested": return '<span class="badge b-wait">⏳ 승인 대기</span>';
-      case "confirmed": return '<span class="badge b-ok">✅ 매칭 확정</span>';
+      case "confirmed": return '<span class="badge b-ok">✅ 승인됨</span>';
       case "done": return '<span class="badge b-done">🏁 종료</span>';
-      case "rejected": return '<span class="badge b-bad">❌ 거절</span>';
-      case "canceled": return '<span class="badge b-off">🚫 취소</span>';
+      case "rejected": return '<span class="badge b-bad">❌ 반려됨</span>';
+      case "canceled": return '<span class="badge b-off">🚫 취소됨</span>';
       default: return '<span class="badge b-off">' + escapeHtml(b.status) + '</span>';
     }
   }
-  function roleBadge(role) {
+  function roleBadge(role, b) {
+    if (b && b.host_id && b.host_id === b.guest_id) return '<span class="badge role-host">📝 내 수업</span>';
     return role === "host"
       ? '<span class="badge role-host">🎤 호스트</span>'
       : '<span class="badge role-guest">🙋 게스트</span>';
@@ -1580,7 +1543,7 @@ body.auth-locked #appMain { display: none; }
   }
   function sortByStartDesc(a, b) { return -sortByStartAsc(a, b); }
 
-  /* ================= 렌더: 수업 일정(매칭) ================= */
+  /* ================= 렌더: 수업요청 (수업일자 · 수업시간 · 수업명 → request_class_session) ================= */
   function slotTimeOptions() {
     var step = STATE.settings.slot_minutes || 30;
     var opts = [];
@@ -1589,44 +1552,101 @@ body.auth-locked #appMain { display: none; }
     }
     return opts;
   }
-  function renderSlots() {
-    var list = $("slotList");
-    var sum = $("slotsSummary");
+  function titleFor(d, t) {
+    var dd = String(d || "").slice(0, 10);
+    var tt = String(t || "").slice(0, 5);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dd) || !/^\d{2}:\d{2}$/.test(tt)) return "";
+    return dd.replace(/-/g, "") + "_" + tt.replace(":", "") + " 수업";
+  }
+  function classTitleOf(b) {
+    if (!b) return "";
+    var t = b.class_title || b.memo;
+    if (t) return String(t);
+    return titleFor(b.slot_date, b.start_time);
+  }
+  function reqAutoTitle() {
+    return titleFor($("reqDate") ? $("reqDate").value : "", $("reqTime") ? $("reqTime").value : "");
+  }
+  function syncRequestTitle(force) {
+    var input = $("reqTitle");
+    if (!input) return;
+    var auto = reqAutoTitle();
+    if (!auto) return;
+    if (force) STATE.titleManual = false;
+    if (!STATE.titleManual) input.value = auto;
+  }
+  // 기본값: 수업일자 = 오늘(KST), 수업시간 = 지금 이후 가장 가까운 슬롯(정시/30분) — 자정을 넘으면 내일 00:00
+  function setReqDefaults() {
+    var dateEl = $("reqDate"), timeEl = $("reqTime");
+    if (!dateEl) return;
+    var step = STATE.settings.slot_minutes || 30;
+    var nowKst = new Date(Date.now() + 9 * 3600 * 1000);
+    var nowMin = nowKst.getUTCHours() * 60 + nowKst.getUTCMinutes();
+    var next = Math.ceil((nowMin + 1) / step) * step;
+    var today = todayKstStr();
+    if (!dateEl.value) {
+      if (next >= 24 * 60) {
+        dateEl.value = new Date(Date.parse(today + "T00:00:00Z") + 86400000).toISOString().slice(0, 10);
+        next = 0;
+      } else {
+        dateEl.value = today;
+      }
+    }
+    if (timeEl) {
+      var opts = slotTimeOptions();
+      if (!timeEl.options.length) {
+        timeEl.innerHTML = opts.map(function (o) { return '<option value="' + o + '">' + o + '</option>'; }).join("");
+        // 셀렉트는 옵션을 채우면 첫 옵션(00:00)이 선택되므로, 기본값은 지금 이후 가장 가까운 슬롯으로 직접 고른다
+        var want = pad2(Math.floor(next / 60)) + ":" + pad2(next % 60);
+        if (opts.indexOf(want) >= 0) timeEl.value = want;
+      }
+    }
+    dateEl.min = today;
+  }
+  function requestCardHtml(b) {
+    var t = bookingTimes(b);
+    var title = classTitleOf(b);
+    var canCancel = (b.status === "requested" || b.status === "confirmed");
+    var actions = "";
+    if (canCancel) actions += '<button type="button" class="btn danger" data-req-cancel="' + attr(b.id) + '">요청 취소</button>';
+    var note = b.status === "rejected" ? "관리자가 반려한 수업 요청입니다."
+      : (b.status === "confirmed" ? "승인 완료 — 🗓️ 나의 강의실 캘린더에 등록되었습니다."
+      : (b.status === "requested" ? "관리자 승인을 기다리고 있습니다."
+      : (b.status === "canceled" ? "취소된 수업 요청입니다." : "종료된 수업입니다.")));
+    return (
+      '<div class="bk-card st-' + attr(b.status) + '" data-req-id="' + attr(b.id) + '">' +
+        '<div class="bk-top">' +
+          '<div class="bk-when"><b>' + escapeHtml(fmtDateKst(b.slot_date)) + '</b><span>' + hmOf(t.start) + ' ~ ' + hmOf(t.end) + ' KST</span></div>' +
+          '<div class="bk-badges">' + statusBadge(b) + '</div>' +
+        '</div>' +
+        '<div class="bk-title">📝 ' + escapeHtml(title) + '</div>' +
+        '<div class="bk-meta">' + note + '</div>' +
+        (actions ? '<div class="bk-actions">' + actions + '</div>' : '') +
+      '</div>'
+    );
+  }
+  function renderRequest() {
+    if (!$("reqDate")) return;
+    setReqDefaults();
+    syncRequestTitle(false);
+    var p = STATE.profile;
+    var psum = $("profileSummary");
+    if (psum) psum.textContent = (p && p.display_name) ? p.display_name : "미등록 (이메일 앞자리로 자동 설정)";
+    var pfName = $("pfName");
+    if (pfName && document.activeElement !== pfName) pfName.value = (p && p.display_name) || "";
+    var list = $("myReqList"), sum = $("myReqSummary");
     if (!list) return;
-    var slots = (STATE.openSlots || []).slice().sort(function (a, b) {
-      return (slotStartMs(a.slot_date, a.start_time) - slotStartMs(b.slot_date, b.start_time)) || (a.slot_id - b.slot_id);
-    });
-    sum.innerHTML = "신청 가능 <b>" + slots.length + "</b>개 · 향후 14일 · " +
-      (STATE.settings.auto_approve_bookings ? "자동 승인 <b>ON</b> (신청 즉시 매칭 확정)" : "관리자 승인 후 매칭 확정");
-    if (!slots.length) {
-      list.innerHTML = '<div class="empty">지금 신청할 수 있는 시간이 없습니다.<br>🕒 <b>시간 등록</b> 탭에서 내가 가능한 시간을 등록해 보세요.</div>';
+    var all = (STATE.myBookings || []).slice();
+    var active = all.filter(function (b) { return b.status === "requested" || b.status === "confirmed"; }).sort(sortByStartAsc);
+    var closed = all.filter(function (b) { return b.status !== "requested" && b.status !== "confirmed"; }).sort(sortByStartDesc);
+    var cntReq = active.filter(function (b) { return b.status === "requested"; }).length;
+    var cntConf = active.filter(function (b) { return b.status === "confirmed"; }).length;
+    sum.innerHTML = "승인 대기 <b>" + cntReq + "</b> · 승인됨 <b>" + cntConf + "</b> · 반려·취소·종료 <b>" + closed.length + "</b>";
+    if (!all.length) {
+      list.innerHTML = '<div class="empty">아직 수업요청 내역이 없습니다.<br>위에서 <b>수업일자 · 수업시간 · 수업명</b>을 정하고 <b>[수업요청]</b>을 눌러 보세요.</div>';
       return;
     }
-    var html = "";
-    var lastDate = "";
-    slots.forEach(function (s) {
-      if (s.slot_date !== lastDate) {
-        if (lastDate) html += "</div>";
-        html += '<div class="date-sep">📅 ' + escapeHtml(fmtDateKst(s.slot_date)) + "</div>";
-        html += '<div class="list">';
-        lastDate = s.slot_date;
-      }
-      var st = slotStartMs(s.slot_date, s.start_time);
-      var dur = s.duration_min || STATE.settings.slot_minutes || 30;
-      var hostName = s.host_display_name || "이름 미등록 회원";
-      html +=
-        '<div class="slot-item">' +
-          '<div class="slot-time"><b>' + hmOf(st) + '</b><span>~ ' + hmOf(st + dur * 60000) + ' · ' + dur + '분</span></div>' +
-          '<div class="slot-main">' +
-            '<div class="slot-host">👤 <b>' + escapeHtml(hostName) + '</b><span class="badge b-off">' + dur + '분 수업</span></div>' +
-            (s.host_bio ? '<div class="slot-bio">' + escapeHtml(s.host_bio) + '</div>' : '') +
-            (s.note ? '<div class="slot-note">📝 ' + escapeHtml(s.note) + '</div>' : '') +
-          '</div>' +
-          '<div class="slot-act"><button type="button" class="btn primary" data-book-slot="' + attr(s.slot_id) + '">신청</button></div>' +
-        '</div>';
-    });
-    if (lastDate) html += "</div>";
-    list.innerHTML = html;
+    list.innerHTML = active.concat(closed).map(requestCardHtml).join("");
   }
 
   /* ================= 렌더: 나의 강의실 (월간 캘린더 + 날짜별 수업 + 입장) ================= */
@@ -1638,12 +1658,12 @@ body.auth-locked #appMain { display: none; }
     return y + "-" + pad2(m + 1);
   }
   function calDateStr(y, m, d) { return y + "-" + pad2(m) + "-" + pad2(d); }
-  // 입장 가능 조건: confirmed + 종료 전 + [시작 join_open_before_min분 전 ~ 종료 auto_end_after_min분 후]
+  // 입장 가능 조건(v4 지시): confirmed + 종료 전 + [시작 join_open_before_min분 전 ~ 수업 종료 시각]
   function joinableNow(b) {
     if (!b || b.status !== "confirmed" || b.ended_at) return false;
     var t = bookingTimes(b);
     var now = Date.now();
-    return now >= t.opens && now <= t.closes;
+    return now >= t.opens && now <= t.end;
   }
   function ensureCalState() {
     var today = todayKstStr();
@@ -1680,10 +1700,13 @@ body.auth-locked #appMain { display: none; }
       var dayList = byDate[ds] || [];
       var joinable = dayList.some(function (b) { return joinableNow(b); });
       var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.calSelected ? " selected" : "") + (dayList.length ? " has-bk" : "");
-      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (dayList.length ? ", 수업 " + dayList.length + "개" : ", 수업 없음") + (joinable ? ", 지금 입장 가능" : "");
+      var firstB = dayList.length ? dayList.slice().sort(sortByStartAsc)[0] : null;
+      var firstTitle = firstB ? classTitleOf(firstB) : "";
+      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (dayList.length ? ", 수업 " + dayList.length + "개 — " + dayList.map(classTitleOf).join(", ") : ", 수업 없음") + (joinable ? ", 지금 입장 가능" : "");
       html += '<button type="button" class="' + cls + '" data-cal-date="' + ds + '" aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.calSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
         (dayList.length ? '<span class="cal-badge" aria-hidden="true">' + dayList.length + '</span>' : '') +
+        (firstTitle ? '<span class="cal-class">' + escapeHtml(firstTitle) + '</span>' : '') +
         (joinable ? '<span class="cal-join">입장</span>' : '') +
       '</button>';
     }
@@ -1711,7 +1734,7 @@ body.auth-locked #appMain { display: none; }
     sum.innerHTML = "선택한 날짜 <b>" + escapeHtml(fmtDateKst(sel)) + "</b> · 오늘 수업 <b>" + todayActive + "</b>건 · 진행 중 <b>" + active.length + "</b>건 (승인 대기 " + cntReq + " · 확정 " + cntConf + ")";
     var onSel = active.filter(function (b) { return b.slot_date === sel; }).concat(closed.filter(function (b) { return b.slot_date === sel; }));
     if (!onSel.length) {
-      list.innerHTML = '<div class="empty">' + escapeHtml(fmtDateKst(sel)) + '에 매칭된 수업이 없습니다.<br>📅 <b>수업 일정(매칭)</b>에서 등록된 시간에 [신청]하거나, 🕒 <b>시간 등록</b>으로 내 시간을 등록해 보세요.</div>';
+      list.innerHTML = '<div class="empty">' + escapeHtml(fmtDateKst(sel)) + '에 예정된 수업이 없습니다.<br>📝 <b>수업요청</b> 탭에서 날짜·시간·수업명을 정해 수업을 요청해 보세요.</div>';
     } else {
       list.innerHTML = onSel.map(bookingCardHtml).join("");
     }
@@ -1729,26 +1752,27 @@ body.auth-locked #appMain { display: none; }
     var now = Date.now();
     var dur = durationOf(b);
     var s = STATE.settings;
+    var selfReq = !!(b.host_id && b.host_id === b.guest_id);
     var otherId = role === "host" ? b.guest_id : b.host_id;
     var otherLabel = role === "host" ? "게스트" : "호스트";
+    var title = classTitleOf(b);
     var canJoin = joinableNow(b);
     var joinHint = "";
     if (b.status === "confirmed" && !b.ended_at && !canJoin) {
       if (now < t.opens) joinHint = "🎥 입장은 시작 " + s.join_open_before_min + "분 전 열림 (" + hmOf(t.opens) + ")";
-      else if (now > t.closes) joinHint = "🎥 입장 가능 시간이 지났습니다 (" + hmOf(t.closes) + "까지)";
+      else joinHint = "⏳ 수업 시간이 종료되었습니다 (" + hmOf(t.end) + " 종료)";
     }
     var actions = "";
     if (b.status === "requested") {
-      if (role === "host") {
-        actions += '<span class="bk-hint">관리자 승인 대기 중</span>';
-        if (isAdmin()) actions += '<button type="button" class="btn ok-btn" data-bk-approve="' + attr(b.id) + '">승인</button>';
-        actions += '<button type="button" class="btn danger" data-bk-reject="' + attr(b.id) + '">거절</button>';
-      } else {
-        actions += '<span class="bk-hint">관리자 승인 대기 중</span>';
-        actions += '<button type="button" class="btn danger" data-bk-cancel="' + attr(b.id) + '">취소</button>';
+      actions += '<span class="bk-hint">관리자 승인 대기 중</span>';
+      if (isAdmin()) {
+        actions += '<button type="button" class="btn ok-btn" data-bk-approve="' + attr(b.id) + '">승인</button>';
+        actions += '<button type="button" class="btn danger" data-bk-reject="' + attr(b.id) + '">반려</button>';
       }
+      actions += '<button type="button" class="btn danger" data-bk-cancel="' + attr(b.id) + '">요청 취소</button>';
     } else if (b.status === "confirmed") {
-      // [🎥 입장] 버튼은 입장 창(시작 N분 전 ~ 종료 후 N분) 안에서만 렌더한다. 그 전에는 버튼 자체를 숨기고 안내만 보여 준다.
+      // [🎥 입장] 버튼은 입장 창(수업 시작 N분 전 ~ 수업 종료 시각) 안에서만 렌더한다.
+      // 그 전에는 버튼 자체를 숨기고 "시작 10분 전 열림" 안내만, 종료 시각이 지나면 버튼을 숨기고 종료 안내만 보여 준다.
       if (canJoin) actions += '<button type="button" class="btn primary" data-bk-join="' + attr(b.id) + '">🎥 입장</button>';
       if (role === "host" || isAdmin()) actions += '<button type="button" class="btn ok-btn" data-bk-end="' + attr(b.id) + '">🏁 수업 종료</button>';
       actions += '<button type="button" class="btn danger" data-bk-cancel="' + attr(b.id) + '">취소</button>';
@@ -1764,93 +1788,18 @@ body.auth-locked #appMain { display: none; }
       '<div class="bk-card st-' + attr(b.status) + '" data-booking-id="' + attr(b.id) + '">' +
         '<div class="bk-top">' +
           '<div class="bk-when"><b>' + escapeHtml(fmtDateKst(b.slot_date)) + '</b><span>' + hmOf(t.start) + ' ~ ' + hmOf(t.end) + ' KST</span></div>' +
-          '<div class="bk-badges">' + roleBadge(role) + statusBadge(b) + '</div>' +
+          '<div class="bk-badges">' + roleBadge(role, b) + statusBadge(b) + '</div>' +
         '</div>' +
-        '<div class="bk-meta">' + otherLabel + ': <b>' + escapeHtml(profileName(otherId)) + '</b> · ' + dur + '분 수업</div>' +
-        (b.memo ? '<div class="bk-memo">📝 ' + escapeHtml(b.memo) + '</div>' : '') +
-        (b.status === "confirmed" ? '<div class="bk-window">🎥 입장 가능: ' + hmOf(t.opens) + ' ~ ' + hmOf(t.closes) + ' (시작 ' + s.join_open_before_min + '분 전 ~ 종료 후 ' + s.auto_end_after_min + '분 · 그 전에는 입장 버튼이 보이지 않습니다)</div>' : '') +
+        '<div class="bk-title">📝 ' + escapeHtml(title) + '</div>' +
+        '<div class="bk-meta">' + (selfReq
+          ? '신청자: <b>' + escapeHtml(profileName(b.guest_id)) + '</b> · ' + dur + '분 수업'
+          : otherLabel + ': <b>' + escapeHtml(profileName(otherId)) + '</b> · ' + dur + '분 수업') + '</div>' +
+        (b.memo && b.memo !== title ? '<div class="bk-memo">📝 ' + escapeHtml(b.memo) + '</div>' : '') +
+        (b.status === "confirmed" ? '<div class="bk-window">🎥 입장 가능: ' + hmOf(t.opens) + ' ~ ' + hmOf(t.end) + ' (시작 ' + s.join_open_before_min + '분 전 ~ 수업 종료 시각 · 그 전에는 입장 버튼이 보이지 않습니다)</div>' : '') +
         times +
         (actions ? '<div class="bk-actions">' + actions + '</div>' : '') +
       '</div>'
     );
-  }
-
-  /* ================= 렌더: 시간 등록 ================= */
-  function fillSlotTimeOptions() {
-    var sel = $("slotTime");
-    if (!sel) return;
-    var prev = sel.value;
-    var opts = slotTimeOptions();
-    sel.innerHTML = opts.map(function (o) { return '<option value="' + o + '">' + o + '</option>'; }).join("");
-    if (prev && opts.indexOf(prev) >= 0) { sel.value = prev; return; }
-    // 기본값: 지금(KST) 이후 가장 가까운 슬롯
-    var nowKst = new Date(Date.now() + 9 * 3600 * 1000);
-    var nowMin = nowKst.getUTCHours() * 60 + nowKst.getUTCMinutes();
-    var step = STATE.settings.slot_minutes || 30;
-    var next = Math.ceil((nowMin + 1) / step) * step;
-    if (next >= 24 * 60) next = 0;
-    var want = pad2(Math.floor(next / 60)) + ":" + pad2(next % 60);
-    if (opts.indexOf(want) >= 0) sel.value = want;
-  }
-  function renderHost() {
-    var p = STATE.profile;
-    var sum = $("profileSummary");
-    if (sum) {
-      sum.innerHTML = p && p.display_name
-        ? '표시 이름 <b>' + escapeHtml(p.display_name) + '</b>'
-        : '표시 이름 미등록 — 비워 두고 <b>시간 등록</b>을 누르면 이메일 앞자리로 자동 설정됩니다.';
-    }
-    // 폼 값은 사용자가 편집 중이 아닐 때만 채운다
-    var f = $("profileForm");
-    if (f && !f.contains(document.activeElement)) {
-      $("pfName").value = (p && p.display_name) || "";
-      $("pfBio").value = (p && p.bio) || "";
-    }
-    var ss = $("slotMinutesSummary");
-    if (ss) ss.innerHTML = "<b>" + STATE.settings.slot_minutes + "분</b> 단위 · 시각은 KST";
-    var dateEl = $("slotDate");
-    if (dateEl && !dateEl.value) dateEl.value = todayKstStr();
-    if (dateEl) dateEl.min = todayKstStr();
-    fillSlotTimeOptions();
-
-    // 내가 연 슬롯 목록
-    var list = $("mySlotsList");
-    var msum = $("mySlotsSummary");
-    if (!list) return;
-    var slots = (STATE.mySlots || []).slice().sort(function (a, b) {
-      return (slotStartMs(a.slot_date, a.start_time) - slotStartMs(b.slot_date, b.start_time)) || (a.id - b.id);
-    });
-    var openCnt = slots.filter(function (s) { return s.is_open; }).length;
-    msum.innerHTML = "총 <b>" + slots.length + "</b>개 · 열림 <b>" + openCnt + "</b> · 닫힘 <b>" + (slots.length - openCnt) + "</b>";
-    if (!slots.length) {
-      list.innerHTML = '<div class="empty">아직 등록한 시간이 없습니다.<br>위에서 날짜와 시각을 고르고 <b>시간 등록</b>을 눌러 보세요.</div>';
-      return;
-    }
-    var html = "";
-    slots.forEach(function (s) {
-      var st = slotStartMs(s.slot_date, s.start_time);
-      var dur = s.duration_min || STATE.settings.slot_minutes || 30;
-      var activeBk = (STATE.myBookings || []).filter(function (b) { return b.slot_id === s.id && (b.status === "requested" || b.status === "confirmed"); })[0];
-      var bkHtml = "";
-      if (activeBk) {
-        var otherId = activeBk.host_id === myUid() ? activeBk.guest_id : activeBk.host_id;
-        bkHtml = '<div class="slot-bk">매칭: ' + escapeHtml(profileName(otherId)) + ' ' + statusBadge(activeBk) +
-          (activeBk.status === "requested" ? '<span class="bk-hint">관리자 승인 대기</span>' : "") + '</div>';
-      }
-      html +=
-        '<div class="slot-item" data-slot-id="' + attr(s.id) + '">' +
-          '<div class="slot-time"><b>' + hmOf(st) + '</b><span>~ ' + hmOf(st + dur * 60000) + ' · ' + dur + '분</span></div>' +
-          '<div class="slot-main">' +
-            '<div class="slot-host">' + escapeHtml(fmtDateKst(s.slot_date)) + ' ' +
-              (s.is_open ? '<span class="badge stg-live">🟢 열림</span>' : '<span class="badge b-off">⚪ 닫힘</span>') +
-            '</div>' +
-            (s.note ? '<div class="slot-note">📝 ' + escapeHtml(s.note) + '</div>' : '') +
-            bkHtml +
-          '</div>' +
-          '<div class="slot-act">' + (s.is_open ? '<button type="button" class="btn danger" data-close-slot="' + attr(s.id) + '">닫기</button>' : '') + '</div>' +
-        '</div>';
-    });
-    list.innerHTML = html;
   }
 
   /* ================= 렌더: 관리자 ================= */
@@ -1918,25 +1867,29 @@ body.auth-locked #appMain { display: none; }
       '<span class="stage-chip c-noshow">🔴 노쇼 의심 <b>' + counts.noshow + '</b></span>' +
       '<span class="stage-chip c-done">✅ 종료 <b>' + counts.done + '</b></span>' +
       '<span class="stage-chip c-req">⏳ 승인 대기 <b>' + requested.length + '</b></span>';
-    sum.innerHTML = "매칭 확정·종료 <b>" + boardRows.length + "</b>건 · 승인 대기 <b>" + requested.length + "</b>건 · " + (STATE.settings.auto_approve_bookings ? "자동 승인 <b>ON</b>" : "수동 승인");
+    sum.innerHTML = "승인됨·종료 <b>" + boardRows.length + "</b>건 · 승인 대기 <b>" + requested.length + "</b>건 · " + (STATE.settings.auto_approve_bookings ? "자동 승인 <b>ON</b>" : "수동 승인");
 
     // 승인 대기 매칭
     if (!requested.length) {
-      reqList.innerHTML = '<div class="empty">승인 대기 중인 매칭 신청이 없습니다.</div>';
+      reqList.innerHTML = '<div class="empty">승인 대기 중인 수업 요청이 없습니다.</div>';
     } else {
       reqList.innerHTML = requested.map(function (b) {
         var t = bookingTimes(b);
+        var selfReq = b.host_id === b.guest_id;
+        var applicant = selfReq
+          ? profileName(b.guest_id)
+          : (profileName(b.host_id) + " ← " + profileName(b.guest_id));
         return (
           '<div class="bk-card st-requested" data-admin-booking="' + attr(b.id) + '">' +
             '<div class="bk-top">' +
               '<div class="bk-when"><b>' + escapeHtml(fmtDateKst(b.slot_date)) + '</b><span>' + hmOf(t.start) + ' ~ ' + hmOf(t.end) + ' KST</span></div>' +
               '<div class="bk-badges"><span class="badge stg-req">⏳ 승인 대기</span></div>' +
             '</div>' +
-            '<div class="bk-meta">호스트 <b>' + escapeHtml(profileName(b.host_id)) + '</b> ← 게스트 <b>' + escapeHtml(profileName(b.guest_id)) + '</b></div>' +
-            (b.memo ? '<div class="bk-memo">📝 ' + escapeHtml(b.memo) + '</div>' : '') +
+            '<div class="bk-title">📝 ' + escapeHtml(classTitleOf(b)) + '</div>' +
+            '<div class="bk-meta">신청자: <b>' + escapeHtml(applicant) + '</b> · ' + durationOf(b) + '분 수업</div>' +
             '<div class="bk-actions">' +
               '<button type="button" class="btn primary" data-adm-approve="' + attr(b.id) + '">승인</button>' +
-              '<button type="button" class="btn danger" data-adm-reject="' + attr(b.id) + '">거절</button>' +
+              '<button type="button" class="btn danger" data-adm-reject="' + attr(b.id) + '">반려</button>' +
             '</div>' +
           '</div>'
         );
@@ -1960,7 +1913,8 @@ body.auth-locked #appMain { display: none; }
               '<div class="bk-when"><b>' + escapeHtml(fmtDateKst(b.slot_date)) + '</b><span>' + hmOf(t.start) + ' ~ ' + hmOf(t.end) + ' KST</span></div>' +
               '<div class="bk-badges"><span class="badge stg-' + attr(stg.key) + '">' + stg.emoji + ' ' + escapeHtml(stg.label) + '</span></div>' +
             '</div>' +
-            '<div class="bk-meta">호스트 <b>' + escapeHtml(profileName(b.host_id)) + '</b> · 게스트 <b>' + escapeHtml(profileName(b.guest_id)) + '</b></div>' +
+            '<div class="bk-title">📝 ' + escapeHtml(classTitleOf(b)) + '</div>' +
+            '<div class="bk-meta">' + (b.host_id === b.guest_id ? '신청자: <b>' + escapeHtml(profileName(b.guest_id)) + '</b>' : '호스트 <b>' + escapeHtml(profileName(b.host_id)) + '</b> · 게스트 <b>' + escapeHtml(profileName(b.guest_id)) + '</b>') + '</div>' +
             '<div class="bk-times">입장: 호스트 ' + (b.host_joined_at ? fmtKst(b.host_joined_at) : "—") +
               ' · 게스트 ' + (b.guest_joined_at ? fmtKst(b.guest_joined_at) : "—") +
               (b.ended_at ? ' · 종료 ' + fmtKst(b.ended_at) : "") + '</div>' +
@@ -1980,7 +1934,7 @@ body.auth-locked #appMain { display: none; }
       txt.className = "switch-text" + (s.auto_approve_bookings ? "" : " off");
     }
     var desc = $("autoApproveDesc");
-    if (desc) desc.textContent = s.auto_approve_bookings ? "자동 승인 — 신청 즉시 매칭 확정(confirmed)" : "관리자 수동 승인 (신청 → 승인 후 확정)";
+    if (desc) desc.textContent = s.auto_approve_bookings ? "자동 승인 — 신청 즉시 수업 확정(confirmed)" : "관리자 수동 승인 (신청 → 승인 후 확정)";
     var form = $("settingsForm");
     if (form && !form.contains(document.activeElement)) {
       $("setSlotMinutes").value = String(s.slot_minutes);
@@ -2111,12 +2065,11 @@ body.auth-locked #appMain { display: none; }
   /* ================= 렌더 전체 · 메뉴 ================= */
   function renderAll() {
     if (document.body.classList.contains("auth-locked")) return;
-    renderSlots();
+    renderRequest();
     renderMine();
-    renderHost();
     if (isAdmin()) renderAdmin();
     if (STATE.loadError && STATE.loadError.length) {
-      var el = $("slotsSummary");
+      var el = $("myReqSummary");
       if (el) el.innerHTML += ' <span style="color:var(--bad-fg)">⚠️ 일부 데이터 실패</span>';
     }
   }
@@ -2125,7 +2078,7 @@ body.auth-locked #appMain { display: none; }
     if (adminTab) adminTab.hidden = !isAdmin();
   }
   function setMenu(m) {
-    if (m === "admin" && !isAdmin()) m = "slots";
+    if (m === "admin" && !isAdmin()) m = "request";
     STATE.menu = m;
     try { localStorage.setItem(MENU_KEY, m); } catch (e) {}
     var tabs = document.querySelectorAll("#mainMenu .mm-tab");
@@ -2134,15 +2087,12 @@ body.auth-locked #appMain { display: none; }
       t.classList.toggle("active", on);
       t.setAttribute("aria-selected", on ? "true" : "false");
     });
-    var views = { slots: $("viewSlots"), mine: $("viewMine"), host: $("viewHost"), admin: $("viewAdmin") };
+    var views = { request: $("viewRequest"), mine: $("viewMine"), admin: $("viewAdmin") };
     Object.keys(views).forEach(function (k) { if (views[k]) views[k].hidden = (k !== m); });
   }
   function applyInitialMenu() {
-    var m = "slots";
-    try { m = localStorage.getItem(MENU_KEY) || "slots"; } catch (e) {}
-    if (m === "admin" && !isAdmin()) m = "slots";
-    if (["slots", "mine", "host", "admin"].indexOf(m) < 0) m = "slots";
-    setMenu(m);
+    // v4: 첫 탭(📝 수업요청)을 항상 기본 활성으로 연다.
+    setMenu("request");
   }
 
   /* ================= 부트 · 인증 ================= */
@@ -2222,46 +2172,64 @@ body.auth-locked #appMain { display: none; }
       });
     });
   }
-  function openBookingModal(slotId) {
-    var s = (STATE.openSlots || []).filter(function (x) { return String(x.slot_id) === String(slotId); })[0];
-    if (!s) { toast("등록된 시간 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return; }
-    STATE.pendingSlotId = s.slot_id;
-    var st = slotStartMs(s.slot_date, s.start_time);
-    var dur = s.duration_min || STATE.settings.slot_minutes || 30;
-    $("bookInfo").innerHTML =
-      '📅 <b>' + escapeHtml(fmtDateKst(s.slot_date)) + ' ' + hmOf(st) + ' ~ ' + hmOf(st + dur * 60000) + ' KST</b> · ' + dur + '분<br>' +
-      '호스트 <b>' + escapeHtml(s.host_display_name || "이름 미등록 회원") + '</b>' +
-      (s.note ? '<br>📝 ' + escapeHtml(s.note) : '') + '<br>' +
-      (STATE.settings.auto_approve_bookings ? "지금은 자동 승인 ON — 신청하면 바로 매칭 확정됩니다." : "신청 후 관리자가 승인하면 매칭 확정됩니다.");
-    $("bookMemo").value = "";
-    setMsg($("bookMsg"), "", "");
-    $("bookModal").hidden = false;
-    setTimeout(function () { try { $("bookMemo").focus(); } catch (e) {} }, 30);
+  function ensureProfileNameSaved() {
+    var pf = $("pfName");
+    if (!pf) return Promise.resolve({ ok: true, skipped: true });
+    var name = pf.value.trim();
+    var cur = (STATE.profile && STATE.profile.display_name) || "";
+    if (!name || name === cur) return Promise.resolve({ ok: true, skipped: true });
+    if (name.length > 60) return Promise.resolve({ ok: false, status: 400, data: { message: "표시 이름은 60자 이하입니다." } });
+    return apiRpc("save_class_profile", { p_display_name: name, p_zoom_url: null, p_bio: (STATE.profile && STATE.profile.bio) || null }).then(function (r) {
+      if (r.ok && r.data) STATE.profile = r.data;
+      return r;
+    }, function () {
+      return { ok: false, status: 0, data: { message: "네트워크 오류가 발생했습니다." } };
+    });
   }
-  function submitBooking(e) {
+  function submitRequest(e) {
     e.preventDefault();
-    if (STATE.pendingSlotId == null) return;
-    var memo = $("bookMemo").value.trim();
-    var btn = $("bookSubmit");
+    var date = $("reqDate").value.trim();
+    var time = $("reqTime").value;
+    var titleInput = $("reqTitle");
+    if (!STATE.titleManual || !titleInput.value.trim()) {
+      STATE.titleManual = false;
+      syncRequestTitle(true);
+    }
+    var title = titleInput.value.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { setMsg($("reqMsg"), "err", "수업일자를 선택해 주세요."); return; }
+    if (!/^\d{2}:\d{2}$/.test(time)) { setMsg($("reqMsg"), "err", "수업시간을 선택해 주세요."); return; }
+    if (!title) { setMsg($("reqMsg"), "err", "수업명을 입력해 주세요."); return; }
+    if (title.length > 120) { setMsg($("reqMsg"), "err", ERR_MAP.title_too_long); return; }
+    var btn = $("btnRequest");
     btn.disabled = true;
-    setMsg($("bookMsg"), "", "신청 중...");
-    apiRpc("create_class_booking", { p_slot_id: Number(STATE.pendingSlotId), p_memo: memo || null }).then(function (r) {
-      btn.disabled = false;
-      if (!r.ok) { setMsg($("bookMsg"), "err", rpcErrText(r.data, r.status)); return; }
-      var d = r.data || {};
-      var msg = d.status === "confirmed" ? "✅ 매칭이 즉시 확정되었습니다." : "⏳ 신청 완료 — 관리자 승인을 기다려 주세요.";
-      setMsg($("bookMsg"), "ok", msg);
-      toast(msg);
-      STATE.pendingSlotId = null;
-      closeModal("bookModal");
-      var newDate = d.slot_date ? String(d.slot_date).slice(0, 10) : null;
-      reloadAll().then(function () {
-        if (newDate) { STATE.calSelected = newDate; STATE.calMonth = calMonthOf(newDate); renderMine(); }
-        setMenu("mine");
+    setMsg($("reqMsg"), "", "요청 중...");
+    ensureProfileNameSaved().then(function (pr) {
+      if (!pr.ok) {
+        btn.disabled = false;
+        setMsg($("reqMsg"), "err", rpcErrText(pr.data, pr.status));
+        return null;
+      }
+      return apiRpc("request_class_session", { p_slot_date: date, p_start_time: time, p_title: title }).then(function (r) {
+        btn.disabled = false;
+        if (!r.ok) {
+          var msg = rpcErrText(r.data, r.status);
+          if (r.status === 404 && !/v4 SQL/.test(msg)) msg = ERR_MAP.db_v4_pending;
+          setMsg($("reqMsg"), "err", msg);
+          toast("⚠️ " + msg);
+          return;
+        }
+        var d = r.data || {};
+        var confirmedNow = d.status === "confirmed";
+        var okMsg = confirmedNow ? "✅ 수업이 확정되었습니다." : "✅ 수업을 요청했습니다 — 관리자 승인을 기다려 주세요.";
+        var sd = d.slot_date ? String(d.slot_date).slice(0, 10) : date;
+        var st = d.start_time ? hmTime(d.start_time) : time;
+        setMsg($("reqMsg"), "ok", okMsg + " (" + (d.class_title || title) + " · " + fmtDateKst(sd) + " " + st + " KST)");
+        toast(okMsg);
+        reloadAll();
+      }).catch(function () {
+        btn.disabled = false;
+        setMsg($("reqMsg"), "err", "네트워크 오류가 발생했습니다.");
       });
-    }).catch(function () {
-      btn.disabled = false;
-      setMsg($("bookMsg"), "err", "네트워크 오류가 발생했습니다.");
     });
   }
   function joinErrText(d, status) {
@@ -2289,8 +2257,8 @@ body.auth-locked #appMain { display: none; }
     var role = roleOf(b);
     var otherId = role === "host" ? b.guest_id : b.host_id;
     $("joinInfo").innerHTML = '🎥 <b>' + escapeHtml(fmtDateKst(b.slot_date)) + ' ' + hmOf(t.start) + ' ~ ' + hmOf(t.end) + ' KST</b> · ' + durationOf(b) + '분' +
-      '<br>' + (role === "host" ? "🎤 호스트(시간 등록)" : "🙋 게스트(신청)") + ': <b>' + escapeHtml(profileName(otherId)) + '</b>' +
-      '<br>입장 가능: ' + hmOf(t.opens) + ' ~ ' + hmOf(t.closes) + ' (시작 ' + STATE.settings.join_open_before_min + '분 전 ~ 종료 후 ' + STATE.settings.auto_end_after_min + '분)';
+      '<br>' + (b.host_id === b.guest_id ? "📝 수업 신청자" : (role === "host" ? "🎤 호스트" : "🙋 게스트")) + ': <b>' + escapeHtml(profileName(otherId)) + '</b>' +
+      '<br>입장 가능: ' + hmOf(t.opens) + ' ~ ' + hmOf(t.end) + ' (수업 시작 ' + STATE.settings.join_open_before_min + '분 전 ~ 수업 종료 시각)';
     $("joinNotice").textContent = "Zoom 연동 준비 중 — 곧 자동 생성으로 연결됩니다";
     $("joinModal").hidden = false;
   }
@@ -2299,7 +2267,7 @@ body.auth-locked #appMain { display: none; }
       var b = (STATE.myBookings || []).filter(function (x) { return String(x.id) === String(id); })[0];
       if (!b) { toast("⚠️ 매칭 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return reloadAll(); }
       if (b.status !== "confirmed") { toast("⚠️ " + ERR_MAP.not_confirmed); return reloadAll(); }
-      if (!joinableNow(b)) { toast("⚠️ 입장 버튼은 시작 " + STATE.settings.join_open_before_min + "분 전 ~ 종료 " + STATE.settings.auto_end_after_min + "분 후 사이에만 열립니다."); return reloadAll(); }
+      if (!joinableNow(b)) { toast("⚠️ 입장 버튼은 수업 시작 " + STATE.settings.join_open_before_min + "분 전 ~ 수업 종료 시각 사이에만 열립니다."); return reloadAll(); }
       return CLASSROOM.requestEntry(b).then(function (res) {
         if (!res || !res.ok) {
           if (res && res.code === "zoom_not_connected") { showJoinPendingModal(b); return; }
@@ -2312,56 +2280,6 @@ body.auth-locked #appMain { display: none; }
       });
     });
   }
-  function doCloseSlot(id, btn) {
-    return withBusy(btn, function () {
-      return apiRpc("close_class_slot", { p_slot_id: Number(id) }).then(function (r) {
-        if (!r.ok) { toast("⚠️ " + rpcErrText(r.data, r.status)); return; }
-        toast("시간을 닫았습니다.");
-        return reloadAll();
-      });
-    });
-  }
-  function doApproveMember(uid, btn) {
-    var m = (STATE.members || []).filter(function (x) { return x.user_id === uid; })[0];
-    if (!m) return;
-    var boards = Array.isArray(m.allowed_boards) ? m.allowed_boards.slice() : [];
-    if (boards.indexOf("class") < 0) boards.push("class");
-    var tabs = Array.isArray(m.allowed_tabs) ? m.allowed_tabs : [];
-    return withBusy(btn, function () {
-      return apiRpc("admin_update_member", {
-        p_user_id: uid,
-        p_tier: m.tier || "regular",
-        p_allowed_tabs: tabs,
-        p_mark_seen: true,
-        p_allowed_boards: boards,
-        p_status: "approved"
-      }).then(function (r) {
-        if (!r.ok) { toast("⚠️ " + rpcErrText(r.data, r.status)); return; }
-        toast("승인 완료 — " + (m.email || "") + " (강의보드 권한 부여)");
-        return loadAdminMembers().then(function () { renderAdmin(); });
-      });
-    });
-  }
-  // 슬롯을 열기 전에 프로필 입력칸(표시 이름 · 소개)에 바뀐 값이 있으면 먼저 저장한다.
-  // (둘 다 비어 있고 기존 프로필도 없으면 건너뛴다 — 서버 open_class_slot 이 이메일 앞자리로 자동 저장)
-  function ensureProfileSaved() {
-    var name = $("pfName").value.trim();
-    var bio = $("pfBio").value.trim();
-    var p = STATE.profile;
-    var curName = (p && p.display_name) || "";
-    var curBio = (p && p.bio) || "";
-    if (name.length > 60) return Promise.resolve({ ok: false, status: 400, data: { message: "표시 이름은 60자 이하입니다." } });
-    if (bio.length > 300) return Promise.resolve({ ok: false, status: 400, data: { message: "소개는 300자 이하입니다." } });
-    if (name === curName && bio === curBio) return Promise.resolve({ ok: true, skipped: true });
-    if (!name && !bio) return Promise.resolve({ ok: true, skipped: true });
-    return apiRpc("save_class_profile", { p_display_name: name || null, p_zoom_url: null, p_bio: bio || null }).then(function (r) {
-      if (r.ok && r.data) STATE.profile = r.data;
-      return r;
-    }, function () {
-      return { ok: false, status: 0, data: { message: "네트워크 오류가 발생했습니다." } };
-    });
-  }
-
   /* ================= 이벤트 ================= */
   function bindEvents() {
     // 헤더 인증 영역
@@ -2383,8 +2301,7 @@ body.auth-locked #appMain { display: none; }
       setMenu(m);
       if (m === "admin" && isAdmin()) renderAdmin();
       if (m === "mine") renderMine();
-      if (m === "host") renderHost();
-      if (m === "slots") renderSlots();
+      if (m === "request") renderRequest();
     });
     // 모달 공통 닫기
     document.addEventListener("click", function (e) {
@@ -2393,7 +2310,7 @@ body.auth-locked #appMain { display: none; }
       if (e.target.classList && e.target.classList.contains("modal")) closeModal(e.target.id);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { closeModal("authModal"); closeModal("bookModal"); closeModal("joinModal"); }
+      if (e.key === "Escape") { closeModal("authModal"); closeModal("joinModal"); }
     });
     // 인증 탭
     Array.prototype.forEach.call(document.querySelectorAll(".auth-tab"), function (t) {
@@ -2457,7 +2374,7 @@ body.auth-locked #appMain { display: none; }
     });
 
     // 새로고침 버튼들
-    ["btnSlotsReload", "btnMineReload", "btnHostReload"].forEach(function (id) {
+    ["btnReqReload", "btnMineReload"].forEach(function (id) {
       var b = $(id);
       if (!b) return;
       b.addEventListener("click", function () {
@@ -2478,13 +2395,29 @@ body.auth-locked #appMain { display: none; }
       loadAdminMembers().then(function () { btn.disabled = false; renderAdmin(); });
     });
 
-    // 슬롯 신청 클릭 (위임)
-    $("slotList").addEventListener("click", function (e) {
-      var b = e.target.closest("[data-book-slot]");
-      if (!b) return;
-      openBookingModal(b.getAttribute("data-book-slot"));
+    // 수업요청 폼 (수업일자 · 수업시간 · 수업명 → request_class_session)
+    $("requestForm").addEventListener("submit", submitRequest);
+    ["reqDate", "reqTime"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener("change", function () { syncRequestTitle(false); });
+      el.addEventListener("input", function () { syncRequestTitle(false); });
     });
-    $("bookForm").addEventListener("submit", submitBooking);
+    $("reqTitle").addEventListener("input", function () {
+      var auto = reqAutoTitle();
+      var v = this.value.trim();
+      STATE.titleManual = (v !== "" && v !== auto);
+    });
+    $("btnTitleAuto").addEventListener("click", function () {
+      STATE.titleManual = false;
+      syncRequestTitle(true);
+      setMsg($("reqMsg"), "", "");
+    });
+    $("myReqList").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-req-cancel]");
+      if (!btn) return;
+      doBookingAction("cancel_class_booking", btn.getAttribute("data-req-cancel"), btn, "수업 요청을 취소했습니다.");
+    });
 
     // 나의 강의실: 월간 캘린더 (이전/다음 달, 오늘, 날짜 선택)
     $("mineCalendar").addEventListener("click", function (e) {
@@ -2509,13 +2442,13 @@ body.auth-locked #appMain { display: none; }
       var btn;
       if ((btn = e.target.closest("[data-bk-join]"))) { doJoin(btn.getAttribute("data-bk-join"), btn); return; }
       if ((btn = e.target.closest("[data-bk-cancel]"))) {
-        doBookingAction("cancel_class_booking", btn.getAttribute("data-bk-cancel"), btn, "매칭을 취소했습니다."); return;
+        doBookingAction("cancel_class_booking", btn.getAttribute("data-bk-cancel"), btn, "수업을 취소했습니다."); return;
       }
       if ((btn = e.target.closest("[data-bk-reject]"))) {
-        doBookingAction("reject_class_booking", btn.getAttribute("data-bk-reject"), btn, "신청을 거절했습니다."); return;
+        doBookingAction("reject_class_booking", btn.getAttribute("data-bk-reject"), btn, "수업 요청을 반려했습니다."); return;
       }
       if ((btn = e.target.closest("[data-bk-approve]"))) {
-        doBookingAction("approve_class_booking", btn.getAttribute("data-bk-approve"), btn, "매칭을 승인했습니다."); return;
+        doBookingAction("approve_class_booking", btn.getAttribute("data-bk-approve"), btn, "수업을 승인했습니다."); return;
       }
       if ((btn = e.target.closest("[data-bk-end]"))) {
         doBookingAction("end_class_booking", btn.getAttribute("data-bk-end"), btn, function (d) { return (d && d.already_ended) ? "이미 종료된 수업입니다." : "수업을 종료했습니다."; }); return;
@@ -2525,72 +2458,30 @@ body.auth-locked #appMain { display: none; }
     $("minePastList").addEventListener("click", function (e) {
       var btn;
       if ((btn = e.target.closest("[data-bk-cancel]"))) {
-        doBookingAction("cancel_class_booking", btn.getAttribute("data-bk-cancel"), btn, "매칭을 취소했습니다."); return;
+        doBookingAction("cancel_class_booking", btn.getAttribute("data-bk-cancel"), btn, "수업을 취소했습니다."); return;
       }
       if ((btn = e.target.closest("[data-bk-join]"))) { doJoin(btn.getAttribute("data-bk-join"), btn); return; }
     });
 
-    // 프로필 저장 (v2: 표시 이름 + 소개만 — Zoom 링크 입력 없음, p_zoom_url 은 항상 null 로 비운다)
+    // 표시 이름 저장 (선택 — 비워 두면 이메일 앞자리로 자동 설정. Zoom 링크 입력칸 없음)
     $("profileForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var name = $("pfName").value.trim();
-      var bio = $("pfBio").value.trim();
       if (name.length > 60) { setMsg($("profileMsg"), "err", "표시 이름은 60자 이하입니다."); return; }
-      if (bio.length > 300) { setMsg($("profileMsg"), "err", "소개는 300자 이하입니다."); return; }
       var btn = $("btnSaveProfile");
       btn.disabled = true;
       setMsg($("profileMsg"), "", "저장 중...");
-      apiRpc("save_class_profile", { p_display_name: name || null, p_zoom_url: null, p_bio: bio || null }).then(function (r) {
+      apiRpc("save_class_profile", { p_display_name: name || null, p_zoom_url: null, p_bio: (STATE.profile && STATE.profile.bio) || null }).then(function (r) {
         btn.disabled = false;
         if (!r.ok) { setMsg($("profileMsg"), "err", rpcErrText(r.data, r.status)); return; }
         STATE.profile = r.data;
-        setMsg($("profileMsg"), "ok", "프로필을 저장했습니다.");
-        toast("프로필을 저장했습니다.");
+        setMsg($("profileMsg"), "ok", "표시 이름을 저장했습니다.");
+        toast("표시 이름을 저장했습니다.");
         reloadAll();
       }).catch(function () {
         btn.disabled = false;
         setMsg($("profileMsg"), "err", "네트워크 오류가 발생했습니다.");
       });
-    });
-
-    // 시간 등록 (v2: 표시 이름이 비어 있어도 그대로 등록된다 — 서버가 이메일 앞자리로 자동 저장)
-    $("openSlotForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var date = $("slotDate").value;
-      var time = $("slotTime").value;
-      var note = $("slotNote").value.trim();
-      if (!date || !time) { setMsg($("slotMsg"), "err", "날짜와 시작 시각을 선택해 주세요."); return; }
-      var btn = $("btnOpenSlot");
-      btn.disabled = true;
-      setMsg($("slotMsg"), "", "여는 중...");
-      ensureProfileSaved().then(function (pr) {
-        if (!pr.ok) {
-          btn.disabled = false;
-          setMsg($("slotMsg"), "err", rpcErrText(pr.data, pr.status));
-          return null;
-        }
-        return apiRpc("open_class_slot", { p_slot_date: date, p_start_time: time, p_note: note || null }).then(function (r) {
-          btn.disabled = false;
-          if (!r.ok) { setMsg($("slotMsg"), "err", rpcErrText(r.data, r.status)); return; }
-          var autoTxt = (r.data && r.data.display_name_auto)
-            ? " · 표시 이름이 없어 이메일 앞자리로 자동 설정되었습니다 (" + (r.data.display_name || "") + ")"
-            : "";
-          setMsg($("slotMsg"), "ok", "시간을 등록했습니다 — " + fmtDateKst(date) + " " + time + " KST" + autoTxt);
-          toast("시간을 등록했습니다.");
-          $("slotNote").value = "";
-          reloadAll();
-        }).catch(function () {
-          btn.disabled = false;
-          setMsg($("slotMsg"), "err", "네트워크 오류가 발생했습니다.");
-        });
-      });
-    });
-
-    // 내 슬롯 닫기
-    $("mySlotsList").addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-close-slot]");
-      if (!btn) return;
-      doCloseSlot(btn.getAttribute("data-close-slot"), btn);
     });
 
     // 관리자: 승인 대기 회원 승인
@@ -2603,10 +2494,10 @@ body.auth-locked #appMain { display: none; }
     $("viewAdmin").addEventListener("click", function (e) {
       var btn;
       if ((btn = e.target.closest("[data-adm-approve]"))) {
-        doBookingAction("approve_class_booking", btn.getAttribute("data-adm-approve"), btn, "매칭을 승인했습니다."); return;
+        doBookingAction("approve_class_booking", btn.getAttribute("data-adm-approve"), btn, "수업을 승인했습니다."); return;
       }
       if ((btn = e.target.closest("[data-adm-reject]"))) {
-        doBookingAction("reject_class_booking", btn.getAttribute("data-adm-reject"), btn, "신청을 거절했습니다."); return;
+        doBookingAction("reject_class_booking", btn.getAttribute("data-adm-reject"), btn, "수업 요청을 반려했습니다."); return;
       }
       if ((btn = e.target.closest("[data-adm-end]"))) {
         doBookingAction("end_class_booking", btn.getAttribute("data-adm-end"), btn, function (d) { return (d && d.already_ended) ? "이미 종료된 수업입니다." : "수업을 종료했습니다."; }); return;
@@ -2627,9 +2518,9 @@ body.auth-locked #appMain { display: none; }
         }
         STATE.settings = normalizeSettings(r.data);
         renderAdmin();
-        renderHost();
-        renderSlots();
-        toast(want ? "자동 승인 ON — 신청이 즉시 매칭 확정됩니다." : "자동 승인 OFF — 신청 후 관리자 승인으로 바뀝니다.");
+        renderRequest();
+        renderMine();
+        toast(want ? "자동 승인 ON — 신청이 즉시 수업 확정됩니다." : "자동 승인 OFF — 신청 후 관리자 승인으로 바뀝니다.");
       }).catch(function () {
         el.disabled = false;
         el.checked = !want;
@@ -2658,7 +2549,7 @@ body.auth-locked #appMain { display: none; }
         STATE.settings = normalizeSettings(r.data);
         setMsg($("settingsMsg"), "ok", "설정을 저장했습니다.");
         toast("설정을 저장했습니다.");
-        renderAdmin(); renderHost(); renderSlots();
+        renderAdmin(); renderRequest(); renderMine();
       }).catch(function () {
         btn.disabled = false;
         setMsg($("settingsMsg"), "err", "네트워크 오류가 발생했습니다.");
@@ -2710,6 +2601,7 @@ body.auth-locked #appMain { display: none; }
       if (document.body.classList.contains("auth-locked")) return;
       if (STATE.menu === "admin" && isAdmin()) renderAdminBoard();
       if (STATE.menu === "mine") renderMine();
+      if (STATE.menu === "request") renderRequest();
     }, 30000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
