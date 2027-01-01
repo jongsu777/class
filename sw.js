@@ -62,7 +62,7 @@ function offlineFallback(text) {
   return new Response(
     "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\">" +
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
-    "<title>오프라인 · Class 보드</title></head>" +
+    "<title>오프라인 · E-Class</title></head>" +
     "<body style=\"font-family:system-ui,sans-serif;background:#FAF4E9;color:#46382C;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;text-align:center\">" +
     "<div><div style=\"font-size:40px\">📶</div><h1 style=\"font-size:18px\">오프라인 상태입니다</h1>" +
     "<p style=\"font-size:13px;color:#7A6857\">" + (text || "인터넷에 연결되면 자동으로 다시 불러옵니다.") + "</p></div></body></html>",

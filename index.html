@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Class보드">
+<meta name="apple-mobile-web-app-title" content="E-Class">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="강의실 보드">
 <meta property="og:title" content="📝 수업요청 · 🗓️ 나의 강의실 · class.jskim.kr">
@@ -554,6 +554,61 @@ body.auth-locked #appMain { display: none; }
 .modal.modal-confirm { z-index: 340; }
 .no-teacher-body { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.55; word-break: keep-all; }
 @media (max-width: 480px) { .no-teacher-foot .btn { flex: 1 1 auto; justify-content: center; padding: 9px 12px; font-size: 13px; } }
+/* 2027-01-02 v17 — 🏖️ 전체 휴일: 캘린더 배지 · 선택 안내 · 관리자 휴일 섹션 · 휴일 취소 안내/재요청 팝업 */
+.cal-cell.holiday { background: var(--butter-soft); border-color: #EBCF8E; }
+.cal-cell.holiday:hover { background: #F8E8BF; }
+.cal-cell.holiday .cal-num { color: var(--but-fg); font-weight: 800; }
+.cal-holiday {
+  display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 8.5px; font-weight: 800; color: var(--but-fg); line-height: 1.25;
+}
+.adm-cal .cal-holiday { font-size: 8.5px; }
+@media (min-width: 640px) { .adm-cal .cal-holiday { font-size: 10px; } }
+.req-cal .cal-cell.holiday { background: var(--butter-soft); border-color: #EBCF8E; color: var(--but-fg); opacity: 1; }
+.req-cal .cal-cell.holiday:disabled { color: var(--but-fg); opacity: 1; }
+.cal-hol-ico { font-size: 9px; line-height: 1; }
+.req-cal-holidays {
+  font-size: 11px; font-weight: 800; color: var(--but-fg); background: var(--butter-soft);
+  border: 1px solid #EBCF8E; border-radius: 9px; padding: 5px 8px; line-height: 1.45;
+}
+.holiday-sel-note { margin-top: 2px; }
+.holiday-item {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+  padding: 10px 12px; border: 1px solid var(--border); border-left: 4px solid #E5B85C; border-radius: 12px;
+  background: var(--card); min-width: 0;
+}
+.holiday-item + .holiday-item { margin-top: 8px; }
+.holiday-item-main { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.holiday-item-date { font-size: 13px; font-weight: 800; }
+.holiday-item-title {
+  font-size: 12.5px; font-weight: 800; color: var(--but-fg); background: var(--butter-soft);
+  border-radius: 999px; padding: 2px 9px; overflow-wrap: anywhere;
+}
+.holiday-confirm-list, .holiday-cancel-list { display: flex; flex-direction: column; gap: 6px; max-height: min(46vh, 380px); overflow-y: auto; min-width: 0; }
+.holiday-row {
+  border: 1px solid var(--border); border-left: 4px solid #E5B85C; border-radius: 12px; background: var(--card);
+  padding: 9px 11px; display: flex; flex-direction: column; gap: 3px; min-width: 0;
+}
+.holiday-row-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; min-width: 0; }
+.holiday-row-when { font-size: 12.5px; font-weight: 800; color: var(--info-fg); }
+.holiday-row-title { font-size: 13px; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
+.holiday-row-meta { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+.holiday-row-meta b { color: var(--text); }
+.holiday-cancel-row { border-left-color: #E0A28A; }
+.holiday-cancel-row .btn { align-self: flex-start; margin-top: 3px; }
+@media (max-width: 480px) {
+  .holiday-cancel-foot .btn, .holiday-confirm-foot .btn { flex: 1 1 auto; justify-content: center; padding: 9px 12px; font-size: 13px; }
+  .holiday-cancel-row .btn { align-self: stretch; justify-content: center; }
+}
+/* 2027-01-02 v17 — 🕒 방금 지난 시간 빠른 선택 칩 (수업요청 모달 · 시간 먼저) */
+.req-quick-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; min-width: 0; }
+.req-quick-label { font-size: 11.5px; font-weight: 800; color: var(--quiet); }
+.req-prev-chip {
+  appearance: none; border: 1px solid var(--border-strong); background: var(--fill); color: var(--text);
+  font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.25;
+}
+.req-prev-chip:hover { background: var(--butter-soft); border-color: #E5B85C; color: var(--but-fg); }
+.req-prev-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
 
 /* 로그인 탭 */
 .auth-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
@@ -895,6 +950,27 @@ body.auth-locked #appMain { display: none; }
 .tp-card-conflict { font-size: 12px; font-weight: 700; color: var(--bad-fg); line-height: 1.45; }
 .tp-card-picked { font-size: 11px; font-weight: 800; color: var(--host-fg); background: var(--host-bg); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 .tp-none { font-size: 12.5px; font-weight: 600; color: var(--quiet); padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px; line-height: 1.55; }
+/* 2027-01-02 v17 — [👨‍🏫 강사배정] 모달: 가능시간 오픈 강사 필터 + ⚠️ 선생님 강제배정 */
+.tp-mode-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 10px; border-radius: 12px; background: var(--warn-bg); border: 1px solid rgb(234 179 8 / .35); min-width: 0; }
+.tp-back-avail { padding: 6px 10px; font-size: 12.5px; font-weight: 800; }
+.tp-mode-note { font-size: 11.5px; font-weight: 700; color: var(--warn-fg); line-height: 1.45; min-width: 0; }
+.tp-fallback-note { font-size: 12px; }
+.tp-heading.force { color: var(--warn-fg); }
+.tp-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.tp-badge-ok { color: var(--ok-fg); background: var(--ok-bg); }
+.tp-badge-warn { color: var(--warn-fg); background: var(--warn-bg); }
+.tp-badge-bad { color: var(--bad-fg); background: var(--bad-bg); }
+.tp-force-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 2px; }
+.tp-force-note { font-size: 11.5px; font-weight: 600; color: var(--faint); }
+.tp-force-small { padding: 6px 10px; font-size: 12px; font-weight: 800; }
+.tp-zero { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-weight: 700; }
+.tp-zero-actions { display: flex; justify-content: center; width: 100%; }
+.tp-force-big { padding: 13px 20px; font-size: 15px; font-weight: 900; width: 100%; justify-content: center; box-shadow: 0 6px 18px rgb(173 90 65 / .28); letter-spacing: -0.01em; }
+.tp-zero-hint { font-size: 11.5px; font-weight: 600; color: var(--faint); line-height: 1.5; }
+.tp-force-pick { border-color: var(--border-strong); }
+.tp-force-pick:hover { background: var(--butter-soft); border-color: #E5B85C; }
+.tp-force-card[data-force-status="closed"] { border-style: dashed; }
+@media (max-width: 480px) { .tp-force-row .tp-force-small { flex: 1 1 auto; justify-content: center; } }
 .join-open-wrap { margin: 2px 0 4px; }
 .join-open-link { width: 100%; justify-content: center; padding: 10px 14px; font-size: 13.5px; }
 /* v9 — 담당 선생님 전용 수업종료 · 필수 Feedback 모달 + 💬 선생님 Feedback 표시 박스 */
@@ -1346,6 +1422,7 @@ body.auth-locked #appMain { display: none; }
         </div>
       </div>
       <div class="cal-wrap" id="mineCalendar" aria-label="월간 수업 캘린더"></div>
+      <div class="notice n-warn holiday-sel-note" id="mineHolidayNote" hidden></div>
     </section>
 
     <section class="panel" aria-label="선택한 날짜의 수업">
@@ -1545,6 +1622,7 @@ body.auth-locked #appMain { display: none; }
         </div>
       </div>
       <div class="cal-wrap adm-cal" id="adminCalendar" aria-label="관리자 월간 수업 캘린더"></div>
+      <div class="notice n-warn holiday-sel-note" id="admHolidayNote" hidden></div>
     </section>
 
     <!-- v15 · 맨 아래: 선택한 날짜 수업 리스트 (+ 전체 보기 토글) -->
@@ -1559,6 +1637,30 @@ body.auth-locked #appMain { display: none; }
         </div>
       </div>
       <div class="list" id="admBoardList" aria-live="polite"></div>
+    </section>
+
+    <!-- v17 · 🏖️ 전체 휴일 관리 (휴일 등록 → 영향 수업 확인/일괄 취소 · 휴일 해제) -->
+    <section class="panel" id="admHolidayPanel" aria-label="전체 휴일 관리">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <h3 class="panel-title">🏖️ 전체 휴일 관리</h3>
+          <div class="panel-summary" id="admHolidaySummary"></div>
+        </div>
+      </div>
+      <div class="notice n-warn" id="admHolidayDbNotice" hidden>DB 업데이트(v17 SQL) 적용 대기 중입니다. Supabase SQL Editor에서 class_v17_holidays.sql을 실행한 뒤 새로고침해 주세요.</div>
+      <div class="notice n-info" id="admHolidayGuide">휴일로 등록한 날짜는 <b>수업 요청·가능 강사 조회·가능 시간 조회</b>가 모두 막히고, 그 날짜의 <b>승인 대기·확정 수업</b>(아직 수업 종료·입장·방 개설 기록이 없는 수업)은 <b>일괄 취소</b>됩니다. 등록 전에 영향받는 수업 목록을 먼저 확인합니다. <b>[휴일 해제]</b>는 휴일 등록만 삭제하며, <b>이미 취소된 수업은 자동 복구되지 않습니다.</b></div>
+      <form id="admHolidayForm" class="form" novalidate>
+        <div class="field-row">
+          <label class="field"><span>휴일 날짜</span><input id="holidayDate" type="date" required></label>
+          <label class="field"><span>휴일 사유 (예: 설날 연휴)</span><input id="holidayTitle" type="text" maxlength="120" autocomplete="off" placeholder="예: 설날 연휴" required></label>
+        </div>
+        <div class="form-msg" id="holidayMsg" role="status"></div>
+        <div class="setting-row">
+          <button type="submit" class="btn primary" id="btnAddHoliday">휴일 등록</button>
+          <span class="field-hint">영향받는 수업이 1건 이상이면 바로 등록하지 않고 경고 팝업에서 한 번 더 확인합니다.</span>
+        </div>
+      </form>
+      <div class="list" id="holidayList" aria-live="polite"></div>
     </section>
 
     <section class="panel" aria-label="설정">
@@ -1729,8 +1831,13 @@ body.auth-locked #appMain { display: none; }
           <label class="field"><span>수업일자 (KST)</span><input id="reqDate" type="date" required></label>
           <label class="field"><span>수업시간 (KST)</span><input id="reqTime" type="time" step="1800" required></label>
         </div>
+        <!-- v17 — 🕒 방금 지난 시간 빠른 선택: 오늘(KST) 직전 정시/30분 슬롯을 한 번에 채움 -->
+        <!-- v17 — 🕒 방금 지난 시간 빠른 선택: 오늘(KST) 직전 정시/30분 슬롯을 한 번에 채움 (빠른 시간 선택 머리줄에 작게 배치) -->
         <div class="field">
-          <span>빠른 시간 선택</span>
+          <div class="req-quick-head">
+            <span class="req-quick-label">빠른 시간 선택</span>
+            <button type="button" class="req-prev-chip" id="btnReqJustPassed" aria-pressed="false" title="오늘(KST) 지금 막 지난 정시·30분 슬롯을 날짜·시간에 채우고 수업명 자동·가능 강사 조회까지 실행합니다">🕒 방금 지난 시간 (20:00)</button>
+          </div>
           <div class="time-chips" id="reqTimeChips" role="group" aria-label="빠른 시간 선택"></div>
         </div>
         <div class="field">
@@ -1854,6 +1961,39 @@ body.auth-locked #appMain { display: none; }
   </div>
 </div>
 
+<!-- v17 — 🏖️ 휴일 등록 경고: 영향받는 수업 확인 (관리자 · B안 웜 스타일) -->
+<div class="modal modal-confirm" id="holidayConfirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="holidayConfirmTitle" aria-describedby="holidayConfirmDesc">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="holidayConfirmTitle">🏖️ 휴일 등록 — 영향받는 수업이 있습니다</h3>
+    </div>
+    <div class="notice n-warn holiday-confirm-desc" id="holidayConfirmDesc"></div>
+    <div class="holiday-confirm-list" id="holidayConfirmList" aria-live="polite"></div>
+    <p class="modal-sub" id="holidayConfirmSub">[휴일 등록 및 일괄 취소]를 누르면 위 수업이 모두 취소되고, 학생에게는 다음 로그인 때 휴일 취소 안내와 [📅 다른 날짜로 재요청] 버튼이 표시됩니다.</p>
+    <div class="modal-foot holiday-confirm-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" id="btnHolidayConfirmCancel">취소</button>
+      <button type="button" class="btn primary" id="btnHolidayConfirmOk">휴일 등록 및 일괄 취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- v17 — 🏖️ 휴일 취소 안내 팝업 (학생/요청자 로그인·나의 강의실 진입 시 · 원클릭 재요청) -->
+<div class="modal modal-confirm" id="holidayCancelModal" hidden role="dialog" aria-modal="true" aria-labelledby="holidayCancelTitle" aria-describedby="holidayCancelIntro">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="holidayCancelTitle">🏖️ 휴일 등록으로 취소된 수업 안내</h3>
+    </div>
+    <div class="notice n-warn holiday-cancel-intro" id="holidayCancelIntro">관리자가 아래 날짜를 휴일로 등록하여 수업이 취소되었습니다.</div>
+    <div class="holiday-cancel-list" id="holidayCancelList" aria-live="polite"></div>
+    <p class="modal-sub" id="holidayCancelSub">[📅 다른 날짜로 재요청]을 누르면 담당 선생님과 수업명이 채워진 수업요청 창이 바로 열립니다. 날짜·시간만 새로 골라 주세요.</p>
+    <div class="modal-foot holiday-cancel-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" id="btnHolidayCancelLater">확인 (나중에 신청)</button>
+    </div>
+  </div>
+</div>
+
 <footer class="site-foot" aria-label="사이트 정보">
   <span class="visitor-chip"><span>총 방문자</span><b id="visTotal">–</b></span>
   <span class="visitor-chip"><span>금일 방문자</span><b id="visToday">–</b></span>
@@ -1918,6 +2058,10 @@ body.auth-locked #appMain { display: none; }
     db_v9_feedback_pending: "DB 업데이트(v9 피드백 SQL) 적용 후 사용할 수 있습니다.",
     db_v10_pending: "DB 업데이트(v10 SQL) 적용 후 사용할 수 있습니다.",
     db_v14_pending: "DB 업데이트(v14 SQL) 적용 대기 중입니다.",
+    db_v17_pending: "DB 업데이트(v17 SQL) 적용 대기 중입니다.",
+    holiday_closed: "선택한 날짜는 휴일로 등록되어 수업을 요청할 수 없습니다. 다른 날짜를 선택해 주세요.",
+    holiday_title_required: "휴일 사유를 입력해 주세요.",
+    holiday_date_required: "휴일 날짜를 선택해 주세요.",
     teacher_unavailable: "선택한 선생님은 이 시간에 수업이 불가합니다. 다른 시간이나 선생님을 선택해 주세요.",
     self_teacher_not_allowed: "본인은 담당 선생님으로 선택할 수 없습니다.",
     teacher_required: "담당 선생님을 선택해 주세요.",
@@ -2007,6 +2151,22 @@ body.auth-locked #appMain { display: none; }
     reqAvailSeq: 0,
     reqAvailFor: null,   // 2027-01-02 — 가능 강사 조회가 정상 완료된 슬롯("YYYY-MM-DD|HH:MM") · 0명 안내 팝업의 거짓 경고 방지용
     reqV14Missing: false,
+    // v17 — 🏖️ 전체 휴일 · 휴일 취소 안내/재요청 · 🕒 방금 지난 시간
+    holidays: [],
+    holidaysError: null,
+    holidaysMissing: false,
+    holidaysLoaded: false,
+    holidayConfirm: null,       // { date, title, affected: [] } — 휴일 등록 경고 모달 대기
+    holidayBusy: false,
+    holidayNoticeOpen: false,
+    holidayNoticeSig: null,
+    reqKeepTitle: false,        // 휴일 재요청 시 기존 수업명 유지
+    // v17 — [👨‍🏫 강사배정] 모달: 가능시간 오픈 강사 필터 + ⚠️ 선생님 강제배정
+    teacherModalForce: false,
+    teacherModalAvail: [],
+    teacherModalAvailState: "idle",   // idle | loading | ok | error
+    teacherModalAvailError: null,
+    teacherModalAvailSeq: 0,
     reqAvailQuery: "",
     reqAvailZoomOnly: false,
     reqBookableTeachers: [],
@@ -2487,6 +2647,8 @@ body.auth-locked #appMain { display: none; }
     if (id === "teacherModal") STATE.teacherModalBookingId = null;
     if (id === "feedbackModal") STATE.feedbackBookingId = null;
     if (id === "resultModal") { STATE.resultBookingId = null; STATE.resultEditing = false; }
+    if (id === "holidayConfirmModal") STATE.holidayConfirm = null;
+    if (id === "holidayCancelModal") STATE.holidayNoticeOpen = false;
   }
 
   /* ================= 데이터 ================= */
@@ -2510,7 +2672,9 @@ body.auth-locked #appMain { display: none; }
       hosts: apiGet("/rest/v1/class_public_hosts?select=user_id,display_name,bio"),
       zoom: apiRpc("get_my_zoom_status", {}),
       role: apiRpc("get_my_class_role", {}),
-      teachers: apiRpc("list_class_teachers", {})
+      teachers: apiRpc("list_class_teachers", {}),
+      // v17 — 🏖️ 전체 휴일 목록 (SQL 미적용 404 이면 조용히 빈 목록 폴백)
+      holidays: apiRpc("list_class_holidays", {})
     };
     if (isAdmin()) {
       tasks.allBookings = apiGet("/rest/v1/class_bookings?select=*&order=slot_date.asc,start_time.asc");
@@ -2538,11 +2702,18 @@ body.auth-locked #appMain { display: none; }
       STATE.teachers = (res.teachers && res.teachers.ok && Array.isArray(res.teachers.data)) ? res.teachers.data : [];
       STATE.teachersError = (res.teachers && !res.teachers.ok)
         ? (res.teachers.status === 404 ? "v6 SQL 적용 대기 중" : rpcErrText(res.teachers.data, res.teachers.status)) : null;
+      STATE.holidays = (res.holidays && res.holidays.ok && Array.isArray(res.holidays.data)) ? res.holidays.data.map(function (h) {
+        return { holiday_date: String((h && h.holiday_date) || "").slice(0, 10), title: String((h && h.title) || "") };
+      }).filter(function (h) { return /^\d{4}-\d{2}-\d{2}$/.test(h.holiday_date); }) : [];
+      STATE.holidaysMissing = !!(res.holidays && !res.holidays.ok && isMissingRpc(res.holidays));
+      STATE.holidaysError = (res.holidays && !res.holidays.ok)
+        ? (STATE.holidaysMissing ? ERR_MAP.db_v17_pending : rpcErrText(res.holidays.data, res.holidays.status)) : null;
+      STATE.holidaysLoaded = true;
       if (isAdmin()) {
         STATE.allBookings = (res.allBookings && res.allBookings.ok && Array.isArray(res.allBookings.data)) ? res.allBookings.data : [];
         STATE.allSlots = (res.allSlots && res.allSlots.ok && Array.isArray(res.allSlots.data)) ? res.allSlots.data : [];
       }
-      STATE.loadError = keys.filter(function (k) { return k !== "zoom" && k !== "role" && k !== "teachers" && !res[k].ok; }).map(function (k) { return k + " — " + rpcErrText(res[k].data, res[k].status); });
+      STATE.loadError = keys.filter(function (k) { return k !== "zoom" && k !== "role" && k !== "teachers" && k !== "holidays" && !res[k].ok; }).map(function (k) { return k + " — " + rpcErrText(res[k].data, res[k].status); });
       STATE.loaded = true;
     });
   }
@@ -2740,6 +2911,7 @@ body.auth-locked #appMain { display: none; }
     box.innerHTML = list.map(function (t) {
       return '<button type="button" class="time-chip' + (t === cur ? " active" : "") + '" data-req-time="' + attr(t) + '" aria-pressed="' + (t === cur ? "true" : "false") + '">' + escapeHtml(t) + '</button>';
     }).join("");
+    renderJustPassedChip();
   }
   function syncReqTimeChips() {
     var box = $("reqTimeChips");
@@ -2750,6 +2922,39 @@ body.auth-locked #appMain { display: none; }
       c.classList.toggle("active", on);
       c.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    renderJustPassedChip();
+  }
+  /* ================= v17 — 🕒 방금 지난 시간 칩 (오늘 KST 직전 정시/30분 슬롯) ================= */
+  function prevSlotNow() {
+    var step = slotMinutesStep();
+    var nowKst = new Date(Date.now() + 9 * 3600 * 1000);
+    var nowMin = nowKst.getUTCHours() * 60 + nowKst.getUTCMinutes();
+    var prev = Math.floor(nowMin / step) * step;
+    if (prev < 0) prev = 0;
+    return { date: todayKstStr(), time: hhmmOf(prev) };
+  }
+  function renderJustPassedChip() {
+    var btn = $("btnReqJustPassed");
+    if (!btn) return;
+    var p = prevSlotNow();
+    btn.textContent = "🕒 방금 지난 시간 (" + p.time + ")";
+    btn.setAttribute("data-just-passed", p.time);
+    var active = !!($("reqDate") && $("reqDate").value === p.date && $("reqTime") && hmTime($("reqTime").value) === p.time);
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  }
+  // 클릭: #reqDate = 오늘(KST) · #reqTime = 직전 슬롯(HH:MM) · 수업명 자동 · 가능 강사 조회까지 한 번에
+  function applyJustPassedSlot() {
+    var p = prevSlotNow();
+    var dateEl = $("reqDate"), timeEl = $("reqTime");
+    if (!dateEl || !timeEl) return;
+    dateEl.value = p.date;
+    timeEl.value = p.time;
+    syncRequestTitle(false);
+    renderReqTimeChips();
+    renderJustPassedChip();
+    if (STATE.reqMode === "time") loadReqAvailableTeachers();
+    var m = $("reqMsg"); if (m && m.classList.contains("err")) setMsg(m, "", "");
   }
   /* ================= v14 — 이중 모드 수업요청 (⏰ 시간 먼저 / 👨‍🏫 강사 먼저) ================= */
   function reqApplyModeUI() {
@@ -3134,16 +3339,25 @@ body.auth-locked #appMain { display: none; }
       var ds = calDateStr(y, m, d);
       var cnt = counts[ds] || 0;
       var inWindow = ds >= b.from && ds <= b.to;
-      var bookable = cnt > 0 && inWindow;
+      var hol = holidayOf(ds);
+      var bookable = cnt > 0 && inWindow && !hol;
       var on = bookable && ds === STATE.reqTeacherDate;
-      var cls = "cal-cell" + (ds === today ? " today" : "") + (bookable ? " bookable" : " disabled") + (on ? " selected" : "");
-      var aria = m + "월 " + d + "일" + (bookable ? ", 예약 가능 — 가능한 시간 " + cnt + "개" : (inWindow ? ", 예약 불가" : ", 조회 기간 아님"));
-      html += '<button type="button" class="' + cls + '" data-req-cal-date="' + ds + '" aria-label="' + attr(aria) + '" aria-pressed="' + (on ? "true" : "false") + '"' + (bookable ? '' : ' disabled') + '>' +
+      var cls = "cal-cell" + (ds === today ? " today" : "") + (bookable ? " bookable" : " disabled") + (on ? " selected" : "") + (hol ? " holiday" : "");
+      var aria = m + "월 " + d + "일" + (hol ? ", 휴일 — " + holidayTitleOf(hol) + ", 예약 불가" : (bookable ? ", 예약 가능 — 가능한 시간 " + cnt + "개" : (inWindow ? ", 예약 불가" : ", 조회 기간 아님")));
+      html += '<button type="button" class="' + cls + '" data-req-cal-date="' + ds + '"' + (hol ? ' data-req-cal-holiday="' + attr(holidayTitleOf(hol)) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (on ? "true" : "false") + '"' + (bookable ? '' : ' disabled') + '>' +
         '<span class="cal-num">' + d + '</span>' +
+        (hol ? '<span class="cal-hol-ico" aria-hidden="true">🏖️</span>' : '') +
         (bookable ? '<span class="cal-badge" title="가능한 시간 ' + cnt + '개">' + cnt + '</span>' : '') +
       '</button>';
     }
     html += '</div>';
+    var monthHols = (STATE.holidays || []).filter(function (h) { return calMonthOf(h.holiday_date) === month; })
+      .sort(function (a, c2) { return a.holiday_date < c2.holiday_date ? -1 : (a.holiday_date > c2.holiday_date ? 1 : 0); });
+    if (monthHols.length) {
+      html += '<div class="req-cal-holidays" id="reqCalHolidays">🏖️ 휴일: ' + monthHols.map(function (h) {
+        return escapeHtml((+h.holiday_date.slice(5, 7)) + "월 " + (+h.holiday_date.slice(8, 10)) + "일 — " + holidayTitleOf(h));
+      }).join(" · ") + ' (휴일은 예약 불가)</div>';
+    }
     box.innerHTML = html;
     renderReqTeacherTimes();
   }
@@ -3194,8 +3408,8 @@ body.auth-locked #appMain { display: none; }
     if (d) {
       if ($("reqDate")) $("reqDate").value = d;
       if ($("reqTime")) $("reqTime").value = t;
-      STATE.titleManual = false;
-      syncRequestTitle(true);
+      // v17 — 휴일 취소 재요청(reqKeepTitle) 중에는 기존 수업명을 자동 제목으로 덮어쓰지 않는다
+      if (!STATE.reqKeepTitle) { STATE.titleManual = false; syncRequestTitle(true); }
     }
     renderReqTeacherTimes();
     setMsg($("reqMsg"), "", "");
@@ -3227,6 +3441,7 @@ body.auth-locked #appMain { display: none; }
     timeEl.step = String(step * 60);
     timeEl.value = defTime;
     STATE.titleManual = false;
+    STATE.reqKeepTitle = false;
     syncRequestTitle(true);
     renderReqTimeChips();
     // v14 — 기본은 ⏰ 시간 먼저 모드 · 선택안함(관리자 배정)으로 초기화
@@ -3259,6 +3474,15 @@ body.auth-locked #appMain { display: none; }
     loadReqAvailableTeachers();
     setTimeout(function () { try { dateEl.focus(); } catch (e) {} }, 30);
   }
+
+  /* ================= v17 — 🏖️ 전체 휴일 조회 도우미 ================= */
+  function holidayOf(ds) {
+    var d = String(ds || "").slice(0, 10);
+    var list = STATE.holidays || [];
+    for (var i = 0; i < list.length; i++) if (list[i].holiday_date === d) return list[i];
+    return null;
+  }
+  function holidayTitleOf(h) { return h ? String(h.title || "휴일") : ""; }
 
   /* ================= 렌더: 나의 강의실 (월간 캘린더 + 날짜별 수업 + 입장) ================= */
   function calMonthOf(dateStr) { return String(dateStr || "").slice(0, 7); }
@@ -3310,19 +3534,31 @@ body.auth-locked #appMain { display: none; }
       var ds = calDateStr(y, m, d);
       var dayList = byDate[ds] || [];
       var joinable = dayList.some(function (b) { return joinableNow(b); });
-      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.calSelected ? " selected" : "") + (dayList.length ? " has-bk" : "");
+      var hol = holidayOf(ds);
+      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.calSelected ? " selected" : "") + (dayList.length ? " has-bk" : "") + (hol ? " holiday" : "");
       var firstB = dayList.length ? dayList.slice().sort(sortByStartAsc)[0] : null;
       var firstTitle = firstB ? classTitleOf(firstB) : "";
-      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (dayList.length ? ", 수업 " + dayList.length + "개 — " + dayList.map(classTitleOf).join(", ") : ", 수업 없음") + (joinable ? ", 지금 입장 가능" : "");
-      html += '<button type="button" class="' + cls + '" data-cal-date="' + ds + '" aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.calSelected ? "true" : "false") + '">' +
+      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (hol ? ", 휴일 — " + holidayTitleOf(hol) : "") + (dayList.length ? ", 수업 " + dayList.length + "개 — " + dayList.map(classTitleOf).join(", ") : ", 수업 없음") + (joinable ? ", 지금 입장 가능" : "");
+      html += '<button type="button" class="' + cls + '" data-cal-date="' + ds + '"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.calSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
-        (dayList.length ? '<span class="cal-badge" aria-hidden="true">' + dayList.length + '</span>' : '') +
+        (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
+        (!hol && dayList.length ? '<span class="cal-badge" aria-hidden="true">' + dayList.length + '</span>' : '') +
         (firstTitle ? '<span class="cal-class">' + escapeHtml(firstTitle) + '</span>' : '') +
         (joinable ? '<span class="cal-join">입장</span>' : '') +
       '</button>';
     }
     html += '</div>';
     box.innerHTML = html;
+    var hnote = $("mineHolidayNote");
+    if (hnote) {
+      var selHol = holidayOf(STATE.calSelected || today);
+      if (selHol) {
+        hnote.hidden = false;
+        hnote.innerHTML = '🏖️ <b>' + escapeHtml(fmtDateKst(selHol.holiday_date)) + '</b>은(는) 전체 휴일입니다 — <b>' + escapeHtml(holidayTitleOf(selHol)) + '</b>. 이 날짜에는 수업을 요청할 수 없습니다.';
+      } else {
+        hnote.hidden = true; hnote.textContent = "";
+      }
+    }
     if (sum) {
       var monthCnt = active.filter(function (b) { return calMonthOf(b.slot_date) === month; }).length;
       sum.innerHTML = "이 달 매칭 <b>" + monthCnt + "</b>건 · 오늘 <b>" + escapeHtml(fmtDateKst(today)) + "</b>";
@@ -3433,6 +3669,7 @@ body.auth-locked #appMain { display: none; }
     if (!isAdmin()) return;
     renderAdminBoard();
     renderAdminSettings();
+    renderAdminHolidays();
     renderRtStatus();
   }
   // v8 — 강사배정: 승인 대기 수업의 [starts_at, ends_at) 시간대에 수업 가능한 선생님 판정 + 배정 모달
@@ -3578,22 +3815,35 @@ body.auth-locked #appMain { display: none; }
       var c = byDate[ds] || { wait: 0, conf: 0, done: 0 };
       mw += c.wait; mc += c.conf; md += c.done;
       var total = c.wait + c.conf + c.done;
-      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.adminCalSelected ? " selected" : "") + (total ? " has-bk" : "");
+      var hol = holidayOf(ds);
+      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.adminCalSelected ? " selected" : "") + (total ? " has-bk" : "") + (hol ? " holiday" : "");
       var cntHtml = "";
       var ariaParts = [];
+      if (hol) ariaParts.push("휴일 — " + holidayTitleOf(hol));
       ADM_CAL_BUCKETS.forEach(function (bk) {
         if (!c[bk.key]) return;
         cntHtml += '<span class="adm-cnt ' + bk.cls + '">' + bk.label + ' ' + c[bk.key] + '</span>';
         ariaParts.push(bk.label + " " + c[bk.key] + "건");
       });
-      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (total ? ", " + ariaParts.join(", ") : ", 수업 없음");
-      html += '<button type="button" class="' + cls + '" data-adm-cal-date="' + ds + '" aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.adminCalSelected ? "true" : "false") + '">' +
+      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (ariaParts.length ? ", " + ariaParts.join(", ") : ", 수업 없음");
+      html += '<button type="button" class="' + cls + '" data-adm-cal-date="' + ds + '"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.adminCalSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
+        (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
         (cntHtml ? '<span class="adm-cal-counts" aria-hidden="true">' + cntHtml + '</span>' : '') +
       '</button>';
     }
     html += '</div>';
     box.innerHTML = html;
+    var hnote = $("admHolidayNote");
+    if (hnote) {
+      var selHol = holidayOf(STATE.adminCalSelected);
+      if (selHol) {
+        hnote.hidden = false;
+        hnote.innerHTML = '🏖️ <b>' + escapeHtml(fmtDateKst(selHol.holiday_date)) + '</b>은(는) 전체 휴일입니다 — <b>' + escapeHtml(holidayTitleOf(selHol)) + '</b>. 이 날짜에는 수업을 요청할 수 없습니다.';
+      } else {
+        hnote.hidden = true; hnote.textContent = "";
+      }
+    }
     if (sum) {
       sum.innerHTML = "이 달 대기 <b>" + mw + "</b> · 확정 <b>" + mc + "</b> · 종료 <b>" + md + "</b> · 오늘 <b>" + escapeHtml(fmtDateKst(today)) + "</b>";
     }
@@ -3735,18 +3985,110 @@ body.auth-locked #appMain { display: none; }
       }).join("");
     }
   }
-  /* ================= v8 — 강사배정 모달 ================= */
+  /* ================= v8 — 강사배정 모달 (v17: 가능시간 오픈 강사 필터 + ⚠️ 선생님 강제배정) ================= */
   function openTeacherModal(bookingId) {
     var b = findBookingById(bookingId);
     if (!b) { toast("⚠️ 수업 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return; }
     STATE.teacherModalBookingId = String(b.id);
+    STATE.teacherModalForce = false;
+    STATE.teacherModalAvail = [];
+    STATE.teacherModalAvailState = "idle";
+    STATE.teacherModalAvailError = null;
     renderTeacherModal();
     var m = $("teacherModal");
     if (m) m.hidden = false;
+    loadTeacherModalAvail(b);
   }
   function closeTeacherModal() {
     STATE.teacherModalBookingId = null;
+    STATE.teacherModalAvailSeq = (STATE.teacherModalAvailSeq || 0) + 1;
     closeModal("teacherModal");
+  }
+  // v17 — 모달 오픈 시 list_available_teachers_for_slot(b.slot_date, hmTime(b.start_time)) 로 실제 가능시간 오픈 강사 조회
+  //   · 404(v14 미적용) 또는 오류면 전체 목록 폴백 + "가능시간 조회 실패 — 전체 목록 표시" 안내
+  function loadTeacherModalAvail(b) {
+    STATE.teacherModalAvailSeq = (STATE.teacherModalAvailSeq || 0) + 1;
+    var seq = STATE.teacherModalAvailSeq;
+    STATE.teacherModalAvailState = "loading";
+    STATE.teacherModalAvail = [];
+    STATE.teacherModalAvailError = null;
+    renderTeacherModal();
+    var ds = String(b.slot_date || "").slice(0, 10), tm = hmTime(b.start_time);
+    return apiRpc("list_available_teachers_for_slot", { p_date: ds, p_start_time: tm }).then(function (r) {
+      if (seq !== STATE.teacherModalAvailSeq) return;
+      if (r && r.ok && Array.isArray(r.data)) {
+        STATE.teacherModalAvailState = "ok";
+        STATE.teacherModalAvail = r.data;
+        STATE.teacherModalAvailError = null;
+      } else {
+        STATE.teacherModalAvailState = "error";
+        STATE.teacherModalAvail = [];
+        STATE.teacherModalAvailError = isMissingRpc(r) ? "v14 SQL 적용 대기 중" : rpcErrText(r && r.data, r && r.status);
+      }
+      if (String(STATE.teacherModalBookingId) === String(b.id)) renderTeacherModal();
+    }, function () {
+      if (seq !== STATE.teacherModalAvailSeq) return;
+      STATE.teacherModalAvailState = "error";
+      STATE.teacherModalAvail = [];
+      STATE.teacherModalAvailError = "네트워크 오류";
+      if (String(STATE.teacherModalBookingId) === String(b.id)) renderTeacherModal();
+    });
+  }
+  function teacherModalAvailSet() {
+    var set = {};
+    (STATE.teacherModalAvail || []).forEach(function (t) { if (t && t.user_id) set[t.user_id] = t; });
+    return set;
+  }
+  // 상태 4종: avail ✅ 가능 · closed ⚠️ 가능시간 외 · overlap ⛔ 수업 겹침 · self ⛔ 신청자 본인
+  function teacherModalStatusOf(t, b, availSet, availOk) {
+    if (!t) return "closed";
+    if (t.user_id === b.host_id) return "self";
+    if (teacherOverlapFor(t.user_id, b)) return "overlap";
+    if (availOk) return availSet[t.user_id] ? "avail" : "closed";
+    return "avail";   // v14 미적용·조회 실패 폴백 — 기존 전체 목록 기준(겹침·본인만 제외)
+  }
+  var TFORCE_BADGE = {
+    avail: { cls: "ok", txt: "✅ 가능" },
+    closed: { cls: "warn", txt: "⚠️ 가능시간 외" },
+    overlap: { cls: "bad", txt: "⛔ 수업 겹침" },
+    self: { cls: "bad", txt: "⛔ 신청자 본인" }
+  };
+  function tpCardHtml(row, pickedId, withBadge) {
+    var tt = row.teacher;
+    var isPicked = tt.user_id === pickedId;
+    var dayTxt = row.dayCount > 0 ? ("이 날 예정 수업 " + row.dayCount + "건") : "이 날 예정 수업 없음";
+    return '<button type="button" class="tp-card" data-assign-teacher="' + attr(tt.user_id) + '" data-force-status="avail">' +
+        '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "선생님") + '</span>' +
+          '<span class="tp-card-zoom ' + (tt.zoom_connected ? 'on' : 'off') + '">' + teacherZoomLabel(tt) + '</span>' +
+          (withBadge ? '<span class="tp-badge tp-badge-ok">✅ 가능</span>' : '') +
+          (isPicked ? '<span class="tp-card-picked">현재 배정</span>' : '') + '</span>' +
+        '<span class="tp-card-meta">' + dayTxt + '</span>' +
+      '</button>';
+  }
+  function tpForceCardHtml(row, pickedId) {
+    var tt = row.teacher;
+    var stt = row.status;
+    var bg = TFORCE_BADGE[stt] || TFORCE_BADGE.closed;
+    var isPicked = tt.user_id === pickedId;
+    var dayTxt = row.dayCount > 0 ? ("이 날 예정 수업 " + row.dayCount + "건") : "이 날 예정 수업 없음";
+    if (stt === "overlap" || stt === "self") {
+      var reason = stt === "self" ? "🚫 신청자 본인은 담당 강사로 배정할 수 없습니다."
+        : ("⛔ 겹치는 수업: " + classTitleOf(row.overlap.booking) + " (" + hmOf(row.overlap.start) + "~" + hmOf(row.overlap.end) + ")");
+      return '<button type="button" class="tp-card busy tp-force-card" data-force-blocked="' + stt + '" data-force-teacher="' + attr(tt.user_id) + '" data-force-status="' + stt + '" disabled aria-disabled="true">' +
+          '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "선생님") + '</span>' +
+            '<span class="tp-card-zoom ' + (tt.zoom_connected ? 'on' : 'off') + '">' + teacherZoomLabel(tt) + '</span>' +
+            '<span class="tp-badge tp-badge-' + bg.cls + '">' + bg.txt + '</span></span>' +
+          '<span class="tp-card-conflict">' + escapeHtml(reason) + '</span>' +
+        '</button>';
+    }
+    var meta = stt === "closed" ? "⚠️ 가능시간이 열려 있지 않습니다 — 강제배정으로 지정합니다." : dayTxt;
+    return '<button type="button" class="tp-card tp-force-card tp-force-pick" data-assign-teacher="' + attr(tt.user_id) + '" data-force-status="' + stt + '">' +
+        '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "선생님") + '</span>' +
+          '<span class="tp-card-zoom ' + (tt.zoom_connected ? 'on' : 'off') + '">' + teacherZoomLabel(tt) + '</span>' +
+          '<span class="tp-badge tp-badge-' + bg.cls + '">' + bg.txt + '</span>' +
+          (isPicked ? '<span class="tp-card-picked">현재 배정</span>' : '') + '</span>' +
+        '<span class="tp-card-meta">' + escapeHtml(meta) + '</span>' +
+      '</button>';
   }
   function renderTeacherModal() {
     var id = STATE.teacherModalBookingId;
@@ -3765,45 +4107,77 @@ body.auth-locked #appMain { display: none; }
       '<div class="teacher-modal-when"><b>' + escapeHtml(dateStr) + escapeHtml(dowTxt) + '</b> · <b>' + hmOf(t.start) + '~' + hmOf(t.end) + '</b> KST</div>';
 
     var pickedId = assignedTeacherId(b);
-    var r = teacherAvailabilityFor(b);
+    var st = STATE.teacherModalAvailState || "idle";
+    var availOk = st === "ok";
+    var availLoading = st === "loading" || st === "idle";
+    var fallback = st === "error";
+    var force = !!STATE.teacherModalForce;
+    var availSet = teacherModalAvailSet();
 
-    var availHtml = '<h4 class="tp-heading ok" id="teacherAvailHeading">🟢 수업 가능 (' + r.available.length + '명)</h4>';
-    if (!r.available.length) {
-      availHtml += '<div class="tp-none" id="teacherAvailEmpty">이 시간대에 수업 가능한 선생님이 없습니다.' +
-        (STATE.teachersError ? '<br>(' + escapeHtml(STATE.teachersError) + ')' :
-          (!(STATE.teachers || []).length ? '<br>선생님 역할(class_role=teacher) 회원이 없습니다. dev.jskim.kr에서 선생님 역할을 지정하세요.' : '')) + '</div>';
-    } else {
-      availHtml += '<div class="tp-cards">' + r.available.map(function (row) {
-        var tt = row.teacher;
-        var isPicked = tt.user_id === pickedId;
-        var dayTxt = row.dayCount > 0 ? ("이 날 예정 수업 " + row.dayCount + "건") : "이 날 예정 수업 없음";
-        return '<button type="button" class="tp-card" data-assign-teacher="' + attr(tt.user_id) + '">' +
-            '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "선생님") + '</span>' +
-              '<span class="tp-card-zoom ' + (tt.zoom_connected ? 'on' : 'off') + '">' + teacherZoomLabel(tt) + '</span>' +
-              (isPicked ? '<span class="tp-card-picked">현재 배정</span>' : '') + '</span>' +
-            '<span class="tp-card-meta">' + dayTxt + '</span>' +
-          '</button>';
-      }).join("") + '</div>';
+    // 선생님 목록 = STATE.teachers(승인 강사) ∪ RPC 가 돌려준 강사
+    var teachers = (STATE.teachers || []).slice();
+    if (availOk) {
+      (STATE.teacherModalAvail || []).forEach(function (x) {
+        if (x && x.user_id && !teachers.some(function (y) { return y.user_id === x.user_id; })) {
+          teachers.push({ user_id: x.user_id, display_name: x.display_name || "선생님", zoom_connected: !!x.zoom_connected });
+        }
+      });
     }
-    availEl.innerHTML = availHtml;
+    teachers.sort(sortTeachersForPick);
+    var rows = teachers.map(function (tt) {
+      return { teacher: tt, status: teacherModalStatusOf(tt, b, availSet, availOk), overlap: teacherOverlapFor(tt.user_id, b), dayCount: teacherDayBookingCount(tt.user_id, b.slot_date, b.id) };
+    });
+    var availRows = rows.filter(function (r) { return r.status === "avail"; });
+    var html = "";
 
-    var busyHtml = '<h4 class="tp-heading busy" id="teacherBusyHeading">🔴 배정 불가 (' + r.busy.length + '명)</h4>';
-    if (!r.busy.length) {
-      busyHtml += '<div class="tp-none" id="teacherBusyEmpty">이 시간대에 겹치거나 배정 불가한 선생님이 없습니다.</div>';
-    } else {
-      busyHtml += '<div class="tp-cards">' + r.busy.map(function (row) {
-        var tt = row.teacher;
-        var reasonTxt = row.self
-          ? '🚫 본인 요청 수업 (다른 강사를 배정해 주세요)'
-          : ('🔴 겹치는 수업: ' + escapeHtml(classTitleOf(row.overlap.booking) + ' (' + hmOf(row.overlap.start) + '~' + hmOf(row.overlap.end) + ')'));
-        return '<button type="button" class="tp-card busy" data-overlap-teacher="' + attr(tt.user_id) + '" disabled aria-disabled="true">' +
-            '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "선생님") + '</span>' +
-              '<span class="tp-card-zoom ' + (tt.zoom_connected ? 'on' : 'off') + '">' + teacherZoomLabel(tt) + '</span></span>' +
-            '<span class="tp-card-conflict">' + reasonTxt + '</span>' +
-          '</button>';
-      }).join("") + '</div>';
+    if (force) {
+      html += '<div class="tp-mode-bar tp-force-bar">' +
+        '<button type="button" class="btn ghost tp-back-avail" id="btnTeacherBackAvail">← 가능 선생님만 보기</button>' +
+        '<span class="tp-mode-note">⚠️ 강제배정 — 가능시간 외 선생님도 선택할 수 있습니다. (⛔ 수업 겹침 · ⛔ 신청자 본인은 선택 불가)</span>' +
+      '</div>';
     }
-    busyEl.innerHTML = busyHtml;
+    if (fallback) {
+      html += '<div class="notice n-warn tp-fallback-note" id="teacherFallbackNote">⚠️ 가능시간 조회 실패 — 전체 목록 표시' +
+        (STATE.teacherModalAvailError ? ' (' + escapeHtml(STATE.teacherModalAvailError) + ')' : '') + '</div>';
+    }
+
+    if (!force) {
+      // ---------- 기본 보기: 실제 가능시간 오픈 + 겹침 없음 + 신청자 본인 아님 ----------
+      if (availLoading) {
+        html += '<h4 class="tp-heading ok" id="teacherAvailHeading">🟢 수업 가능</h4>' +
+          '<div class="tp-none" id="teacherAvailLoading">가능한 선생님을 확인하는 중…</div>';
+      } else {
+        html += '<h4 class="tp-heading ok" id="teacherAvailHeading">🟢 수업 가능 (' + availRows.length + '명)</h4>';
+        if (!availRows.length) {
+          html += '<div class="tp-none tp-zero" id="teacherAvailEmpty">이 시간대에 수업 가능한 선생님이 없습니다.' +
+            '<div class="tp-zero-actions"><button type="button" class="btn primary tp-force-big" id="btnTeacherForceBig">⚠️ 선생님 강제배정</button></div>' +
+            '<div class="tp-zero-hint">구두·SNS로 섭외한 선생님이 있다면 강제배정으로 바로 지정할 수 있습니다.</div></div>';
+        } else {
+          html += '<div class="tp-cards">' + availRows.map(function (row) { return tpCardHtml(row, pickedId, availOk); }).join("") + '</div>';
+        }
+      }
+      // 가능 선생님이 1명 이상일 때도 하단에 작은 보조 버튼으로 [⚠️ 선생님 강제배정] 항상 제공
+      if (!availLoading && availRows.length > 0) {
+        html += '<div class="tp-force-row">' +
+          '<span class="tp-force-note">구두·SNS로 섭외한 선생님이 있다면?</span>' +
+          '<button type="button" class="btn ghost tp-force-small" id="btnTeacherForce">⚠️ 선생님 강제배정</button>' +
+        '</div>';
+      }
+      availEl.innerHTML = html;
+      busyEl.innerHTML = "";
+      return;
+    }
+
+    // ---------- 강제배정 보기: 전체 선생님 + 상태 배지 (✅ 가능 · ⚠️ 가능시간 외 · ⛔ 수업 겹침 · ⛔ 신청자 본인) ----------
+    html += '<h4 class="tp-heading force" id="teacherForceHeading">⚠️ 선생님 강제배정 — 전체 선생님 (' + rows.length + '명)</h4>';
+    if (!rows.length) {
+      html += '<div class="tp-none" id="teacherForceEmpty">등록된 선생님이 없습니다.' +
+        (STATE.teachersError ? '<br>(' + escapeHtml(STATE.teachersError) + ')' : '') + '</div>';
+    } else {
+      html += '<div class="tp-cards tp-force-cards">' + rows.map(function (row) { return tpForceCardHtml(row, pickedId); }).join("") + '</div>';
+    }
+    availEl.innerHTML = html;
+    busyEl.innerHTML = "";
   }
   function assignTeacherFromModal(teacherId) {
     var id = STATE.teacherModalBookingId;
@@ -3849,9 +4223,10 @@ body.auth-locked #appMain { display: none; }
       return;
     }
     STATE.adminAssignTeacher[String(b.id)] = teacherId;
+    var forcedPick = (STATE.teacherModalAvailState === "ok" && !teacherModalAvailSet()[teacherId] && teacherId !== (b.teacher_id || ""));
     closeTeacherModal();
     renderAdminBoard();
-    toast("담당 강사로 " + (t.display_name || "선생님") + "님을 배정했습니다. [승인]을 누르면 확정됩니다.");
+    toast((forcedPick ? "⚠️ " : "") + "담당 강사로 " + (t.display_name || "선생님") + "님을 " + (forcedPick ? "강제배정" : "배정") + "했습니다. [승인]을 누르면 확정됩니다.");
   }
   function renderAdminSettings() {
     var s = STATE.settings;
@@ -3873,6 +4248,263 @@ body.auth-locked #appMain { display: none; }
     }
     var sum = $("admSettingsSummary");
     if (sum) sum.innerHTML = s.updated_at ? "마지막 변경 <b>" + escapeHtml(fmtKst(s.updated_at)) + '</b> KST' : "";
+  }
+  /* ================= v17 — 🏖️ 전체 휴일 관리 (관리자: 등록 → 영향 수업 경고 → 일괄 취소 · 해제) ================= */
+  function renderAdminHolidays() {
+    var sumEl = $("admHolidaySummary"), listEl = $("holidayList"), notice = $("admHolidayDbNotice");
+    var btn = $("btnAddHoliday"), dateEl = $("holidayDate"), titleEl = $("holidayTitle");
+    var missing = !!STATE.holidaysMissing;
+    if (notice) notice.hidden = !missing;
+    if (btn) btn.disabled = missing || !!STATE.holidayBusy;
+    if (dateEl) dateEl.disabled = missing;
+    if (titleEl) titleEl.disabled = missing;
+    var list = (STATE.holidays || []).slice().sort(function (a, b) { return a.holiday_date < b.holiday_date ? -1 : (a.holiday_date > b.holiday_date ? 1 : 0); });
+    if (sumEl) sumEl.textContent = missing ? "DB 업데이트 대기 중" : ("등록된 휴일 " + list.length + "개");
+    if (!listEl) return;
+    if (missing) {
+      listEl.innerHTML = '<div class="empty">DB 업데이트(v17 SQL) 적용 대기 중입니다. 휴일 목록은 SQL 적용 후 표시됩니다.</div>';
+      return;
+    }
+    if (!list.length) {
+      listEl.innerHTML = '<div class="empty">등록된 전체 휴일이 없습니다. 위에서 날짜와 사유를 입력해 [휴일 등록]을 누르세요.</div>';
+      return;
+    }
+    listEl.innerHTML = list.map(function (h) {
+      return '<div class="holiday-item" data-holiday-item="' + attr(h.holiday_date) + '">' +
+        '<div class="holiday-item-main"><b class="holiday-item-date">📅 ' + escapeHtml(fmtDateKstFull(h.holiday_date)) + '</b>' +
+          '<span class="holiday-item-title">🏖️ ' + escapeHtml(holidayTitleOf(h)) + '</span></div>' +
+        '<button type="button" class="btn ghost" data-holiday-remove="' + attr(h.holiday_date) + '">휴일 해제</button>' +
+      '</div>';
+    }).join("");
+  }
+  function submitAdminHoliday(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var dateEl = $("holidayDate"), titleEl = $("holidayTitle"), msg = $("holidayMsg");
+    if (STATE.holidaysMissing) { setMsg(msg, "err", ERR_MAP.db_v17_pending); return; }
+    var d = dateEl ? dateEl.value : "", t = titleEl ? String(titleEl.value || "").trim() : "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { setMsg(msg, "err", "휴일 날짜를 선택해 주세요."); return; }
+    if (!t) { setMsg(msg, "err", "휴일 사유를 입력해 주세요. (예: 설날 연휴)"); return; }
+    if (t.length > 120) { setMsg(msg, "err", "휴일 사유는 120자 이하로 입력해 주세요."); return; }
+    if (STATE.holidayBusy) return;
+    STATE.holidayBusy = true;
+    renderAdminHolidays();
+    setMsg(msg, "", "영향받는 수업을 확인하는 중...");
+    apiRpc("admin_add_class_holiday", { p_holiday_date: d, p_title: t, p_confirm_cancel: false }).then(function (r) {
+      STATE.holidayBusy = false;
+      if (!r.ok) {
+        var em = isMissingRpc(r) ? ERR_MAP.db_v17_pending : rpcErrText(r.data, r.status);
+        setMsg(msg, "err", em); toast("⚠️ " + em); renderAdminHolidays();
+        return;
+      }
+      var data = r.data || {};
+      if (data.needs_confirm === true && data.ok !== true) {
+        STATE.holidayConfirm = { date: d, title: t, affected: Array.isArray(data.affected) ? data.affected : [] };
+        setMsg(msg, "", "");
+        renderAdminHolidays();
+        openHolidayConfirmModal();
+        return;
+      }
+      // 영향 수업 0건 → 바로 등록 완료
+      setMsg(msg, "ok", "휴일을 등록했습니다.");
+      toast("🏖️ 휴일을 등록했습니다. (" + t + ")");
+      if (titleEl) titleEl.value = "";
+      renderAdminHolidays();
+      reloadAll();
+    }).catch(function () {
+      STATE.holidayBusy = false;
+      setMsg(msg, "err", "네트워크 오류가 발생했습니다.");
+      renderAdminHolidays();
+    });
+  }
+  function openHolidayConfirmModal() {
+    var st = STATE.holidayConfirm;
+    if (!st) return;
+    var desc = $("holidayConfirmDesc"), listEl = $("holidayConfirmList");
+    if (desc) desc.innerHTML = '🏖️ <b>' + escapeHtml(fmtDateKstFull(st.date)) + '</b>을(를) <b>' + escapeHtml(st.title) + '</b>(으)로 등록하면 아래 <b>' + st.affected.length + '건</b>의 수업이 일괄 취소됩니다.';
+    if (listEl) {
+      listEl.innerHTML = st.affected.map(function (a) {
+        var statusTxt = a.status === "confirmed" ? "✅ 승인됨(확정)" : (a.status === "requested" ? "⏳ 승인 대기" : escapeHtml(a.status || ""));
+        var badgeCls = a.status === "confirmed" ? "b-ok" : "b-wait";
+        var tname = a.teacher_name ? escapeHtml(a.teacher_name) : "미배정";
+        var when = escapeHtml(a.start_time || "") + (a.end_time ? " ~ " + escapeHtml(a.end_time) : "") + " KST";
+        return '<div class="holiday-row" data-holiday-affected="' + attr(a.booking_id) + '">' +
+          '<div class="holiday-row-top"><span class="holiday-row-when">📅 ' + escapeHtml(fmtDateKst(a.slot_date)) + ' · ' + when + '</span><span class="badge ' + badgeCls + '">' + statusTxt + '</span></div>' +
+          '<div class="holiday-row-title">📝 ' + escapeHtml(a.class_title || "수업") + '</div>' +
+          '<div class="holiday-row-meta">학생: <b>' + escapeHtml(a.student_name || "회원") + '</b> · 담당 강사: <b>' + tname + '</b></div>' +
+        '</div>';
+      }).join("");
+    }
+    var m = $("holidayConfirmModal");
+    if (m) m.hidden = false;
+    setTimeout(function () { try { $("btnHolidayConfirmOk").focus(); } catch (e) {} }, 30);
+  }
+  function closeHolidayConfirm() {
+    STATE.holidayConfirm = null;
+    closeModal("holidayConfirmModal");
+  }
+  function confirmAdminHoliday() {
+    var st = STATE.holidayConfirm;
+    if (!st || STATE.holidayBusy) return;
+    STATE.holidayBusy = true;
+    var okBtn = $("btnHolidayConfirmOk"), cancelBtn = $("btnHolidayConfirmCancel");
+    if (okBtn) okBtn.disabled = true;
+    if (cancelBtn) cancelBtn.disabled = true;
+    apiRpc("admin_add_class_holiday", { p_holiday_date: st.date, p_title: st.title, p_confirm_cancel: true }).then(function (r) {
+      STATE.holidayBusy = false;
+      if (okBtn) okBtn.disabled = false;
+      if (cancelBtn) cancelBtn.disabled = false;
+      if (!r.ok) {
+        var em = isMissingRpc(r) ? ERR_MAP.db_v17_pending : rpcErrText(r.data, r.status);
+        closeHolidayConfirm();
+        setMsg($("holidayMsg"), "err", em); toast("⚠️ " + em);
+        renderAdminHolidays();
+        return;
+      }
+      var d = r.data || {};
+      var n = Number(d.canceled_count || 0);
+      closeHolidayConfirm();
+      setMsg($("holidayMsg"), "ok", "휴일을 등록하고 " + n + "건의 수업을 일괄 취소했습니다.");
+      toast("🏖️ 휴일 등록 · " + n + "건 일괄 취소 (" + st.title + ")");
+      if ($("holidayTitle")) $("holidayTitle").value = "";
+      renderAdminHolidays();
+      reloadAll();
+    }).catch(function () {
+      STATE.holidayBusy = false;
+      if (okBtn) okBtn.disabled = false;
+      if (cancelBtn) cancelBtn.disabled = false;
+      toast("⚠️ 네트워크 오류가 발생했습니다.");
+    });
+  }
+  function removeAdminHoliday(ds, btn) {
+    if (!ds || STATE.holidayBusy) return;
+    STATE.holidayBusy = true;
+    if (btn) btn.disabled = true;
+    apiRpc("admin_remove_class_holiday", { p_holiday_date: ds }).then(function (r) {
+      STATE.holidayBusy = false;
+      if (!r.ok) {
+        if (btn) btn.disabled = false;
+        var em = isMissingRpc(r) ? ERR_MAP.db_v17_pending : rpcErrText(r.data, r.status);
+        setMsg($("holidayMsg"), "err", em); toast("⚠️ " + em);
+        renderAdminHolidays();
+        return;
+      }
+      var removed = !!(r.data && r.data.removed);
+      // 로컬 목록 즉시 반영 + DB 재동기화 (이미 취소된 수업은 자동 복구하지 않음)
+      STATE.holidays = (STATE.holidays || []).filter(function (h) { return h.holiday_date !== ds; });
+      setMsg($("holidayMsg"), "ok", removed ? "휴일을 해제했습니다. 이미 취소된 수업은 자동 복구되지 않습니다." : "이미 해제된 휴일입니다.");
+      toast(removed ? "🏖️ 휴일을 해제했습니다. (이미 취소된 수업은 자동 복구되지 않습니다.)" : "이미 해제된 휴일입니다.");
+      renderAdminHolidays();
+      reloadAll();
+    }).catch(function () {
+      STATE.holidayBusy = false;
+      if (btn) btn.disabled = false;
+      toast("⚠️ 네트워크 오류가 발생했습니다.");
+    });
+  }
+
+  /* ================= v17 — 🏖️ 휴일 취소 안내 팝업 → 원클릭 [📅 다른 날짜로 재요청] ================= */
+  function pendingHolidayCancels() {
+    var uid = myUid();
+    if (!uid) return [];
+    return (STATE.myBookings || []).filter(function (b) {
+      return b && b.status === "canceled" && b.cancel_reason === "holiday" && !b.holiday_notice_ack_at
+        && (b.host_id === uid || b.guest_id === uid);
+    }).sort(sortByStartAsc);
+  }
+  function holidayNoticeSig(list) {
+    return (list || []).map(function (b) { return String(b.id); }).join(",");
+  }
+  function maybeShowHolidayCancelNotice(force) {
+    var pend = pendingHolidayCancels();
+    if (!pend.length) return false;
+    var sig = holidayNoticeSig(pend);
+    if (!force && (STATE.holidayNoticeOpen || STATE.holidayNoticeSig === sig)) return false;
+    STATE.holidayNoticeSig = sig;
+    openHolidayCancelModal(pend);
+    return true;
+  }
+  function openHolidayCancelModal(list) {
+    var box = $("holidayCancelList");
+    if (box) {
+      box.innerHTML = (list || []).map(function (b) {
+        var dur = durationOf(b);
+        var start = slotStartMs(b.slot_date, b.start_time);
+        var endTxt = hmOf(start + dur * 60000);
+        var tname = b.teacher_id ? teacherName(b.teacher_id) : "";
+        var hol = holidayOf(b.slot_date);
+        var reason = b.cancel_note || (hol ? holidayTitleOf(hol) : "휴일");
+        return '<div class="holiday-row holiday-cancel-row" data-holiday-cancel="' + attr(b.id) + '">' +
+          '<div class="holiday-row-top"><span class="holiday-row-when">📅 ' + escapeHtml(fmtDateKst(b.slot_date)) + ' · ' + hmTime(b.start_time) + ' ~ ' + endTxt + ' KST</span><span class="badge b-off">🚫 휴일 취소</span></div>' +
+          '<div class="holiday-row-title">📝 ' + escapeHtml(classTitleOf(b)) + '</div>' +
+          '<div class="holiday-row-meta">담당 강사: <b>' + (tname ? escapeHtml(tname) : "미배정") + '</b> · 휴일 사유: <b>🏖️ ' + escapeHtml(reason) + '</b></div>' +
+          '<button type="button" class="btn primary" data-holiday-rerequest="' + attr(b.id) + '">📅 다른 날짜로 재요청</button>' +
+        '</div>';
+      }).join("");
+    }
+    var m = $("holidayCancelModal");
+    if (m) m.hidden = false;
+    STATE.holidayNoticeOpen = true;
+    setTimeout(function () { try { $("btnHolidayCancelLater").focus(); } catch (e) {} }, 30);
+  }
+  function markHolidayAcked(ids) {
+    var nowIso = new Date().toISOString();
+    (STATE.myBookings || []).forEach(function (b) {
+      if (ids.indexOf(Number(b.id)) >= 0) b.holiday_notice_ack_at = nowIso;
+    });
+  }
+  function ackHolidayIds(ids, btn) {
+    var nums = (ids || []).map(function (x) { return Number(x); }).filter(function (n) { return !isNaN(n); });
+    if (btn) btn.disabled = true;
+    return apiRpc("ack_holiday_cancel_notice", { p_booking_ids: nums }).then(function (r) {
+      if (btn) btn.disabled = false;
+      if (r && r.ok) { markHolidayAcked(nums); return r; }
+      var em = isMissingRpc(r) ? ERR_MAP.db_v17_pending : rpcErrText(r && r.data, r && r.status);
+      toast("⚠️ " + em);
+      return r;
+    }, function () {
+      if (btn) btn.disabled = false;
+      toast("⚠️ 네트워크 오류가 발생했습니다.");
+      return null;
+    });
+  }
+  // [확인 (나중에 신청)] — 모든 미확인 건 ack 후 팝업 닫기
+  function holidayCancelLater(btn) {
+    var ids = pendingHolidayCancels().map(function (b) { return b.id; });
+    if (!ids.length) { closeModal("holidayCancelModal"); return; }
+    ackHolidayIds(ids, btn).then(function (r) {
+      if (!r || !r.ok) return;   // 실패 시 팝업 유지 + 토스트
+      closeModal("holidayCancelModal");
+    });
+  }
+  // [📅 다른 날짜로 재요청] — 해당 건 ack → 기존 강사/수업명 채운 수업요청 모달 바로 오픈
+  function holidayRerequest(bookingId, btn) {
+    var b = (STATE.myBookings || []).filter(function (x) { return String(x.id) === String(bookingId); })[0];
+    if (!b) { toast("⚠️ 수업 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return; }
+    ackHolidayIds([b.id], btn).then(function () {
+      // v17 SQL 미적용이어도 재요청 자체는 막지 않는다
+      closeModal("holidayCancelModal");
+      var today = todayKstStr();
+      if (!STATE.calSelected || holidayOf(STATE.calSelected)) { STATE.calSelected = today; STATE.calMonth = calMonthOf(today); }
+      openRequestModal();
+      prefillHolidayRerequest(b);
+    });
+  }
+  function prefillHolidayRerequest(b) {
+    // 기존 수업명 유지 — 날짜·시간을 새로 골라도 자동 제목으로 덮어쓰지 않는다
+    var oldTitle = classTitleOf(b);
+    var titleEl = $("reqTitle");
+    if (oldTitle && titleEl) {
+      titleEl.value = oldTitle;
+      STATE.titleManual = true;
+      STATE.reqKeepTitle = true;
+    }
+    var tid = (b.teacher_id && b.teacher_id !== b.host_id) ? b.teacher_id : "";
+    if (tid && tid !== myUid()) {
+      // 담당 강사가 있었으면 👨‍🏫 강사 먼저 모드에 그 강사 선택된 상태로
+      reqSetMode("teacher");
+      selectReqBookTeacher(tid);
+    }
+    setMsg($("reqMsg"), "", "");
   }
   function renderRtStatus() {
     var labels = {
@@ -4694,6 +5326,8 @@ body.auth-locked #appMain { display: none; }
           renderAll();
           applyInitialMenu();
           if (isAdmin()) startRealtime();
+          // v17 — 🏖️ 휴일로 취소된 수업의 미확인 안내가 있으면 로그인 시 자동 팝업
+          maybeShowHolidayCancelNotice(true);
         });
       }
       stopRealtime();
@@ -5330,7 +5964,7 @@ body.auth-locked #appMain { display: none; }
       if (m === "mine") renderMine();
       if (m === "avail" && isTeacherLike()) { STATE.avail.loadedFor = null; STATE.avail.loadingFor = null; renderAvail(); }
       // 탭 이동(또는 재클릭) 시 항상 DB에서 최신 데이터를 새로 불러와 갱신
-      if (STATE.session) reloadAll();
+      if (STATE.session) reloadAll().then(function () { if (m === "mine") maybeShowHolidayCancelNotice(false); });
     });
     // 상단 우측 새로고침 아이콘 클릭
     var btnMenuRefresh = $("btnMenuRefresh");
@@ -5356,6 +5990,8 @@ body.auth-locked #appMain { display: none; }
       if (e.target.classList && e.target.classList.contains("modal")) {
         // 2027-01-02 — 가능 강사 0명 안내 팝업: 배경 클릭은 [다른 시간 선택]과 동일하게 취소 동작
         if (e.target.id === "noTeacherModal") { noTeacherPickOther(); return; }
+        // v17 — 휴일 경고·휴일 취소 안내 팝업은 버튼을 눌러야 닫힌다(배경 클릭 무시)
+        if (e.target.id === "holidayConfirmModal" || e.target.id === "holidayCancelModal") return;
         closeModal(e.target.id);
       }
     });
@@ -5365,6 +6001,7 @@ body.auth-locked #appMain { display: none; }
         var ntm = $("noTeacherModal");
         if (ntm && !ntm.hidden) { noTeacherPickOther(); return; }
         closeModal("authModal"); closeModal("iosInstallModal"); closeModal("joinModal"); closeModal("teacherModal"); closeModal("feedbackModal"); closeModal("resultModal");
+        closeModal("holidayConfirmModal"); closeModal("holidayCancelModal");
       }
     });
     // 인증 탭
@@ -5489,6 +6126,18 @@ body.auth-locked #appMain { display: none; }
     // 2027-01-02 — 가능 강사 0명 안내 팝업 버튼: [다른 시간 선택] 취소 · [계속 진행] 기존 RPC로 접수
     if ($("btnNoTeacherOther")) $("btnNoTeacherOther").addEventListener("click", noTeacherPickOther);
     if ($("btnNoTeacherProceed")) $("btnNoTeacherProceed").addEventListener("click", noTeacherProceed);
+    // v17 — 🕒 방금 지난 시간 빠른 선택 칩 (수업요청 모달 · 시간 먼저)
+    if ($("btnReqJustPassed")) $("btnReqJustPassed").addEventListener("click", applyJustPassedSlot);
+    // v17 — 🏖️ 전체 휴일 관리(관리자) · 휴일 취소 안내 팝업(학생/요청자) · 재요청 전환
+    if ($("admHolidayForm")) $("admHolidayForm").addEventListener("submit", submitAdminHoliday);
+    if ($("btnHolidayConfirmCancel")) $("btnHolidayConfirmCancel").addEventListener("click", closeHolidayConfirm);
+    if ($("btnHolidayConfirmOk")) $("btnHolidayConfirmOk").addEventListener("click", confirmAdminHoliday);
+    var hcModal = $("holidayCancelModal");
+    if (hcModal) hcModal.addEventListener("click", function (e) {
+      var rb = e.target.closest("[data-holiday-rerequest]");
+      if (rb) { holidayRerequest(rb.getAttribute("data-holiday-rerequest"), rb); return; }
+    });
+    if ($("btnHolidayCancelLater")) $("btnHolidayCancelLater").addEventListener("click", function () { holidayCancelLater(this); });
     $("reqDate").addEventListener("change", function () {
       syncRequestTitle(false); renderReqTimeChips();
       if (STATE.reqMode === "time") loadReqAvailableTeachers();
@@ -5517,6 +6166,7 @@ body.auth-locked #appMain { display: none; }
     });
     $("btnTitleAuto").addEventListener("click", function () {
       STATE.titleManual = false;
+      STATE.reqKeepTitle = false;
       syncRequestTitle(true);
       setMsg($("reqMsg"), "", "");
     });
@@ -5717,12 +6367,27 @@ body.auth-locked #appMain { display: none; }
 
     // v8 — 관리자: 강사배정 모달에서 선생님 카드 클릭 → 배정 (겹치는 선생님 카드는 disabled 라 클릭 자체가 안 됨)
     $("teacherModal").addEventListener("click", function (e) {
+      // v17 — 강제배정 보기 전환/복귀 + 카드 선택(겹침·본인 카드는 disabled 라 클릭되지 않음)
+      if (e.target.closest("#btnTeacherForce") || e.target.closest("#btnTeacherForceBig")) {
+        STATE.teacherModalForce = true;
+        renderTeacherModal();
+        var fh = $("teacherForceHeading");
+        if (fh && fh.scrollIntoView) { try { fh.scrollIntoView({ block: "nearest" }); } catch (er) {} }
+        return;
+      }
+      if (e.target.closest("#btnTeacherBackAvail")) {
+        STATE.teacherModalForce = false;
+        renderTeacherModal();
+        return;
+      }
       var card = e.target.closest("[data-assign-teacher]");
-      if (card) { assignTeacherFromModal(card.getAttribute("data-assign-teacher")); return; }
+      if (card && !card.disabled) { assignTeacherFromModal(card.getAttribute("data-assign-teacher")); return; }
     });
     // 관리자: 매칭 승인/거절/종료 · [👨‍🏫 강사배정] 모달 열기
     $("viewAdmin").addEventListener("click", function (e) {
       var btn;
+      // v17 — 🏖️ 전체 휴일 관리: [휴일 해제]
+      if ((btn = e.target.closest("[data-holiday-remove]"))) { removeAdminHoliday(btn.getAttribute("data-holiday-remove"), btn); return; }
       // v15 — 🗓️ 관리자 월간 캘린더: 이전/다음 달 · 오늘 · 날짜 선택 · [전체 보기] 토글
       var calNav = e.target.closest("[data-adm-cal-nav]");
       if (calNav) {
