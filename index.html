@@ -3201,10 +3201,11 @@ body.auth-locked #appMain { display: none; }
       var b = e.target.closest(".mm-tab");
       if (!b) return;
       var m = b.getAttribute("data-menu");
-      if (m === STATE.menu) return;
       setMenu(m);
       if (m === "admin" && isAdmin()) renderAdmin();
       if (m === "mine") renderMine();
+      // 탭 이동(또는 재클릭) 시 항상 DB에서 최신 데이터를 새로 불러와 갱신
+      if (STATE.session) reloadAll();
     });
     // 모달 공통 닫기
     document.addEventListener("click", function (e) {
