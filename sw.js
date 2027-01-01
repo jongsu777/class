@@ -3,7 +3,7 @@
  *       Supabase API / Zoom / 그 밖의 외부 도메인 요청은 절대 캐시하지 않고 bypass (respondWith 자체를 하지 않음).
  *       오프라인일 때만 캐시 fallback + 최소 오프라인 안내.
  */
-var SW_VERSION = "v1";
+var SW_VERSION = "v2";
 var CACHE_PREFIX = "class-pwa-";
 var CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 
@@ -18,7 +18,14 @@ var CORE_ASSETS = [
   "./assets/icon-maskable-512.png",
   "./assets/apple-touch-icon.png",
   "./assets/hero-classroom.webp",
-  "./assets/empty-classes.webp"
+  "./assets/empty-classes.webp",
+  "./assets/nav-banner.webp",
+  "./assets/calendar-header.webp",
+  "./assets/calendar-watermark.webp",
+  "./assets/icon-tab-classroom.png",
+  "./assets/icon-tab-availability.png",
+  "./assets/icon-tab-monitor.png",
+  "./assets/icon-tab-admin.png"
 ];
 
 self.addEventListener("install", function (event) {
@@ -56,9 +63,9 @@ function offlineFallback(text) {
     "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\">" +
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
     "<title>오프라인 · Class 보드</title></head>" +
-    "<body style=\"font-family:system-ui,sans-serif;background:#FAF8F4;color:#111214;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;text-align:center\">" +
+    "<body style=\"font-family:system-ui,sans-serif;background:#FAF4E9;color:#46382C;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;text-align:center\">" +
     "<div><div style=\"font-size:40px\">📶</div><h1 style=\"font-size:18px\">오프라인 상태입니다</h1>" +
-    "<p style=\"font-size:13px;color:#6B7078\">" + (text || "인터넷에 연결되면 자동으로 다시 불러옵니다.") + "</p></div></body></html>",
+    "<p style=\"font-size:13px;color:#7A6857\">" + (text || "인터넷에 연결되면 자동으로 다시 불러옵니다.") + "</p></div></body></html>",
     { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
   );
 }

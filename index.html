@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>수업요청 · 나의 강의실 · class.jskim.kr</title>
 <meta name="description" content="jskim.kr 강의실 보드 — 수업요청 · 관리자 승인 · 나의 강의실 캘린더 · 10분 전 입장 (승인된 강의보드 회원 전용)">
-<meta name="theme-color" content="#EAF2FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FAF1E7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <!-- PWA (홈 화면 앱 설치 · 2027-01-02) -->
 <link rel="manifest" href="./manifest.webmanifest">
@@ -23,31 +23,47 @@
 <link rel="icon" type="image/png" sizes="256x256" href="assets/brand-icon.png">
 <style>
 :root {
-  --ground: #F6F7F9;
-  --card: #FFFFFF;
-  --fill: #F3F4F6;
-  --border: #E5E7EB;
-  --text: #111214;
-  --quiet: #6B7078;
-  --faint: #9AA0A8;
-  --blue: #2563EB;
-  --blue-dark: #1D4ED8;
-  --red: #DC2626;
-  --green: #16A34A;
-  --amber: #F59E0B;
-  --shadow: 0 1px 2px rgb(16 17 20 / .04), 0 8px 24px rgb(16 17 20 / .06);
-  --input-bg: #FFFFFF;
-  --input-border: #CBD5E1;
-  --ok-fg: #15803D;   --ok-bg: rgb(22 163 74 / .13);
-  --warn-fg: #A16207; --warn-bg: rgb(234 179 8 / .18);
-  --bad-fg: #B91C1C;  --bad-bg: rgb(220 38 38 / .11);
-  --info-fg: #1D4ED8; --info-bg: rgb(37 99 235 / .11);
-  --mute-fg: #4B5563; --mute-bg: rgb(107 114 128 / .13);
-  --live-fg: #15803D; --live-bg: rgb(22 163 74 / .16);
-  --noshow-fg: #B91C1C; --noshow-bg: rgb(220 38 38 / .14);
-  --wait-fg: #A16207; --wait-bg: rgb(234 179 8 / .20);
-  --host-fg: #1D4ED8; --host-bg: rgb(37 99 235 / .11);
-  --guest-fg: #6D28D9; --guest-bg: rgb(139 92 246 / .13);
+  /* ===== B안(따뜻한 일러스트) 팔레트 — 2027-01-02 ===== */
+  --ground: #FAF4E9;          /* 페이지 바탕 크림 */
+  --card: #FFFCF6;            /* 카드/패널 종이 */
+  --card-soft: rgb(255 252 246 / .86);  /* 워터마크가 비치는 반투명 카드 */
+  --fill: #F7EFE1;            /* 입력·칩·보조 채움 */
+  --border: #ECDCC8;          /* 카드 테두리 */
+  --border-strong: #DFC9AF;   /* 강조 테두리 */
+  --text: #46382C;            /* 본문 — 대비 11.0:1 (on #FFFCF6) */
+  --quiet: #7A6857;           /* 보조 — 5.2:1 */
+  --faint: #A08D79;           /* 장식·비활성 전용 */
+  --blue: #AD5A41;            /* 주요 버튼 바탕 — 흰 글자 4.87:1 */
+  --blue-dark: #974B35;
+  --coral-deep: #A8553D;      /* 강조 글자 — 5.09:1 */
+  --coral-soft: #F8DFD3;
+  --sage: #8FAF8C;   --sage-soft: #E3EFDF;   --sage-deep: #3F6E48;
+  --sky: #B9D6DE;    --sky-soft: #E3F0F4;    --sky-deep: #3B6D80;
+  --butter: #F3D98E; --butter-soft: #FBF0D2; --but-fg: #8A5B16;
+  --red: #C0563F;
+  --green: #4C8A55;
+  --amber: #D9A441;
+  --shadow: 0 1px 2px rgb(120 90 60 / .05), 0 10px 26px rgb(120 90 60 / .09);
+  --shadow-sm: 0 1px 2px rgb(120 90 60 / .06), 0 4px 12px rgb(120 90 60 / .08);
+  --radius: 18px;
+  --input-bg: #FFFCF6;
+  --input-border: #DFC9AF;
+  --ok-fg: #3F6E48;   --ok-bg: rgb(143 175 140 / .22);
+  --warn-fg: #8A5B16; --warn-bg: #FBF0D2;
+  --bad-fg: #A93A29;  --bad-bg: #F8DAD2;
+  --info-fg: #3B6D80; --info-bg: #E3F0F4;
+  --mute-fg: #6E6155; --mute-bg: #EDE5D9;
+  --live-fg: #2F6B3C; --live-bg: #DDF0DB;
+  --noshow-fg: #A93A29; --noshow-bg: #F8DAD2;
+  --wait-fg: #8A5B16; --wait-bg: #FBF0D2;
+  --host-fg: #3B6D80; --host-bg: #E3F0F4;
+  --guest-fg: #6B4E7D; --guest-bg: #EFE4F2;
+  --cal-cell-bg: rgb(255 252 246 / .72);
+  --cal-cell-bd: rgb(236 220 200 / .85);
+  --cal-today-bd: #E0A28A;
+  --cal-today-fg: #A8553D;
+  --cal-sel-bg: #FAE9DD;
+  --cal-sel-bd: #A8553D;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -76,6 +92,13 @@
     --wait-fg: #FCD34D; --wait-bg: rgb(251 191 36 / .17);
     --host-fg: #93C5FD; --host-bg: rgb(96 165 250 / .16);
     --guest-fg: #C4B5FD; --guest-bg: rgb(167 139 250 / .17);
+    --card-soft: var(--card);
+    --cal-cell-bg: rgb(255 255 255 / .03);
+    --cal-cell-bd: rgb(255 255 255 / .08);
+    --cal-today-bd: #60A5FA;
+    --cal-today-fg: #93C5FD;
+    --cal-sel-bg: rgb(96 165 250 / .16);
+    --cal-sel-bd: #60A5FA;
   }
 }
 * { box-sizing: border-box; }
@@ -358,7 +381,7 @@ body.auth-locked #appMain { display: none; }
   gap: 4px;
   line-height: 1.3;
 }
-.btn:hover { border-color: var(--blue); background: rgb(37 99 235 / .06); }
+.btn:hover { border-color: var(--blue); background: rgb(173 90 65 / .07); }
 .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
@@ -455,7 +478,7 @@ body.auth-locked #appMain { display: none; }
 }
 .gate-btn:hover { background: #1d4ed8; }
 .gate-btn.secondary { background: transparent; border: 1px solid var(--border); color: var(--text); font-size: 13px; padding: 9px 18px; }
-.gate-btn.secondary:hover { border-color: var(--blue); background: rgb(37 99 235 / .06); }
+.gate-btn.secondary:hover { border-color: var(--blue); background: rgb(173 90 65 / .07); }
 .gate-note { font-size: 12px; font-weight: 700; color: var(--bad-fg); background: var(--bad-bg); padding: 8px 12px; border-radius: 10px; line-height: 1.5; }
 .gate-foot { font-size: 11.5px; font-weight: 600; color: var(--faint); line-height: 1.55; }
 .gate-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
@@ -542,7 +565,7 @@ body.auth-locked #appMain { display: none; }
   cursor: pointer;
 }
 .auth-tab:hover { background: var(--fill); color: var(--text); }
-.auth-tab.active { background: var(--info-bg); color: var(--info-fg); border-color: rgb(37 99 235 / .25); }
+.auth-tab.active { background: var(--info-bg); color: var(--info-fg); border-color: rgb(59 109 128 / .3); }
 .auth-tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
 /* ===== 슬롯 · 매칭 리스트 ===== */
@@ -729,7 +752,7 @@ body.auth-locked #appMain { display: none; }
   min-width: 0;
 }
 .notice b { color: var(--text); }
-.notice.n-info { background: var(--info-bg); border-color: rgb(37 99 235 / .25); color: var(--info-fg); }
+.notice.n-info { background: var(--info-bg); border-color: rgb(59 109 128 / .28); color: var(--info-fg); }
 .notice.n-info b { color: inherit; }
 .notice.n-warn { background: var(--warn-bg); border-color: rgb(234 179 8 / .35); color: var(--warn-fg); }
 .notice.n-warn b { color: inherit; }
@@ -872,7 +895,7 @@ body.auth-locked #appMain { display: none; }
 .join-open-link { width: 100%; justify-content: center; padding: 10px 14px; font-size: 13.5px; }
 /* v9 — 담당 선생님 전용 수업종료 · 필수 Feedback 모달 + 💬 선생님 Feedback 표시 박스 */
 .fb-box {
-  border: 1px solid rgb(37 99 235 / .25);
+  border: 1px solid rgb(59 109 128 / .28);
   background: var(--info-bg);
   border-radius: 10px;
   padding: 8px 10px;
@@ -901,7 +924,7 @@ body.auth-locked #appMain { display: none; }
   font-size: 13px; font-weight: 800; padding: 8px 12px; border-radius: 999px; cursor: pointer; line-height: 1.2;
   min-width: 64px; text-align: center;
 }
-.time-chip:hover { border-color: var(--blue); background: rgb(37 99 235 / .06); }
+.time-chip:hover { border-color: var(--blue); background: rgb(173 90 65 / .07); }
 .time-chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .time-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
 #reqTime { font-weight: 800; }
@@ -948,8 +971,8 @@ body.auth-locked #appMain { display: none; }
 .mon-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; min-width: 0; }
 .mon-act { display: flex; align-items: center; justify-content: flex-end; min-width: 0; }
 .mon-act .btn { min-width: 92px; justify-content: center; padding: 9px 13px; font-size: 13px; }
-.mon-observe { border-color: rgb(37 99 235 / .55); background: rgb(37 99 235 / .08); color: #1D4ED8; }
-.mon-observe:hover { border-color: var(--blue); background: rgb(37 99 235 / .16); }
+.mon-observe { border-color: rgb(59 109 128 / .55); background: rgb(59 109 128 / .10); color: var(--info-fg); }
+.mon-observe:hover { border-color: var(--blue); background: rgb(59 109 128 / .18); }
 @media (prefers-color-scheme: dark) { .mon-observe { color: #93C5FD; } }
 .mon-observe-off { color: var(--quiet); border-style: dashed; background: transparent; }
 .mon-observe-off:disabled, .mon-observe-off[aria-disabled="true"] { opacity: .68; cursor: default; }
@@ -1011,7 +1034,7 @@ body.auth-locked #appMain { display: none; }
 .avail-time-btn { appearance: none; display: block; width: 100%; border: 1px solid transparent; background: transparent; color: var(--quiet); font-size: 10.5px; font-weight: 800; padding: 3px 3px 3px 1px; border-radius: 6px; cursor: pointer; line-height: 1.2; white-space: nowrap; text-align: right; }
 .avail-time-btn:hover { background: var(--fill); border-color: var(--border); color: var(--text); }
 .avail-time-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
-.avail-time-btn[aria-pressed="true"] { background: var(--info-bg); border-color: rgb(37 99 235 / .35); color: var(--info-fg); }
+.avail-time-btn[aria-pressed="true"] { background: var(--info-bg); border-color: rgb(59 109 128 / .35); color: var(--info-fg); }
 /* v15 — 구간/조건 일괄 선택 바 (요일 체크 + 시간 범위 → [+ 구간 추가(ON)] / [− 구간 해제(OFF)]) */
 .avail-bulk { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--fill); min-width: 0; }
 .avail-bulk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
@@ -1020,7 +1043,7 @@ body.auth-locked #appMain { display: none; }
 .avail-bulk-day { display: inline-flex; align-items: center; gap: 3px; padding: 3px 7px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--quiet); font-size: 12px; font-weight: 800; cursor: pointer; user-select: none; line-height: 1.3; }
 .avail-bulk-day:hover { border-color: var(--blue); }
 .avail-bulk-day input { margin: 0; width: 13px; height: 13px; accent-color: var(--blue); cursor: pointer; }
-.avail-bulk-day.on { background: var(--info-bg); border-color: rgb(37 99 235 / .35); color: var(--info-fg); }
+.avail-bulk-day.on { background: var(--info-bg); border-color: rgb(59 109 128 / .35); color: var(--info-fg); }
 .avail-bulk-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .avail-bulk-chip { font-size: 11.5px; padding: 4px 8px; }
 .avail-bulk-time { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; color: var(--quiet); margin: 0; }
@@ -1037,9 +1060,9 @@ body.auth-locked #appMain { display: none; }
 .avail-dow:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
 .avail-dow.sun { color: var(--bad-fg); }
 .avail-dow.sat { color: var(--info-fg); }
-.avail-dow[aria-pressed="true"] { background: var(--info-bg); border-color: rgb(37 99 235 / .35); color: var(--info-fg); }
+.avail-dow[aria-pressed="true"] { background: var(--info-bg); border-color: rgb(59 109 128 / .35); color: var(--info-fg); }
 .avail-cell { appearance: none; display: block; width: 100%; height: 24px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--card); cursor: pointer; transition: background .08s ease, border-color .08s ease; }
-.avail-cell:hover { border-color: var(--blue); background: rgb(37 99 235 / .08); }
+.avail-cell:hover { border-color: var(--blue); background: rgb(173 90 65 / .08); }
 .avail-cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
 .avail-cell.on { background: var(--blue); border-color: var(--blue); }
 .avail-cell.on:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
@@ -1065,7 +1088,7 @@ body.auth-locked #appMain { display: none; }
 .seg-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
 .req-teacher-cards { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .req-tcard { appearance: none; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-family: inherit; min-width: 0; transition: background .12s, border-color .12s; }
-.req-tcard:hover { border-color: var(--blue); background: rgb(37 99 235 / .05); }
+.req-tcard:hover { border-color: var(--blue); background: rgb(173 90 65 / .06); }
 .req-tcard:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .req-tcard.active { border-color: var(--blue); background: var(--info-bg); }
 .req-tcard-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
@@ -1107,8 +1130,8 @@ body.auth-locked #appMain { display: none; }
 .req-cal .cal-cell { min-height: 42px; padding: 4px 1px 3px; gap: 1px; font-size: 11.5px; border-radius: 9px; border: 1px solid transparent; }
 .req-cal .cal-cell .cal-num { font-size: 12px; }
 .req-cal .cal-cell.today { border-color: var(--blue); color: var(--blue-dark); font-weight: 800; }
-.req-cal .cal-cell.bookable { background: var(--info-bg); border-color: rgb(37 99 235 / .3); color: var(--info-fg); font-weight: 800; cursor: pointer; }
-.req-cal .cal-cell.bookable:hover { background: rgb(37 99 235 / .18); border-color: var(--blue); }
+.req-cal .cal-cell.bookable { background: var(--info-bg); border-color: rgb(59 109 128 / .32); color: var(--info-fg); font-weight: 800; cursor: pointer; }
+.req-cal .cal-cell.bookable:hover { background: rgb(59 109 128 / .22); border-color: var(--blue); }
 .req-cal .cal-cell.bookable.selected { background: var(--info-fg); border-color: var(--info-fg); color: var(--card); box-shadow: 0 0 0 2px var(--info-bg); }
 .req-cal .cal-cell.bookable.selected .cal-badge { background: var(--card); color: var(--info-fg); }
 .req-cal .cal-cell.disabled, .req-cal .cal-cell:disabled { color: var(--faint); background: transparent; border-color: transparent; cursor: not-allowed; opacity: .42; }
@@ -1186,13 +1209,94 @@ body.auth-locked #appMain { display: none; }
 .ios-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .ios-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #EFE3D5; border-radius: 14px; background: #FBF6EE; min-width: 0; }
 @media (prefers-color-scheme: dark) { .ios-step { border-color: var(--border); background: var(--fill); } }
-.ios-step-num { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 999px; background: #2563eb; color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.ios-step-num { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
 .ios-step-ico { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 12px; background: #fff; border: 1px solid #E7D5BE; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; }
 @media (prefers-color-scheme: dark) { .ios-step-ico { background: #1b1d22; border-color: var(--border); } }
 .ios-step-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 0; }
 .ios-step-body b { font-size: 13px; font-weight: 800; color: var(--text); }
 .ios-step-body span { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
 .ios-step-body span b { font-size: inherit; color: var(--text); }
+
+/* ===== B안(따뜻한 크림·코랄·세이지·스카이·버터) 전체 테마 — 2027-01-02 ===== */
+/* 탭 아이콘 (이모지 → 256px 일러스트 22px / 모바일 20px) */
+.mm-tab { display: inline-flex; align-items: center; gap: 6px; }
+.tab-ico { width: 22px; height: 22px; border-radius: 6px; flex: none; box-shadow: 0 0 0 1px rgb(255 255 255 / .7), 0 1px 3px rgb(120 90 60 / .18); }
+@media (max-width: 560px) { .tab-ico { width: 20px; height: 20px; border-radius: 5px; } }
+
+/* 캘린더 상단 장식 띠 (데스크톱 112px · 모바일 74px) */
+#mineCalendar::before, #adminCalendar::before {
+  content: ""; display: block; height: 112px; margin: -2px 0 2px;
+  background: url("assets/calendar-header.webp") center / contain no-repeat;
+}
+@media (max-width: 560px) { #mineCalendar::before, #adminCalendar::before { height: 74px; } }
+
+/* 워터마크 (캘린더·수업 목록 패널 — 캘린더 셀은 반투명 종이 배경으로 은은하게 비침) */
+#mineCalendar, #adminCalendar, #mineList, #admBoardList { position: relative; }
+#mineCalendar::after, #adminCalendar::after, #mineList::after, #admBoardList::after {
+  content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
+  background: url("assets/calendar-watermark.webp") center / 220px repeat; opacity: .10;
+}
+#mineCalendar > *, #adminCalendar > *, #mineList > *, #admBoardList > * { position: relative; z-index: 1; }
+
+@media (prefers-color-scheme: light) {
+  /* 상단 헤더 — nav-banner.webp cover + 크림 오버레이 */
+  .site-header {
+    background-color: #FBF4E8;
+    background-image: linear-gradient(90deg, rgb(253 248 239 / .52) 0%, rgb(253 248 239 / .16) 18%, rgb(253 248 239 / .16) 82%, rgb(253 248 239 / .52) 100%), url("assets/nav-banner.webp");
+    background-size: cover; background-position: center 42%; background-repeat: no-repeat;
+    border-bottom: 1px solid #ECDCC8; box-shadow: 0 2px 14px rgb(140 100 60 / .10);
+  }
+  .brand { color: #46382C; }
+  .brand-ico { box-shadow: 0 0 0 1.5px rgb(255 255 255 / .85), 0 2px 6px rgb(120 90 60 / .22); }
+  .auth-who { color: #5C4A3B; }
+  .auth-grade { background: linear-gradient(90deg, #F3D98E, #E3A98F); color: #5C3A22; }
+  .auth-btn { border-color: #DFC9AF; background: rgb(255 252 246 / .82); color: #A8553D; }
+  .auth-btn:hover { background: #FFFCF6; }
+  .auth-link { color: #5C4A3B; }
+  .install-btn { border-color: #DFC9AF; background: rgb(255 252 246 / .82); color: #A8553D; }
+  .install-btn:hover { background: #FFFCF6; }
+  .install-btn:focus-visible { outline: 2px solid #AD5A41; }
+  .mm-tab { border-color: #DFC9AF; background: rgb(255 252 246 / .64); color: #5C4A3B; }
+  .mm-tab:hover { background: #FFFCF6; }
+  .mm-tab:focus-visible { outline: 2px solid #AD5A41; }
+  .mm-tab.active { background: #FFFCF6; border-color: #E0A28A; color: #A8553D; box-shadow: 0 3px 10px rgb(160 100 70 / .18), inset 0 0 0 1px rgb(255 255 255 / .7); }
+  .mm-tab.active:hover { background: #FFFCF6; }
+  .mm-refresh { border-color: #DFC9AF; background: rgb(255 252 246 / .64); color: #A8553D; }
+  .mm-refresh:hover { background: #FFFCF6; }
+  /* 페이지 제목 히어로 */
+  .page-header.ph-hero { background: linear-gradient(95deg, #FDF2E7 0%, #FFFCF6 62%); border: 1px solid #ECDCC8; border-left: 5px solid #E3A28C; box-shadow: var(--shadow-sm); }
+  .ph-crumbs b { color: #A8553D; }
+  .ph-title { color: #46382C; }
+  .ph-sub { color: #7A6857; }
+  /* 로그인 게이트 */
+  body.auth-locked { background: linear-gradient(180deg, #FBF1E4 0%, #FAF4E9 52%, #F7EFE1 100%); }
+  .gate-title { color: #46382C; }
+  .gate-btn { background: #AD5A41; }
+  .gate-btn:hover { background: #974B35; }
+  /* 캘린더 셀 — 반투명 종이 배경(워터마크 비침) + 오늘/선택 코랄 */
+  .cal-cell { border-color: var(--cal-cell-bd); background: var(--cal-cell-bg); }
+  .cal-cell:hover { background: rgb(255 252 246 / .95); }
+  .cal-cell.today { border-color: #E0A28A; color: #A8553D; box-shadow: inset 0 0 0 1px rgb(224 162 138 / .55); }
+  .cal-cell.selected { background: #FAE9DD; border-color: #A8553D; box-shadow: inset 0 0 0 1px rgb(168 85 61 / .35), 0 3px 10px rgb(160 100 70 / .16); }
+  /* 수업 카드 — 반투명 종이 + 좌측 4px 상태 바(입장 가능 세이지 · 확정 코랄 · 대기 버터) */
+  .bk-card { background: var(--card-soft); border-left-color: #DFC9AF; }
+  .bk-card.st-requested { border-left-color: #EBC97C; }
+  .bk-card.st-confirmed { border-left-color: #E3A98F; }
+  .bk-card.st-live, .bk-card.st-done, .bk-card[data-stage="live"] { border-left-color: #7FB082; }
+  .bk-card[data-stage="wait"] { border-left-color: #EBC97C; }
+}
+@media (max-width: 639px) { .panel { border-radius: 18px; } }
+@media (max-width: 560px) { .main-menu { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; } }
+@media (max-width: 560px) and (prefers-color-scheme: light) {
+  .site-header {
+    background-image: linear-gradient(90deg, rgb(253 248 239 / .46) 0%, rgb(253 248 239 / .24) 45%, rgb(253 248 239 / .62) 100%), url("assets/nav-banner.webp");
+    background-position: left 44%;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  #mineCalendar::after, #adminCalendar::after, #mineList::after, #admBoardList::after { opacity: .07; }
+  #mineCalendar::before, #adminCalendar::before { opacity: .85; }
+}
 </style>
 </head>
 <body class="auth-locked">
@@ -1208,10 +1312,10 @@ body.auth-locked #appMain { display: none; }
     </div>
   </div>
   <nav class="main-menu" id="mainMenu" role="tablist" aria-label="주요 메뉴">
-    <button type="button" class="mm-tab active" data-menu="mine" role="tab" aria-selected="true" aria-controls="viewMine" id="tabMine">🗓️ 나의 강의실</button>
-    <button type="button" class="mm-tab" data-menu="avail" role="tab" aria-selected="false" aria-controls="viewAvail" id="tabAvail" hidden>⏰ 내 가능시간</button>
-    <button type="button" class="mm-tab" data-menu="monitor" role="tab" aria-selected="false" aria-controls="viewMonitor" id="tabMonitor" hidden>📊 수업관리자</button>
-    <button type="button" class="mm-tab" data-menu="admin" role="tab" aria-selected="false" aria-controls="viewAdmin" id="tabAdmin" hidden>🛠️ 관리자</button>
+    <button type="button" class="mm-tab active" data-menu="mine" role="tab" aria-selected="true" aria-controls="viewMine" id="tabMine"><img class="tab-ico" src="assets/icon-tab-classroom.png" width="22" height="22" alt="">나의 강의실</button>
+    <button type="button" class="mm-tab" data-menu="avail" role="tab" aria-selected="false" aria-controls="viewAvail" id="tabAvail" hidden><img class="tab-ico" src="assets/icon-tab-availability.png" width="22" height="22" alt="">내 가능시간</button>
+    <button type="button" class="mm-tab" data-menu="monitor" role="tab" aria-selected="false" aria-controls="viewMonitor" id="tabMonitor" hidden><img class="tab-ico" src="assets/icon-tab-monitor.png" width="22" height="22" alt="">수업관리자</button>
+    <button type="button" class="mm-tab" data-menu="admin" role="tab" aria-selected="false" aria-controls="viewAdmin" id="tabAdmin" hidden><img class="tab-ico" src="assets/icon-tab-admin.png" width="22" height="22" alt="">관리자</button>
     <button type="button" class="mm-refresh" id="btnMenuRefresh" title="새로고침" aria-label="최신 데이터 새로고침">🔄</button>
   </nav>
 </header>
