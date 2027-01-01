@@ -1637,7 +1637,8 @@ body.auth-locked #appMain { display: none; }
       STATE.roleRpcOk = !!(res.role && res.role.ok);
       STATE.role = normalizeRoleInfo(res.role && res.role.ok ? res.role.data : null, STATE.roleRpcOk);
       STATE.teachers = (res.teachers && res.teachers.ok && Array.isArray(res.teachers.data)) ? res.teachers.data : [];
-      STATE.teachersError = (res.teachers && !res.teachers.ok) ? rpcErrText(res.teachers.data, res.teachers.status) : null;
+      STATE.teachersError = (res.teachers && !res.teachers.ok)
+        ? (res.teachers.status === 404 ? "v6 SQL 적용 대기 중" : rpcErrText(res.teachers.data, res.teachers.status)) : null;
       if (isAdmin()) {
         STATE.allBookings = (res.allBookings && res.allBookings.ok && Array.isArray(res.allBookings.data)) ? res.allBookings.data : [];
         STATE.allSlots = (res.allSlots && res.allSlots.ok && Array.isArray(res.allSlots.data)) ? res.allSlots.data : [];
@@ -1657,9 +1658,9 @@ body.auth-locked #appMain { display: none; }
       if (r.ok && Array.isArray(r.data)) { STATE.members = r.data; STATE.membersError = null; }
       else { STATE.members = []; STATE.membersError = rpcErrText(r.data, r.status); }
       if (cr.ok && Array.isArray(cr.data)) { STATE.classMembers = cr.data; STATE.classMembersError = null; }
-      else { STATE.classMembers = []; STATE.classMembersError = rpcErrText(cr.data, cr.status); }
+      else { STATE.classMembers = []; STATE.classMembersError = cr.status === 404 ? "v6 SQL(class_v6_teacher_student_roles.sql) 적용 후 표시됩니다." : rpcErrText(cr.data, cr.status); }
       if (tr.ok && Array.isArray(tr.data)) { STATE.teachers = tr.data; STATE.teachersError = null; }
-      else { STATE.teachers = []; STATE.teachersError = rpcErrText(tr.data, tr.status); }
+      else { STATE.teachers = []; STATE.teachersError = tr.status === 404 ? "v6 SQL 적용 대기 중" : rpcErrText(tr.data, tr.status); }
     }).catch(function (e) {
       STATE.members = []; STATE.membersError = String(e);
       STATE.classMembers = []; STATE.classMembersError = String(e);
@@ -2067,7 +2068,7 @@ body.auth-locked #appMain { display: none; }
     if (!list) return;
     if (STATE.classMembersError) {
       sum.innerHTML = "불러오기 실패";
-      list.innerHTML = '<div class="empty">강의실 회원 목록을 불러오지 못했습니다: ' + escapeHtml(STATE.classMembersError) + '<br>v6 SQL(<b>class_v6_teacher_student_roles.sql</b>) 적용 후 표시됩니다.</div>';
+      list.innerHTML = '<div class="empty">강의실 회원 목록을 불러오지 못했습니다: ' + escapeHtml(STATE.classMembersError) + '</div>';
       return;
     }
     var rows = (STATE.classMembers || []).slice();
