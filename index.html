@@ -931,6 +931,62 @@ body.auth-locked #appMain { display: none; }
 .mon-count.c0 b { color: var(--mute-fg); }
 .mon-elapsed { font-size: 12px; font-weight: 800; color: var(--info-fg); white-space: nowrap; }
 .mon-empty { font-size: 13px; font-weight: 700; color: var(--quiet); padding: 22px 14px; border: 1px dashed var(--border); border-radius: 12px; text-align: center; line-height: 1.6; }
+/* v14 — ⏰ 내 가능시간 (주간 ON/OFF 매트릭스 · 날짜 예외) + 이중 모드 수업요청 모달 */
+.avail-teacher-field { flex: 0 1 240px; max-width: 100%; }
+.avail-teacher-field select { font-weight: 800; }
+.avail-presets { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.avail-presets .btn { font-size: 12px; }
+.avail-matrix-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.avail-matrix { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 520px; table-layout: fixed; }
+.avail-matrix th, .avail-matrix td { padding: 0; text-align: center; }
+.avail-matrix .avail-corner { width: 50px; }
+.avail-matrix .avail-time-lab { width: 50px; font-size: 10.5px; font-weight: 800; color: var(--quiet); text-align: right; padding-right: 4px; white-space: nowrap; }
+.avail-dow { appearance: none; border: 1px solid transparent; background: transparent; color: var(--text); font-size: 12.5px; font-weight: 800; padding: 6px 0; cursor: pointer; width: 100%; border-radius: 8px; line-height: 1.2; }
+.avail-dow:hover { background: var(--fill); border-color: var(--border); }
+.avail-dow:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.avail-dow.sun { color: var(--bad-fg); }
+.avail-dow.sat { color: var(--info-fg); }
+.avail-dow[aria-pressed="true"] { background: var(--info-bg); border-color: rgb(37 99 235 / .35); color: var(--info-fg); }
+.avail-cell { appearance: none; display: block; width: 100%; height: 24px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--card); cursor: pointer; transition: background .08s ease, border-color .08s ease; }
+.avail-cell:hover { border-color: var(--blue); background: rgb(37 99 235 / .08); }
+.avail-cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.avail-cell.on { background: var(--blue); border-color: var(--blue); }
+.avail-cell.on:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+.avail-save-bar { position: sticky; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: 0 4px 14px rgb(16 17 20 / .08); }
+.avail-save-bar .spacer { flex: 1 1 auto; }
+.avail-dirty { font-size: 12px; font-weight: 800; color: var(--warn-fg); }
+.exc-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); min-width: 0; }
+.exc-main { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.exc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; font-weight: 800; min-width: 0; }
+.exc-time { font-size: 12.5px; font-weight: 800; color: var(--info-fg); }
+.exc-note { font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.5; overflow-wrap: anywhere; }
+.exc-item .btn { flex-shrink: 0; }
+@media (max-width: 480px) {
+  .avail-matrix { min-width: 460px; }
+  .avail-cell { height: 26px; }
+  .exc-item .btn { width: 100%; justify-content: center; }
+}
+/* v14 — 수업요청 모달: 이중 모드 세그먼트 + 담당 강사 카드 */
+.req-mode-seg { display: flex; gap: 6px; padding: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--fill); min-width: 0; }
+.seg-btn { appearance: none; flex: 1 1 50%; min-width: 0; border: 1px solid transparent; background: transparent; color: var(--quiet); font-size: 12.5px; font-weight: 800; padding: 8px 8px; border-radius: 9px; cursor: pointer; line-height: 1.3; white-space: nowrap; }
+.seg-btn:hover { color: var(--text); }
+.seg-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.seg-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.req-teacher-cards { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.req-tcard { appearance: none; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-family: inherit; min-width: 0; transition: background .12s, border-color .12s; }
+.req-tcard:hover { border-color: var(--blue); background: rgb(37 99 235 / .05); }
+.req-tcard:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.req-tcard.active { border-color: var(--blue); background: var(--info-bg); }
+.req-tcard-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.req-tcard-name { font-size: 13px; font-weight: 800; color: inherit; }
+.req-tcard-zoom { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.req-tcard-zoom.on { color: var(--ok-fg); background: var(--ok-bg); }
+.req-tcard-zoom.off { color: var(--warn-fg); background: var(--warn-bg); }
+.req-tcard-pick { font-size: 10.5px; font-weight: 800; color: var(--host-fg); background: var(--host-bg); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.req-tcard-meta { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+.req-empty { font-size: 12px; font-weight: 600; color: var(--quiet); padding: 9px 10px; border: 1px dashed var(--border); border-radius: 10px; line-height: 1.55; }
+.req-date-chips .time-chip { min-width: 0; font-size: 12px; padding: 7px 10px; }
+#reqTeacherDates, #reqTeacherTimes { min-width: 0; }
 </style>
 </head>
 <body class="auth-locked">
@@ -946,6 +1002,7 @@ body.auth-locked #appMain { display: none; }
   </div>
   <nav class="main-menu" id="mainMenu" role="tablist" aria-label="주요 메뉴">
     <button type="button" class="mm-tab active" data-menu="mine" role="tab" aria-selected="true" aria-controls="viewMine" id="tabMine">🗓️ 나의 강의실</button>
+    <button type="button" class="mm-tab" data-menu="avail" role="tab" aria-selected="false" aria-controls="viewAvail" id="tabAvail" hidden>⏰ 내 가능시간</button>
     <button type="button" class="mm-tab" data-menu="monitor" role="tab" aria-selected="false" aria-controls="viewMonitor" id="tabMonitor" hidden>📊 수업관리자</button>
     <button type="button" class="mm-tab" data-menu="admin" role="tab" aria-selected="false" aria-controls="viewAdmin" id="tabAdmin" hidden>🛠️ 관리자</button>
     <button type="button" class="mm-refresh" id="btnMenuRefresh" title="새로고침" aria-label="최신 데이터 새로고침">🔄</button>
@@ -1006,6 +1063,72 @@ body.auth-locked #appMain { display: none; }
           </div>
         </form>
       </details>
+    </section>
+  </div>
+
+  <!-- ===== ⏰ 내 가능시간 (v14 · 선생님 역할·관리자 전용 · 기본 주간 가능 시간 + 특정 날짜 예외) ===== -->
+  <div class="view-pane" id="viewAvail" role="tabpanel" aria-labelledby="tabAvail" hidden>
+    <section class="page-header ph-hero" aria-label="페이지 안내">
+      <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>⏰ 내 가능시간</b></nav>
+      <h2 class="ph-title">⏰ 내 가능시간 — 주간 가능 시간 · 날짜별 예외</h2>
+      <p class="ph-sub">수업이 가능한 <b>기본 주간 시간표</b>를 30분 칸을 눌러 켜고 끕니다. <b>특정 날짜 예외</b>로 휴무(🔴)나 임시 가능 시간(🟢)을 더할 수 있습니다. 학생의 <b>[+ 수업요청]</b>은 <b>기본 주간 가능 시간 ∪ 임시 추가 − 휴무 − 진행 중 수업</b> 기준으로 계산됩니다.</p>
+    </section>
+    <div class="notice n-warn" id="availDbNotice" hidden>DB 업데이트(v14 SQL) 적용 대기 중입니다. Supabase SQL Editor에서 class_v14_teacher_availability.sql을 실행한 뒤 새로고침해 주세요.</div>
+    <section class="panel" id="availWeeklyPanel" aria-label="기본 주간 가능 시간">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <h3 class="panel-title">📅 기본 주간 가능 시간</h3>
+          <div class="panel-summary" id="availWeeklySummary"></div>
+        </div>
+        <div class="panel-actions" id="availTeacherBar" hidden>
+          <label class="field avail-teacher-field">
+            <span>강사 선택 (관리자)</span>
+            <select id="availTeacherSelect" aria-label="가능시간을 편집할 강사 선택"></select>
+          </label>
+        </div>
+      </div>
+      <div class="avail-presets" id="availPresets" role="group" aria-label="빠른 시간표 설정">
+        <button type="button" class="btn ghost" data-avail-preset="weekday_evening">평일 저녁 (19:00~22:00)</button>
+        <button type="button" class="btn ghost" data-avail-preset="weekday_afternoon">평일 오후~저녁 (14:00~22:00)</button>
+        <button type="button" class="btn ghost" data-avail-preset="weekend_morning">주말 오전 (09:00~12:00)</button>
+        <button type="button" class="btn danger" data-avail-preset="clear">전체 해제</button>
+      </div>
+      <div class="field-hint">칸을 누르면 <b>가능(파랑)</b> / <b>불가(흰색)</b>가 바뀝니다. 요일 머리글(월~일)을 누르면 그 요일 전체를 한 번에 켜거나 끕니다.</div>
+      <div class="avail-matrix-wrap" id="availMatrixWrap">
+        <table class="avail-matrix" id="availMatrix" role="grid" aria-label="기본 주간 가능 시간표"></table>
+      </div>
+      <div class="avail-save-bar">
+        <span class="avail-dirty" id="availDirtyBadge" hidden>● 저장되지 않은 변경</span>
+        <span class="spacer"></span>
+        <button type="button" class="btn primary" id="btnSaveWeekly">💾 주간 시간표 저장</button>
+      </div>
+    </section>
+    <section class="panel" id="availExcPanel" aria-label="특정 날짜 예외">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <h3 class="panel-title">📌 특정 날짜 예외 (휴무 / 임시 시간 추가)</h3>
+          <div class="panel-summary" id="availExcSummary"></div>
+        </div>
+      </div>
+      <form id="availExcForm" class="form" novalidate>
+        <div class="field-row">
+          <label class="field"><span>날짜</span><input id="excDate" type="date" required></label>
+          <label class="field"><span>구분</span>
+            <select id="excKind">
+              <option value="off">🔴 휴무로 빼기</option>
+              <option value="extra">🟢 임시 시간 추가</option>
+            </select>
+          </label>
+          <label class="field"><span>시간</span><select id="excTime"></select></label>
+        </div>
+        <label class="field"><span>메모 (선택)</span><input id="excNote" type="text" maxlength="200" autocomplete="off" placeholder="예: 병원, 임시 보강"></label>
+        <div class="form-msg" id="excMsg" role="status"></div>
+        <div class="setting-row">
+          <button type="submit" class="btn primary" id="btnAddExc">+ 추가</button>
+          <span class="field-hint">휴무는 <b>종일</b> 또는 특정 시간을 고를 수 있고, 임시 추가는 시간을 반드시 골라야 합니다.</span>
+        </div>
+      </form>
+      <div class="list" id="excList" aria-live="polite"></div>
     </section>
   </div>
 
@@ -1185,21 +1308,46 @@ body.auth-locked #appMain { display: none; }
   </div>
 </div>
 
-<!-- 수업요청 모달 (v10: 나의 강의실 [+ 수업요청] → 선택 날짜 자동 채움 · 빠른 시간 선택/직접 입력 · 수업명 자동) -->
+<!-- 수업요청 모달 (v14: ⏰ 시간 먼저 / 👨‍🏫 강사 먼저 이중 모드 · 담당 강사 선택 · request_class_session_v2) -->
 <div class="modal" id="requestModal" hidden role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
   <div class="modal-card narrow">
     <div class="modal-head">
       <h3 id="requestModalTitle">📝 수업요청</h3>
       <button type="button" class="modal-x" data-close="requestModal" aria-label="닫기">✕</button>
     </div>
+    <div class="req-mode-seg" role="group" aria-label="수업요청 방식">
+      <button type="button" class="seg-btn active" data-req-mode="time" id="reqModeTime" aria-pressed="true">⏰ 시간 먼저 선택</button>
+      <button type="button" class="seg-btn" data-req-mode="teacher" id="reqModeTeacher" aria-pressed="false">👨‍🏫 강사 먼저 선택</button>
+    </div>
     <form id="requestForm" class="form" novalidate>
-      <div class="field-row">
-        <label class="field"><span>수업일자 (KST)</span><input id="reqDate" type="date" required></label>
-        <label class="field"><span>수업시간 (KST)</span><input id="reqTime" type="time" step="1800" required></label>
+      <div id="reqTimeFirstBlock">
+        <div class="field-row">
+          <label class="field"><span>수업일자 (KST)</span><input id="reqDate" type="date" required></label>
+          <label class="field"><span>수업시간 (KST)</span><input id="reqTime" type="time" step="1800" required></label>
+        </div>
+        <div class="field">
+          <span>빠른 시간 선택</span>
+          <div class="time-chips" id="reqTimeChips" role="group" aria-label="빠른 시간 선택"></div>
+        </div>
+        <div class="field">
+          <span>담당 강사 선택 (선택사항)</span>
+          <div class="req-teacher-cards" id="reqTeacherCards" role="group" aria-label="담당 강사 선택"></div>
+          <div class="field-hint" id="reqTeacherHint">선택안함으로 두면 관리자가 담당 선생님을 배정합니다. 가능한 선생님을 고르면 관리자 승인만 남습니다.</div>
+        </div>
       </div>
-      <div class="field">
-        <span>빠른 시간 선택</span>
-        <div class="time-chips" id="reqTimeChips" role="group" aria-label="빠른 시간 선택"></div>
+      <div id="reqTeacherFirstBlock" hidden>
+        <div class="field">
+          <span>1단계 · 강사 선택</span>
+          <div class="req-teacher-cards" id="reqBookableTeachers" role="group" aria-label="강사 선택"></div>
+        </div>
+        <div class="field">
+          <span>2단계 · 가능한 날짜 (앞으로 21일)</span>
+          <div class="time-chips req-date-chips" id="reqTeacherDates" role="group" aria-label="가능한 날짜"></div>
+        </div>
+        <div class="field" id="reqTeacherTimesField" hidden>
+          <span>3단계 · 가능한 시간</span>
+          <div class="time-chips" id="reqTeacherTimes" role="group" aria-label="가능한 시간"></div>
+        </div>
       </div>
       <label class="field"><span>수업명 (날짜·시간을 바꾸면 자동 변경 — 직접 입력해도 됩니다)</span><input id="reqTitle" type="text" maxlength="120" autocomplete="off" placeholder="20270101_2000 수업" required></label>
       <div class="setting-row">
@@ -1330,6 +1478,19 @@ body.auth-locked #appMain { display: none; }
     db_v7_delete_pending: "DB 업데이트(v7 삭제 SQL) 적용 후 사용할 수 있습니다.",
     db_v9_feedback_pending: "DB 업데이트(v9 피드백 SQL) 적용 후 사용할 수 있습니다.",
     db_v10_pending: "DB 업데이트(v10 SQL) 적용 후 사용할 수 있습니다.",
+    db_v14_pending: "DB 업데이트(v14 SQL) 적용 대기 중입니다.",
+    teacher_unavailable: "선택한 선생님은 이 시간에 수업이 불가합니다. 다른 시간이나 선생님을 선택해 주세요.",
+    self_teacher_not_allowed: "본인은 담당 선생님으로 선택할 수 없습니다.",
+    teacher_required: "담당 선생님을 선택해 주세요.",
+    date_required: "날짜를 선택해 주세요.",
+    invalid_kind: "구분은 휴무 또는 임시 시간 추가만 가능합니다.",
+    date_in_past: "지난 날짜에는 예외를 추가할 수 없습니다.",
+    exception_required: "삭제할 예외를 선택해 주세요.",
+    exception_not_found: "예외를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요.",
+    invalid_rules: "가능 시간 목록 형식이 올바르지 않습니다.",
+    invalid_weekday: "요일은 일~토 중에서 선택해 주세요.",
+    time_required: "임시 시간 추가는 시간을 선택해 주세요.",
+    invalid_weekday_time: "가능 시간은 30분 단위로만 저장할 수 있습니다.",
     feedback_edit_teacher_only: "수업 피드백 수정은 담당 선생님만 처리할 수 있습니다.",
     edit_feedback_required: "수업 코멘트(Feedback)를 입력해야 저장할 수 있습니다.",
     reset_not_allowed: "수업 초기화는 담당 선생님 또는 관리자만 처리할 수 있습니다.",
@@ -1393,6 +1554,25 @@ body.auth-locked #appMain { display: none; }
     resultEditing: false,
     calMonth: null,
     calSelected: null,
+    // v14 — ⏰ 내 가능시간 · 이중 모드 수업요청
+    avail: { teacherId: null, weekly: {}, savedWeekly: {}, exceptions: [], loaded: false, loadedFor: null, loadingFor: null, v14Missing: false, error: null, saving: false },
+    reqMode: "time",
+    reqSelectedTeacherId: "",
+    reqAvailTeachers: [],
+    reqAvailLoading: false,
+    reqAvailError: null,
+    reqAvailSeq: 0,
+    reqV14Missing: false,
+    reqBookableTeachers: [],
+    reqBookableLoaded: false,
+    reqBookableError: null,
+    reqTeacherId: null,
+    reqTeacherSlots: [],
+    reqTeacherDate: null,
+    reqTeacherTime: null,
+    reqSlotsLoading: false,
+    reqSlotsError: null,
+    reqSlotsSeq: 0,
     monFilter: "all",
     monShowDone: false,
     zoom: null,
@@ -1456,6 +1636,13 @@ body.auth-locked #appMain { display: none; }
     if (/Email not confirmed/i.test(raw)) return "이메일 인증이 완료되지 않았습니다. 메일함을 확인해 주세요.";
     if (/permission denied/i.test(raw)) return "권한이 없습니다. (" + raw + ")";
     return raw;
+  }
+  // v14 — v14 RPC 미적용(404 / PGRST202 / Could not find the function) 판정
+  function isMissingRpc(r) {
+    if (!r) return false;
+    var code = (r.data && typeof r.data === "object") ? String(r.data.code || "") : "";
+    var raw = (r.data && typeof r.data === "object") ? String(r.data.message || r.data.error || r.data.msg || "") : "";
+    return r.status === 404 || code === "PGRST202" || /Could not find the function|PGRST202/i.test(raw);
   }
   function normalizeSettings(s) {
     var out = {};
@@ -2089,6 +2276,260 @@ body.auth-locked #appMain { display: none; }
       c.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
+  /* ================= v14 — 이중 모드 수업요청 (⏰ 시간 먼저 / 👨‍🏫 강사 먼저) ================= */
+  function reqApplyModeUI() {
+    var btns = document.querySelectorAll("[data-req-mode]");
+    Array.prototype.forEach.call(btns, function (b) {
+      var on = b.getAttribute("data-req-mode") === STATE.reqMode;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var tf = $("reqTimeFirstBlock"), tch = $("reqTeacherFirstBlock");
+    if (tf) tf.hidden = STATE.reqMode !== "time";
+    if (tch) tch.hidden = STATE.reqMode !== "teacher";
+  }
+  function reqSetMode(mode) {
+    STATE.reqMode = mode === "teacher" ? "teacher" : "time";
+    reqApplyModeUI();
+    setMsg($("reqMsg"), "", "");
+    if (STATE.reqMode === "teacher") {
+      if (!STATE.reqBookableLoaded) loadReqBookableTeachers();
+      else { renderReqBookableTeachers(); renderReqTeacherDates(); }
+    } else {
+      renderReqTeacherCards();
+      loadReqAvailableTeachers();
+    }
+  }
+  // --- 모드 1: 시간 먼저 → (날짜, 시간) 에 가능한 선생님 조회 ---
+  function renderReqTeacherCards() {
+    var box = $("reqTeacherCards");
+    if (!box) return;
+    var hint = $("reqTeacherHint");
+    var list = STATE.reqAvailTeachers || [];
+    var sel = STATE.reqSelectedTeacherId || "";
+    var html = '<button type="button" class="req-tcard' + (sel === "" ? " active" : "") + '" data-req-teacher-id="" aria-pressed="' + (sel === "" ? "true" : "false") + '">' +
+      '<span class="req-tcard-top"><span class="req-tcard-name">🙋 선택안함 (관리자 배정)</span>' +
+        (sel === "" ? '<span class="req-tcard-pick">선택됨</span>' : '') + '</span>' +
+      '<span class="req-tcard-meta">관리자가 담당 선생님을 배정합니다.</span></button>';
+    list.forEach(function (t) {
+      var on = sel === t.user_id;
+      html += '<button type="button" class="req-tcard' + (on ? " active" : "") + '" data-req-teacher-id="' + attr(t.user_id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="req-tcard-top"><span class="req-tcard-name">👨‍🏫 ' + escapeHtml(t.display_name || "선생님") + '</span>' +
+          '<span class="req-tcard-zoom ' + (t.zoom_connected ? 'on' : 'off') + '">' + (t.zoom_connected ? '✅ Zoom 연결됨' : '⚠️ Zoom 미연결') + '</span>' +
+          (on ? '<span class="req-tcard-pick">선택됨</span>' : '') + '</span></button>';
+    });
+    box.innerHTML = html;
+    if (hint) {
+      if (STATE.reqAvailLoading) hint.textContent = "가능한 선생님을 확인하는 중…";
+      else if (STATE.reqV14Missing) hint.textContent = ERR_MAP.db_v14_pending + " '선택안함 (관리자 배정)'으로 기존 수업요청은 그대로 가능합니다.";
+      else if (STATE.reqAvailError) hint.textContent = STATE.reqAvailError;
+      else if (!list.length) hint.textContent = "이 시간에 가능 시간을 등록한 선생님이 없습니다. '선택안함 (관리자 배정)'으로 요청해 주세요.";
+      else hint.textContent = "이 시간에 가능한 선생님 " + list.length + "명 — 선택안함이면 관리자가 담당 선생님을 배정합니다.";
+    }
+  }
+  function loadReqAvailableTeachers() {
+    var dateEl = $("reqDate"), timeEl = $("reqTime");
+    if (!dateEl || !timeEl) return;
+    var date = dateEl.value, time = timeEl.value;
+    STATE.reqAvailSeq = (STATE.reqAvailSeq || 0) + 1;
+    var seq = STATE.reqAvailSeq;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}/.test(time)) {
+      STATE.reqAvailTeachers = []; STATE.reqAvailLoading = false; renderReqTeacherCards(); return;
+    }
+    STATE.reqAvailLoading = true;
+    STATE.reqAvailError = null;
+    renderReqTeacherCards();
+    return apiRpc("list_available_teachers_for_slot", { p_date: date, p_start_time: time.slice(0, 5) }).then(function (r) {
+      if (seq !== STATE.reqAvailSeq) return;
+      STATE.reqAvailLoading = false;
+      if (r && r.ok && Array.isArray(r.data)) {
+        STATE.reqV14Missing = false;
+        STATE.reqAvailTeachers = r.data;
+        if (STATE.reqSelectedTeacherId && !r.data.some(function (t) { return t.user_id === STATE.reqSelectedTeacherId; })) {
+          STATE.reqSelectedTeacherId = "";
+        }
+      } else if (isMissingRpc(r)) {
+        STATE.reqV14Missing = true;
+        STATE.reqAvailTeachers = [];
+        STATE.reqSelectedTeacherId = "";
+      } else {
+        STATE.reqAvailTeachers = [];
+        STATE.reqSelectedTeacherId = "";
+        STATE.reqAvailError = rpcErrText(r && r.data, r && r.status);
+      }
+      if (STATE.reqMode === "time") renderReqTeacherCards();
+    }, function () {
+      if (seq !== STATE.reqAvailSeq) return;
+      STATE.reqAvailLoading = false;
+      STATE.reqAvailTeachers = [];
+      renderReqTeacherCards();
+    });
+  }
+  // --- 모드 2: 강사 먼저 → 가능한 강사 → 가능한 날짜 → 가능한 시간 ---
+  function loadReqBookableTeachers() {
+    var box = $("reqBookableTeachers");
+    if (box) box.innerHTML = '<div class="req-empty">강사를 불러오는 중…</div>';
+    return apiRpc("list_bookable_teachers", {}).then(function (r) {
+      STATE.reqBookableLoaded = true;
+      if (r && r.ok && Array.isArray(r.data)) {
+        STATE.reqV14Missing = false;
+        STATE.reqBookableTeachers = r.data;
+        STATE.reqBookableError = null;
+      } else if (isMissingRpc(r)) {
+        STATE.reqV14Missing = true;
+        STATE.reqBookableTeachers = [];
+        STATE.reqBookableError = ERR_MAP.db_v14_pending;
+      } else {
+        STATE.reqBookableTeachers = [];
+        STATE.reqBookableError = rpcErrText(r && r.data, r && r.status);
+      }
+      renderReqBookableTeachers();
+      return r;
+    }, function () {
+      STATE.reqBookableLoaded = true;
+      STATE.reqBookableTeachers = [];
+      STATE.reqBookableError = "네트워크 오류가 발생했습니다.";
+      renderReqBookableTeachers();
+    });
+  }
+  function renderReqBookableTeachers() {
+    var box = $("reqBookableTeachers");
+    if (!box) return;
+    var list = STATE.reqBookableTeachers || [];
+    if (!list.length) {
+      var msg = STATE.reqBookableError
+        ? STATE.reqBookableError
+        : "아직 가능 시간을 등록한 강사가 없습니다. '시간 먼저 선택' → '선택안함'으로 요청해 주세요.";
+      box.innerHTML = '<div class="req-empty" id="reqBookableEmpty">' + escapeHtml(msg) + '</div>';
+      return;
+    }
+    box.innerHTML = list.map(function (t) {
+      var on = STATE.reqTeacherId === t.user_id;
+      return '<button type="button" class="req-tcard' + (on ? " active" : "") + '" data-req-book-teacher="' + attr(t.user_id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="req-tcard-top"><span class="req-tcard-name">👨‍🏫 ' + escapeHtml(t.display_name || "선생님") + '</span>' +
+          '<span class="req-tcard-zoom ' + (t.zoom_connected ? 'on' : 'off') + '">' + (t.zoom_connected ? '✅ Zoom 연결됨' : '⚠️ Zoom 미연결') + '</span>' +
+          (on ? '<span class="req-tcard-pick">선택됨</span>' : '') + '</span>' +
+        '<span class="req-tcard-meta">주간 가능 시간 ' + (Number(t.total_weekly_slots) || 0) + '칸</span></button>';
+    }).join("");
+  }
+  function reqSlotDates() {
+    var seen = {}, out = [];
+    (STATE.reqTeacherSlots || []).forEach(function (s) {
+      if (!seen[s.slot_date]) { seen[s.slot_date] = true; out.push(s.slot_date); }
+    });
+    out.sort();
+    return out;
+  }
+  function reqTimesForDate(d) {
+    return (STATE.reqTeacherSlots || []).filter(function (s) { return s.slot_date === d; })
+      .map(function (s) { return s.start_time; }).sort();
+  }
+  function loadReqTeacherSlots(uid) {
+    STATE.reqSlotsSeq = (STATE.reqSlotsSeq || 0) + 1;
+    var seq = STATE.reqSlotsSeq;
+    STATE.reqSlotsLoading = true;
+    STATE.reqSlotsError = null;
+    STATE.reqTeacherSlots = [];
+    STATE.reqTeacherDate = null;
+    STATE.reqTeacherTime = null;
+    renderReqTeacherDates();
+    return apiRpc("list_available_slots_for_teacher", { p_teacher_id: uid, p_from_date: todayKstStr(), p_days: 21 }).then(function (r) {
+      if (seq !== STATE.reqSlotsSeq) return;
+      STATE.reqSlotsLoading = false;
+      if (r && r.ok && Array.isArray(r.data)) {
+        STATE.reqV14Missing = false;
+        STATE.reqTeacherSlots = r.data.map(function (x) {
+          return { slot_date: String(x.slot_date || "").slice(0, 10), start_time: hmTime(x.start_time) };
+        }).filter(function (x) { return /^\d{4}-\d{2}-\d{2}$/.test(x.slot_date) && /^\d{2}:\d{2}$/.test(x.start_time); });
+        STATE.reqSlotsError = null;
+      } else if (isMissingRpc(r)) {
+        STATE.reqV14Missing = true;
+        STATE.reqTeacherSlots = [];
+        STATE.reqSlotsError = ERR_MAP.db_v14_pending;
+      } else {
+        STATE.reqTeacherSlots = [];
+        STATE.reqSlotsError = rpcErrText(r && r.data, r && r.status);
+      }
+      var dates = reqSlotDates();
+      STATE.reqTeacherDate = dates.length ? dates[0] : null;
+      STATE.reqTeacherTime = null;
+      renderReqTeacherDates();
+    }, function () {
+      if (seq !== STATE.reqSlotsSeq) return;
+      STATE.reqSlotsLoading = false;
+      STATE.reqTeacherSlots = [];
+      STATE.reqSlotsError = "네트워크 오류가 발생했습니다.";
+      STATE.reqTeacherDate = null;
+      renderReqTeacherDates();
+    });
+  }
+  function renderReqTeacherDates() {
+    var box = $("reqTeacherDates");
+    if (!box) return;
+    var tf = $("reqTeacherTimesField");
+    if (!STATE.reqTeacherId) {
+      box.innerHTML = '<div class="req-empty">강사를 먼저 선택해 주세요.</div>';
+      if (tf) tf.hidden = true;
+      return;
+    }
+    if (STATE.reqSlotsLoading) {
+      box.innerHTML = '<div class="req-empty">가능한 시간을 불러오는 중…</div>';
+      if (tf) tf.hidden = true;
+      return;
+    }
+    var dates = reqSlotDates();
+    if (!dates.length) {
+      var msg = STATE.reqSlotsError || "이 강사는 앞으로 21일간 등록된 가능 시간이 없습니다.";
+      box.innerHTML = '<div class="req-empty" id="reqTeacherDatesEmpty">' + escapeHtml(msg) + '</div>';
+      if (tf) tf.hidden = true;
+      var tb0 = $("reqTeacherTimes"); if (tb0) tb0.innerHTML = "";
+      return;
+    }
+    box.innerHTML = dates.map(function (d) {
+      var on = d === STATE.reqTeacherDate;
+      return '<button type="button" class="time-chip' + (on ? " active" : "") + '" data-req-tdate="' + attr(d) + '" aria-pressed="' + (on ? "true" : "false") + '">' + escapeHtml(fmtDateKst(d)) + '</button>';
+    }).join("");
+    renderReqTeacherTimes();
+  }
+  function renderReqTeacherTimes() {
+    var box = $("reqTeacherTimes");
+    var tf = $("reqTeacherTimesField");
+    if (!box || !tf) return;
+    if (!STATE.reqTeacherDate) { tf.hidden = true; box.innerHTML = ""; return; }
+    var times = reqTimesForDate(STATE.reqTeacherDate);
+    tf.hidden = times.length === 0;
+    box.innerHTML = times.map(function (t) {
+      var on = t === STATE.reqTeacherTime;
+      return '<button type="button" class="time-chip' + (on ? " active" : "") + '" data-req-ttime="' + attr(t) + '" aria-pressed="' + (on ? "true" : "false") + '">' + escapeHtml(t) + '</button>';
+    }).join("");
+  }
+  function selectReqBookTeacher(uid) {
+    if (!uid) return;
+    STATE.reqTeacherId = uid;
+    STATE.reqTeacherDate = null;
+    STATE.reqTeacherTime = null;
+    renderReqBookableTeachers();
+    loadReqTeacherSlots(uid);
+  }
+  function selectReqTeacherDate(d) {
+    STATE.reqTeacherDate = d;
+    STATE.reqTeacherTime = null;
+    renderReqTeacherDates();
+    setMsg($("reqMsg"), "", "");
+  }
+  function selectReqTeacherTime(t) {
+    STATE.reqTeacherTime = t;
+    var d = STATE.reqTeacherDate;
+    if (d) {
+      if ($("reqDate")) $("reqDate").value = d;
+      if ($("reqTime")) $("reqTime").value = t;
+      STATE.titleManual = false;
+      syncRequestTitle(true);
+    }
+    renderReqTeacherTimes();
+    setMsg($("reqMsg"), "", "");
+  }
+
   // [+ 수업요청] → #requestModal: 달력에서 선택한 날짜(STATE.calSelected) 자동 채움 · 시간 기본값/빠른 선택 · 수업명 자동
   function openRequestModal() {
     ensureCalState();
@@ -2117,8 +2558,27 @@ body.auth-locked #appMain { display: none; }
     STATE.titleManual = false;
     syncRequestTitle(true);
     renderReqTimeChips();
+    // v14 — 기본은 ⏰ 시간 먼저 모드 · 선택안함(관리자 배정)으로 초기화
+    STATE.reqMode = "time";
+    STATE.reqSelectedTeacherId = "";
+    STATE.reqAvailTeachers = [];
+    STATE.reqAvailLoading = false;
+    STATE.reqAvailError = null;
+    STATE.reqV14Missing = false;
+    STATE.reqTeacherId = null;
+    STATE.reqTeacherSlots = [];
+    STATE.reqTeacherDate = null;
+    STATE.reqTeacherTime = null;
+    STATE.reqSlotsError = null;
+    STATE.reqSlotsLoading = false;
+    STATE.reqBookableLoaded = false;
+    STATE.reqBookableTeachers = [];
+    STATE.reqBookableError = null;
+    reqApplyModeUI();
+    renderReqTeacherCards();
     setMsg($("reqMsg"), "", "");
     $("requestModal").hidden = false;
+    loadReqAvailableTeachers();
     setTimeout(function () { try { dateEl.focus(); } catch (e) {} }, 30);
   }
 
@@ -2316,7 +2776,8 @@ body.auth-locked #appMain { display: none; }
     if (!b) return "";
     var picked = STATE.adminAssignTeacher[String(b.id)];
     if (picked) return picked;
-    if (b.teacher_id && b.teacher_id !== b.host_id && teacherById(b.teacher_id)) return b.teacher_id;
+    // v14 fix: teacherById → teacherRecord (학생이 미리 지정한 teacher_id 가 있는 requested 행에서 ReferenceError 발생)
+    if (b.teacher_id && b.teacher_id !== b.host_id && teacherRecord(b.teacher_id)) return b.teacher_id;
     return "";
   }
   function isActiveBooking(b) {
@@ -2416,8 +2877,12 @@ body.auth-locked #appMain { display: none; }
         var assignedId = assignedTeacherId(b);
         var assignedRec = assignedId ? teacherRecord(assignedId) : null;
         var assignedName = assignedId ? ((assignedRec && assignedRec.display_name) ? assignedRec.display_name : teacherName(assignedId)) : "";
+        // v14 — 학생이 담당 선생님을 미리 지정해 요청한 경우(teacher_id 채워짐): '학생 지정: 이름' 배지 · [승인] 즉시 확정
+        var studentPickId = (b.teacher_id && b.teacher_id !== b.host_id) ? b.teacher_id : "";
+        var isStudentPick = !!(studentPickId && assignedId === studentPickId);
         var assignBadge = assignedId
-          ? '<span class="assign-badge" data-assign-badge="' + attr(b.id) + '">👨‍🏫 배정 강사: <b>' + escapeHtml(assignedName) + '</b>' +
+          ? '<span class="assign-badge" data-assign-badge="' + attr(b.id) + '"' + (isStudentPick ? ' data-preassigned="1"' : '') + '>' +
+              (isStudentPick ? '🙋 학생 지정: <b>' + escapeHtml(assignedName) + '</b>' : '👨‍🏫 배정 강사: <b>' + escapeHtml(assignedName) + '</b>') +
               (assignedRec ? ' <span class="z-badge' + (assignedRec.zoom_connected ? '' : ' no') + '">' + (assignedRec.zoom_connected ? '✅ Zoom' : '⚠️ Zoom 미연결') + '</span>' : '') +
             '</span>'
           : '<span class="assign-badge none" data-assign-badge="' + attr(b.id) + '">👨‍🏫 배정 강사: <b>미배정</b></span>';
@@ -2430,8 +2895,8 @@ body.auth-locked #appMain { display: none; }
             '</div>' +
             '<div class="bk-title">📝 ' + escapeHtml(classTitleOf(b)) + '</div>' +
             '<div class="bk-meta">신청자: <b>' + escapeHtml(applicant) + '</b> · ' + durationOf(b) + '분 수업</div>' +
-            '<div class="teacher-pick" data-assign-row="' + attr(b.id) + '">' + assignBadge + '</div>' +
             '<div class="bk-actions">' +
+              '<div class="teacher-pick" data-assign-row="' + attr(b.id) + '">' + assignBadge + '</div>' +
               '<button type="button" class="btn ghost" data-adm-assign="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="teacherModal">' + escapeHtml(assignBtnText) + '</button>' +
               '<button type="button" class="btn primary" data-adm-approve="' + attr(b.id) + '">승인</button>' +
               '<button type="button" class="btn danger" data-adm-reject="' + attr(b.id) + '">반려</button>' +
@@ -3010,12 +3475,301 @@ body.auth-locked #appMain { display: none; }
     });
   }
 
+  /* ================= v14 — ⏰ 내 가능시간 (기본 주간 가능 시간 · 날짜 예외) ================= */
+  var AVAIL_DOWS = [
+    { wd: 1, label: "월" }, { wd: 2, label: "화" }, { wd: 3, label: "수" },
+    { wd: 4, label: "목" }, { wd: 5, label: "금" }, { wd: 6, label: "토" }, { wd: 0, label: "일" }
+  ];
+  function availTimes() {
+    var out = [];
+    for (var m = 9 * 60; m <= 23 * 60 + 30; m += 30) out.push(hhmmOf(m));
+    return out;
+  }
+  function availKey(wd, t) { return String(wd) + "|" + String(t || "").slice(0, 5); }
+  function availIsDirty() {
+    var a = STATE.avail.weekly || {}, b = STATE.avail.savedWeekly || {};
+    var ka = Object.keys(a).filter(function (k) { return a[k]; }).sort();
+    var kb = Object.keys(b).filter(function (k) { return b[k]; }).sort();
+    return ka.join(",") !== kb.join(",");
+  }
+  function syncAvailTeacherBar() {
+    var bar = $("availTeacherBar"), sel = $("availTeacherSelect");
+    if (!bar || !sel) return;
+    bar.hidden = !isAdmin();
+    if (!isAdmin()) return;
+    var list = (STATE.teachers || []).slice();
+    var hasSelf = list.some(function (t) { return t.user_id === myUid(); });
+    if (!hasSelf) {
+      var selfName = (STATE.profile && STATE.profile.display_name) || "내 시간표";
+      list.unshift({ user_id: myUid(), display_name: selfName });
+    }
+    var cur = STATE.avail.teacherId || myUid();
+    var html = list.map(function (t) {
+      return '<option value="' + attr(t.user_id) + '"' + (t.user_id === cur ? " selected" : "") + '>' + escapeHtml(t.display_name || "선생님") + '</option>';
+    }).join("");
+    if (sel.innerHTML !== html) sel.innerHTML = html;
+    if (sel.value !== cur) sel.value = cur;
+  }
+  function loadAvailConfig(tid) {
+    var st = STATE.avail;
+    st.teacherId = tid || myUid();
+    var target = st.teacherId;
+    st.loadingFor = target;
+    return apiRpc("get_teacher_availability_config", { p_teacher_id: target || null }).then(function (r) {
+      if (STATE.avail.loadingFor === target) STATE.avail.loadingFor = null;
+      if (r && r.ok && r.data && typeof r.data === "object") {
+        var wk = {}, swk = {};
+        (Array.isArray(r.data.weekly_rules) ? r.data.weekly_rules : []).forEach(function (x) {
+          var k = availKey(Number(x.weekday), hmTime(x.start_time));
+          wk[k] = true; swk[k] = true;
+        });
+        st.weekly = wk; st.savedWeekly = swk;
+        st.exceptions = Array.isArray(r.data.exceptions) ? r.data.exceptions : [];
+        st.v14Missing = false; st.error = null;
+      } else if (isMissingRpc(r)) {
+        st.v14Missing = true; st.error = ERR_MAP.db_v14_pending;
+        st.weekly = {}; st.savedWeekly = {}; st.exceptions = [];
+      } else {
+        st.v14Missing = false;
+        st.error = rpcErrText(r && r.data, r && r.status);
+        st.weekly = {}; st.savedWeekly = {}; st.exceptions = [];
+        toast("⚠️ " + st.error);
+      }
+      st.loaded = true; st.loadedFor = target;
+      renderAvail();
+      return r;
+    }, function () {
+      if (STATE.avail.loadingFor === target) STATE.avail.loadingFor = null;
+      st.loaded = true; st.loadedFor = target; st.error = "네트워크 오류가 발생했습니다.";
+      renderAvail();
+      return null;
+    });
+  }
+  function setAvailTeacher(tid) {
+    if (!tid) return;
+    var st = STATE.avail;
+    st.teacherId = tid;
+    st.loaded = false; st.loadedFor = null;
+    st.weekly = {}; st.savedWeekly = {}; st.exceptions = [];
+    st.v14Missing = false; st.error = null;
+    renderAvail();
+  }
+  function renderAvailMatrix() {
+    var tbl = $("availMatrix");
+    if (!tbl) return;
+    var wk = (STATE.avail && STATE.avail.weekly) || {};
+    var times = availTimes();
+    var html = '<thead><tr><th class="avail-corner" scope="col" aria-label="시간"></th>';
+    AVAIL_DOWS.forEach(function (d) {
+      var allOn = times.every(function (t) { return !!wk[availKey(d.wd, t)]; });
+      html += '<th scope="col"><button type="button" class="avail-dow' + (d.wd === 0 ? " sun" : "") + (d.wd === 6 ? " sat" : "") +
+        '" data-avail-dow="' + d.wd + '" title="' + d.label + '요일 전체 켜기/끄기" aria-pressed="' + (allOn ? "true" : "false") + '">' + d.label + '</button></th>';
+    });
+    html += '</tr></thead><tbody>';
+    times.forEach(function (t) {
+      html += '<tr><th scope="row" class="avail-time-lab">' + t + '</th>';
+      AVAIL_DOWS.forEach(function (d) {
+        var on = !!wk[availKey(d.wd, t)];
+        html += '<td><button type="button" class="avail-cell' + (on ? " on" : "") + '" data-avail-wd="' + d.wd + '" data-avail-time="' + t +
+          '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + d.label + ' ' + t + ' ' + (on ? "가능" : "불가") + '"></button></td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody>';
+    tbl.innerHTML = html;
+  }
+  function renderAvailExceptions() {
+    var list = $("excList");
+    if (!list) return;
+    var items = (STATE.avail.exceptions || []).slice().sort(function (a, b) {
+      var c = String(a.exc_date || "").localeCompare(String(b.exc_date || ""));
+      if (c) return c;
+      var ta = a.start_time ? hmTime(a.start_time) : "00:00";
+      var tb = b.start_time ? hmTime(b.start_time) : "00:00";
+      return ta < tb ? -1 : (ta > tb ? 1 : 0);
+    });
+    var sum = $("availExcSummary");
+    if (sum) sum.innerHTML = "예정 예외 <b>" + items.length + "</b>건";
+    if (!items.length) {
+      list.innerHTML = '<div class="empty">등록된 예정 예외가 없습니다.<br>휴무 날짜나 임시 가능 시간을 위에서 추가해 보세요.</div>';
+      return;
+    }
+    list.innerHTML = items.map(function (x) {
+      var off = x.kind === "off";
+      var t = x.start_time ? hmTime(x.start_time) : "종일";
+      return '<div class="exc-item" data-exc-id="' + attr(x.id) + '">' +
+        '<div class="exc-main">' +
+          '<div class="exc-top"><b>' + escapeHtml(fmtDateKst(x.exc_date)) + '</b>' +
+            '<span class="badge ' + (off ? 'b-bad' : 'b-done') + '">' + (off ? '🔴 휴무' : '🟢 임시 추가') + '</span>' +
+            '<span class="exc-time">' + escapeHtml(t) + '</span></div>' +
+          (x.note ? '<div class="exc-note">📝 ' + escapeHtml(x.note) + '</div>' : '') +
+        '</div>' +
+        '<button type="button" class="btn danger" data-exc-del="' + attr(x.id) + '">삭제</button>' +
+      '</div>';
+    }).join("");
+  }
+  function renderAvail() {
+    if (!isTeacherLike()) return;
+    var st = STATE.avail;
+    syncAvailTeacherBar();
+    var target = st.teacherId || myUid();
+    if (!st.loadedFor || st.loadedFor !== target) {
+      if (st.loadingFor !== target) loadAvailConfig(target);
+    }
+    var notice = $("availDbNotice");
+    if (notice) notice.hidden = !st.v14Missing;
+    var wk = st.weekly || {};
+    var cnt = Object.keys(wk).filter(function (k) { return wk[k]; }).length;
+    var sum = $("availWeeklySummary");
+    if (sum) {
+      var who = "";
+      if (isAdmin()) {
+        var rec = teacherRecord(target);
+        who = (rec && rec.display_name) ? rec.display_name : ((target === myUid() && STATE.profile && STATE.profile.display_name) ? STATE.profile.display_name : "");
+        if (who) who = escapeHtml(who) + " · ";
+      }
+      sum.innerHTML = who + "선택 <b>" + cnt + "</b>칸 · 주 <b>" + (cnt / 2) + "</b>시간";
+    }
+    var dirty = availIsDirty();
+    var badge = $("availDirtyBadge");
+    if (badge) badge.hidden = !dirty;
+    var saveBtn = $("btnSaveWeekly");
+    if (saveBtn) saveBtn.disabled = !!st.saving || !!st.v14Missing || !!st.loadingFor;
+    renderAvailMatrix();
+    renderAvailExceptions();
+    var ed = $("excDate");
+    if (ed) { ed.min = todayKstStr(); if (!ed.value) ed.value = todayKstStr(); }
+    var timeEl = $("excTime");
+    if (timeEl && timeEl.options.length === 0) renderExcTimeOptions();
+  }
+  function applyAvailPreset(key) {
+    var st = STATE.avail;
+    if (!st.weekly) st.weekly = {};
+    function fill(dows, fromH, toH) {
+      var out = [];
+      for (var m = fromH * 60; m < toH * 60; m += 30) out.push(hhmmOf(m));
+      dows.forEach(function (w) {
+        out.forEach(function (t) { st.weekly[availKey(w, t)] = true; });
+      });
+    }
+    if (key === "clear") st.weekly = {};
+    else if (key === "weekday_evening") fill([1, 2, 3, 4, 5], 19, 22);
+    else if (key === "weekday_afternoon") fill([1, 2, 3, 4, 5], 14, 22);
+    else if (key === "weekend_morning") fill([0, 6], 9, 12);
+    else return;
+    renderAvail();
+  }
+  function saveAvailWeekly(btn) {
+    var st = STATE.avail;
+    if (st.saving) return;
+    var rules = [];
+    Object.keys(st.weekly || {}).forEach(function (k) {
+      if (!st.weekly[k]) return;
+      var p = k.split("|");
+      rules.push({ weekday: Number(p[0]), start_time: p[1] });
+    });
+    st.saving = true;
+    if (btn) btn.disabled = true;
+    return apiRpc("save_teacher_weekly_rules", { p_rules: rules, p_teacher_id: st.teacherId || null }).then(function (r) {
+      st.saving = false;
+      if (!r.ok) {
+        var msg = isMissingRpc(r) ? ERR_MAP.db_v14_pending : rpcErrText(r.data, r.status);
+        if (isMissingRpc(r)) st.v14Missing = true;
+        renderAvail();
+        toast("⚠️ " + msg);
+        return;
+      }
+      var saved = {};
+      rules.forEach(function (x) { saved[availKey(x.weekday, x.start_time)] = true; });
+      st.savedWeekly = saved;
+      renderAvail();
+      toast("✅ 주간 가능 시간표를 저장했습니다. (" + rules.length + "칸 · 주 " + (rules.length / 2) + "시간)");
+    }, function () {
+      st.saving = false;
+      renderAvail();
+      toast("⚠️ 네트워크 오류가 발생했습니다.");
+    });
+  }
+  function renderExcTimeOptions() {
+    var kindEl = $("excKind"), timeEl = $("excTime");
+    if (!kindEl || !timeEl) return;
+    var kind = kindEl.value;
+    var cur = timeEl.value;
+    var times = availTimes();
+    var html = "";
+    if (kind !== "extra") html += '<option value="">종일</option>';
+    times.forEach(function (t) { html += '<option value="' + t + '">' + t + '</option>'; });
+    timeEl.innerHTML = html;
+    if (kind === "extra") {
+      timeEl.value = (cur && times.indexOf(cur) >= 0) ? cur : "20:00";
+    } else {
+      timeEl.value = (cur === "") ? "" : (times.indexOf(cur) >= 0 ? cur : "");
+    }
+  }
+  function submitAvailExc(e) {
+    if (e) e.preventDefault();
+    var st = STATE.avail;
+    var dateEl = $("excDate"), kindEl = $("excKind"), timeEl = $("excTime"), noteEl = $("excNote");
+    var date = dateEl ? dateEl.value : "";
+    var kind = kindEl ? kindEl.value : "off";
+    var time = timeEl ? timeEl.value : "";
+    var note = noteEl ? noteEl.value.trim() : "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { setMsg($("excMsg"), "err", "날짜를 선택해 주세요."); return; }
+    if (date < todayKstStr()) { setMsg($("excMsg"), "err", ERR_MAP.date_in_past); return; }
+    if (kind !== "off" && kind !== "extra") { setMsg($("excMsg"), "err", ERR_MAP.invalid_kind); return; }
+    if (kind === "extra" && !time) { setMsg($("excMsg"), "err", ERR_MAP.time_required); return; }
+    if (note.length > 200) { setMsg($("excMsg"), "err", "메모는 200자 이하로 입력해 주세요."); return; }
+    var btn = $("btnAddExc");
+    if (btn) btn.disabled = true;
+    setMsg($("excMsg"), "", "추가 중...");
+    return apiRpc("add_teacher_date_exception", {
+      p_exc_date: date, p_kind: kind, p_start_time: time || null, p_note: note || null, p_teacher_id: st.teacherId || null
+    }).then(function (r) {
+      if (btn) btn.disabled = false;
+      if (!r.ok) {
+        var msg = isMissingRpc(r) ? ERR_MAP.db_v14_pending : rpcErrText(r.data, r.status);
+        if (isMissingRpc(r)) { st.v14Missing = true; renderAvail(); }
+        setMsg($("excMsg"), "err", msg);
+        toast("⚠️ " + msg);
+        return;
+      }
+      var dup = !!(r.data && r.data.duplicate);
+      setMsg($("excMsg"), "ok", dup ? "이미 같은 예외가 있어 메모만 갱신했습니다." : "예외를 추가했습니다.");
+      if (noteEl) noteEl.value = "";
+      toast(dup ? "같은 예외가 이미 있어 메모를 갱신했습니다." : "예외를 추가했습니다.");
+      loadAvailConfig(st.teacherId);
+    }, function () {
+      if (btn) btn.disabled = false;
+      setMsg($("excMsg"), "err", "네트워크 오류가 발생했습니다.");
+    });
+  }
+  function deleteAvailExc(id, btn) {
+    var st = STATE.avail;
+    if (btn) btn.disabled = true;
+    return apiRpc("delete_teacher_date_exception", { p_exception_id: Number(id) }).then(function (r) {
+      if (btn) btn.disabled = false;
+      if (!r.ok) {
+        var msg = isMissingRpc(r) ? ERR_MAP.db_v14_pending : rpcErrText(r.data, r.status);
+        if (isMissingRpc(r)) { st.v14Missing = true; renderAvail(); }
+        toast("⚠️ " + msg);
+        return;
+      }
+      toast("예외를 삭제했습니다.");
+      loadAvailConfig(st.teacherId);
+    }, function () {
+      if (btn) btn.disabled = false;
+      toast("⚠️ 네트워크 오류가 발생했습니다.");
+    });
+  }
+
   /* ================= 렌더 전체 · 메뉴 ================= */
   function renderAll() {
     if (document.body.classList.contains("auth-locked")) return;
+    updateMenuVisibility();
     renderZoomBars();
     renderMine();
     if (isAdmin()) { renderAdmin(); renderMonitor(); }
+    if (STATE.menu === "avail" && isTeacherLike()) renderAvail();
     if (STATE.loadError && STATE.loadError.length) {
       var el = $("mineSummary");
       if (el) el.innerHTML += ' <span style="color:var(--bad-fg)">⚠️ 일부 데이터 실패</span>';
@@ -3026,11 +3780,15 @@ body.auth-locked #appMain { display: none; }
     if (adminTab) adminTab.hidden = !isAdmin();
     var monTab = $("tabMonitor");
     if (monTab) monTab.hidden = !isAdmin();
+    // v14 — ⏰ 내 가능시간 탭은 선생님 역할(class_role=teacher) 또는 관리자에게만 보인다
+    var availTab = $("tabAvail");
+    if (availTab) availTab.hidden = !isTeacherLike();
   }
   function setMenu(m) {
-    // v12: 탭은 🗓️ 나의 강의실 · 📊 수업관리자 · 🛠️ 관리자 (관리자 전용 2개) — 기본 첫 화면은 나의 강의실
-    if (m !== "admin" && m !== "mine" && m !== "monitor") m = "mine";
+    // v14: 탭은 🗓️ 나의 강의실 · ⏰ 내 가능시간(선생님·관리자) · 📊 수업관리자(관리자) · 🛠️ 관리자(관리자)
+    if (m !== "admin" && m !== "mine" && m !== "monitor" && m !== "avail") m = "mine";
     if ((m === "admin" || m === "monitor") && !isAdmin()) m = "mine";
+    if (m === "avail" && !isTeacherLike()) m = "mine";
     STATE.menu = m;
     try { localStorage.setItem(MENU_KEY, m); } catch (e) {}
     var tabs = document.querySelectorAll("#mainMenu .mm-tab");
@@ -3039,7 +3797,7 @@ body.auth-locked #appMain { display: none; }
       t.classList.toggle("active", on);
       t.setAttribute("aria-selected", on ? "true" : "false");
     });
-    var views = { mine: $("viewMine"), monitor: $("viewMonitor"), admin: $("viewAdmin") };
+    var views = { mine: $("viewMine"), avail: $("viewAvail"), monitor: $("viewMonitor"), admin: $("viewAdmin") };
     Object.keys(views).forEach(function (k) { if (views[k]) views[k].hidden = (k !== m); });
   }
   function applyInitialMenu() {
@@ -3410,8 +4168,22 @@ body.auth-locked #appMain { display: none; }
   }
   function submitRequest(e) {
     e.preventDefault();
-    var date = $("reqDate").value.trim();
-    var time = $("reqTime").value;
+    var mode = STATE.reqMode === "teacher" ? "teacher" : "time";
+    var date, time, selTeacher = null;
+    if (mode === "teacher") {
+      if (!STATE.reqTeacherId) { setMsg($("reqMsg"), "err", ERR_MAP.teacher_required); return; }
+      if (!STATE.reqTeacherDate) { setMsg($("reqMsg"), "err", "가능한 날짜를 선택해 주세요."); return; }
+      if (!STATE.reqTeacherTime) { setMsg($("reqMsg"), "err", "가능한 시간을 선택해 주세요."); return; }
+      date = STATE.reqTeacherDate;
+      time = STATE.reqTeacherTime;
+      selTeacher = STATE.reqTeacherId;
+      if ($("reqDate")) $("reqDate").value = date;
+      if ($("reqTime")) $("reqTime").value = time;
+    } else {
+      date = $("reqDate").value.trim();
+      time = $("reqTime").value;
+      selTeacher = STATE.reqSelectedTeacherId || null;
+    }
     var titleInput = $("reqTitle");
     if (!STATE.titleManual || !titleInput.value.trim()) {
       STATE.titleManual = false;
@@ -3421,7 +4193,7 @@ body.auth-locked #appMain { display: none; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { setMsg($("reqMsg"), "err", "수업일자를 선택해 주세요."); return; }
     if (date < todayKstStr()) { setMsg($("reqMsg"), "err", ERR_MAP.slot_in_past); return; }
     if (!/^\d{2}:\d{2}/.test(time)) { setMsg($("reqMsg"), "err", "수업시간을 선택해 주세요."); return; }
-    if (!isValidSlotTime(time)) { setMsg($("reqMsg"), "err", ERR_MAP.invalid_start_time); return; }
+    if (mode === "time" && !isValidSlotTime(time)) { setMsg($("reqMsg"), "err", ERR_MAP.invalid_start_time); return; }
     if (!title) { setMsg($("reqMsg"), "err", "수업명을 입력해 주세요."); return; }
     if (title.length > 120) { setMsg($("reqMsg"), "err", ERR_MAP.title_too_long); return; }
     var btn = $("btnRequest");
@@ -3433,11 +4205,21 @@ body.auth-locked #appMain { display: none; }
         setMsg($("reqMsg"), "err", rpcErrText(pr.data, pr.status));
         return null;
       }
-      return apiRpc("request_class_session", { p_slot_date: date, p_start_time: time, p_title: title }).then(function (r) {
+      var call;
+      if (selTeacher) {
+        // v14 — 담당 선생님을 고른 경우(시간 먼저에서 선생님 선택 또는 강사 먼저 모드): request_class_session_v2
+        call = apiRpc("request_class_session_v2", { p_date: date, p_start_time: time.slice(0, 5), p_class_title: title, p_teacher_id: selTeacher });
+      } else {
+        // 선택안함(관리자 배정) — 기존 v4 RPC 그대로
+        call = apiRpc("request_class_session", { p_slot_date: date, p_start_time: time, p_title: title });
+      }
+      return call.then(function (r) {
         btn.disabled = false;
         if (!r.ok) {
-          var msg = rpcErrText(r.data, r.status);
-          if (r.status === 404 && !/v4 SQL/.test(msg)) msg = ERR_MAP.db_v4_pending;
+          var msg;
+          if (isMissingRpc(r)) msg = selTeacher ? ERR_MAP.db_v14_pending : ERR_MAP.db_v4_pending;
+          else msg = rpcErrText(r.data, r.status);
+          if (r.status === 404 && !selTeacher && !/v4 SQL/.test(msg)) msg = ERR_MAP.db_v4_pending;
           setMsg($("reqMsg"), "err", msg);
           toast("⚠️ " + msg);
           return;
@@ -3661,6 +4443,7 @@ body.auth-locked #appMain { display: none; }
       if (m === "admin" && isAdmin()) renderAdmin();
       if (m === "monitor" && isAdmin()) renderMonitor();
       if (m === "mine") renderMine();
+      if (m === "avail" && isTeacherLike()) { STATE.avail.loadedFor = null; STATE.avail.loadingFor = null; renderAvail(); }
       // 탭 이동(또는 재클릭) 시 항상 DB에서 최신 데이터를 새로 불러와 갱신
       if (STATE.session) reloadAll();
     });
@@ -3801,11 +4584,13 @@ body.auth-locked #appMain { display: none; }
     $("requestForm").addEventListener("submit", submitRequest);
     $("reqDate").addEventListener("change", function () {
       syncRequestTitle(false); renderReqTimeChips();
+      if (STATE.reqMode === "time") loadReqAvailableTeachers();
       var m = $("reqMsg"); if (m && m.classList.contains("err")) setMsg(m, "", "");
     });
     ["change", "input"].forEach(function (ev) {
       $("reqTime").addEventListener(ev, function () {
         syncRequestTitle(false); syncReqTimeChips();
+        if (STATE.reqMode === "time") loadReqAvailableTeachers();
         var m = $("reqMsg"); if (m && m.classList.contains("err")) setMsg(m, "", "");
       });
     });
@@ -3815,6 +4600,7 @@ body.auth-locked #appMain { display: none; }
       $("reqTime").value = c.getAttribute("data-req-time");
       syncRequestTitle(false);
       syncReqTimeChips();
+      if (STATE.reqMode === "time") loadReqAvailableTeachers();
       var m = $("reqMsg"); if (m && m.classList.contains("err")) setMsg(m, "", "");
     });
     $("reqTitle").addEventListener("input", function () {
@@ -3827,6 +4613,66 @@ body.auth-locked #appMain { display: none; }
       syncRequestTitle(true);
       setMsg($("reqMsg"), "", "");
     });
+    // v14 — 수업요청 모달: ⏰ 시간 먼저 / 👨‍🏫 강사 먼저 세그먼트 · 담당 강사 카드 · 가능한 날짜/시간 선택
+    var reqModalEl = $("requestModal");
+    if (reqModalEl) {
+      reqModalEl.addEventListener("click", function (e) {
+        var mb = e.target.closest("[data-req-mode]");
+        if (mb) { reqSetMode(mb.getAttribute("data-req-mode")); return; }
+        var tc = e.target.closest("[data-req-teacher-id]");
+        if (tc) {
+          STATE.reqSelectedTeacherId = tc.getAttribute("data-req-teacher-id") || "";
+          renderReqTeacherCards();
+          setMsg($("reqMsg"), "", "");
+          return;
+        }
+        var bt = e.target.closest("[data-req-book-teacher]");
+        if (bt) { selectReqBookTeacher(bt.getAttribute("data-req-book-teacher")); return; }
+        var dc = e.target.closest("[data-req-tdate]");
+        if (dc) { selectReqTeacherDate(dc.getAttribute("data-req-tdate")); return; }
+        var mc = e.target.closest("[data-req-ttime]");
+        if (mc) { selectReqTeacherTime(mc.getAttribute("data-req-ttime")); return; }
+      });
+    }
+    // v14 — ⏰ 내 가능시간: 매트릭스 셀/요일 머리글 · 프리셋 · 저장 · 날짜 예외 폼/삭제 · 관리자 강사 선택
+    var viewAvailEl = $("viewAvail");
+    if (viewAvailEl) {
+      viewAvailEl.addEventListener("click", function (e) {
+        if (!isTeacherLike()) return;
+        var cell = e.target.closest("[data-avail-wd]");
+        if (cell) {
+          var k = availKey(cell.getAttribute("data-avail-wd"), cell.getAttribute("data-avail-time"));
+          if (STATE.avail.weekly[k]) delete STATE.avail.weekly[k]; else STATE.avail.weekly[k] = true;
+          renderAvail();
+          return;
+        }
+        var dowBtn = e.target.closest("[data-avail-dow]");
+        if (dowBtn) {
+          var wd = Number(dowBtn.getAttribute("data-avail-dow"));
+          var times = availTimes();
+          var allOn = times.every(function (t) { return !!STATE.avail.weekly[availKey(wd, t)]; });
+          times.forEach(function (t) {
+            var kk = availKey(wd, t);
+            if (allOn) delete STATE.avail.weekly[kk]; else STATE.avail.weekly[kk] = true;
+          });
+          renderAvail();
+          return;
+        }
+        var pre = e.target.closest("[data-avail-preset]");
+        if (pre) { applyAvailPreset(pre.getAttribute("data-avail-preset")); return; }
+        if (e.target.closest("#btnSaveWeekly")) { saveAvailWeekly(e.target.closest("#btnSaveWeekly")); return; }
+        var del = e.target.closest("[data-exc-del]");
+        if (del) { deleteAvailExc(del.getAttribute("data-exc-del"), del); return; }
+      });
+    }
+    var availTeacherSel = $("availTeacherSelect");
+    if (availTeacherSel) {
+      availTeacherSel.addEventListener("change", function () { setAvailTeacher(this.value); });
+    }
+    var excKindEl = $("excKind");
+    if (excKindEl) excKindEl.addEventListener("change", renderExcTimeOptions);
+    var availExcFormEl = $("availExcForm");
+    if (availExcFormEl) availExcFormEl.addEventListener("submit", submitAvailExc);
 
     // 나의 강의실: 월간 캘린더 (이전/다음 달, 오늘, 날짜 선택)
     $("mineCalendar").addEventListener("click", function (e) {
@@ -4067,6 +4913,7 @@ body.auth-locked #appMain { display: none; }
       if (STATE.menu === "admin" && isAdmin()) renderAdminBoard();
       if (STATE.menu === "monitor" && isAdmin()) renderMonitor();
       if (STATE.menu === "mine") renderMine();
+      if (STATE.menu === "avail" && isTeacherLike()) renderAvail();
     }, 30000);
     // v12 — 📊 수업관리자 경과 타이머: 모니터 탭에 있는 동안 1초마다 글자만 갱신
     setInterval(updateMonitorTimers, 1000);
