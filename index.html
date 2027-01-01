@@ -2170,7 +2170,7 @@ body.auth-locked #appMain { display: none; }
     if (!b) return "";
     var picked = STATE.adminAssignTeacher[String(b.id)];
     if (picked) return picked;
-    if (b.teacher_id && teacherById(b.teacher_id)) return b.teacher_id;
+    if (b.teacher_id && b.teacher_id !== b.host_id && teacherById(b.teacher_id)) return b.teacher_id;
     return "";
   }
   function isActiveBooking(b) {
@@ -2216,9 +2216,10 @@ body.auth-locked #appMain { display: none; }
     var teachers = (STATE.teachers || []).slice().sort(sortTeachersForPick);
     var available = [], busy = [];
     teachers.forEach(function (t) {
-      var ov = teacherOverlapFor(t.user_id, b);
-      var row = { teacher: t, overlap: ov, dayCount: teacherDayBookingCount(t.user_id, b.slot_date, b.id) };
-      if (ov) busy.push(row); else available.push(row);
+      var isSelf = !!b && t.user_id === b.host_id;
+      var ov = isSelf ? null : teacherOverlapFor(t.user_id, b);
+      var row = { teacher: t, overlap: ov, self: isSelf, dayCount: teacherDayBookingCount(t.user_id, b.slot_date, b.id) };
+      if (isSelf || ov) busy.push(row); else available.push(row);
     });
     return { available: available, busy: busy };
   }
@@ -2232,7 +2233,7 @@ body.auth-locked #appMain { display: none; }
     var chips = $("admStageChips");
     var sum = $("admBoardSummary");
     if (!reqList || !boardList) return;
-    var all = (STATE.allBookings || []).slice().sort(sortByStartAsc);
+    var all = (STATE.allBookings || []).slice().sort(sortByStartDesc);
     var requested = all.filter(function (b) { return b.status === "requested"; });
     // 상태판: 승인됨·종료 + 취소·반려(관리자가 [🗑️ 삭제]로 정리할 수 있게 함께 표시)
     var boardRows = all.filter(function (b) { return b.status === "confirmed" || b.status === "done" || b.status === "canceled" || b.status === "rejected"; });
@@ -2385,18 +2386,19 @@ body.auth-locked #appMain { display: none; }
     }
     availEl.innerHTML = availHtml;
 
-    var busyHtml = '<h4 class="tp-heading busy" id="teacherBusyHeading">🔴 시간 겹침 (' + r.busy.length + '명)</h4>';
+    var busyHtml = '<h4 class="tp-heading busy" id="teacherBusyHeading">🔴 배정 불가 (' + r.busy.length + '명)</h4>';
     if (!r.busy.length) {
-      busyHtml += '<div class="tp-none" id="teacherBusyEmpty">이 시간대에 겹치는 선생님이 없습니다.</div>';
+      busyHtml += '<div class="tp-none" id="teacherBusyEmpty">이 시간대에 겹치거나 배정 불가한 선생님이 없습니다.</div>';
     } else {
       busyHtml += '<div class="tp-cards">' + r.busy.map(function (row) {
         var tt = row.teacher;
-        var ob = row.overlap.booking;
-        var conflict = classTitleOf(ob) + ' (' + hmOf(row.overlap.start) + '~' + hmOf(row.overlap.end) + ')';
+        var reasonTxt = row.self
+          ? '🚫 본인 요청 수업 (다른 강사를 배정해 주세요)'
+          : ('🔴 겹치는 수업: ' + escapeHtml(classTitleOf(row.overlap.booking) + ' (' + hmOf(row.overlap.start) + '~' + hmOf(row.overlap.end) + ')'));
         return '<button type="button" class="tp-card busy" data-overlap-teacher="' + attr(tt.user_id) + '" disabled aria-disabled="true">' +
             '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "선생님") + '</span>' +
               '<span class="tp-card-zoom ' + (tt.zoom_connected ? 'on' : 'off') + '">' + teacherZoomLabel(tt) + '</span></span>' +
-            '<span class="tp-card-conflict">🔴 겹치는 수업: ' + escapeHtml(conflict) + '</span>' +
+            '<span class="tp-card-conflict">' + reasonTxt + '</span>' +
           '</button>';
       }).join("") + '</div>';
     }
@@ -2409,6 +2411,11 @@ body.auth-locked #appMain { display: none; }
     if (!b) return;
     var t = teacherRecord(teacherId);
     if (!t) { toast("⚠️ 선생님 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return; }
+    if (teacherId === b.host_id) {
+      renderTeacherModal();
+      toast("🚫 요청자 본인은 담당 강사로 배정할 수 없습니다.");
+      return;
+    }
     // 겹침 재확인 (더블부킹 방지) — 그 사이 다른 수업이 생겼으면 배정하지 않고 모달만 갱신
     if (teacherOverlapFor(teacherId, b)) {
       renderTeacherModal();
@@ -3425,6 +3432,13 @@ body.auth-locked #appMain { display: none; }
         if (!tid) {
           toast("먼저 강사배정부터 해 주세요.");
           alert("먼저 강사배정부터 해 주세요.");
+          openTeacherModal(id);
+          return;
+        }
+        // 요청자 본인을 강사로 배정하려는 경우 차단
+        if (bk && tid === bk.host_id) {
+          toast("요청자 본인은 담당 강사로 배정할 수 없습니다.");
+          alert("요청자 본인은 담당 강사로 배정할 수 없습니다. 다른 강사를 배정해 주세요.");
           openTeacherModal(id);
           return;
         }
