@@ -5,8 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>수업요청 · 나의 강의실 · class.jskim.kr</title>
 <meta name="description" content="jskim.kr 강의실 보드 — 수업요청 · 관리자 승인 · 나의 강의실 캘린더 · 10분 전 입장 (승인된 강의보드 회원 전용)">
-<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#EAF2FA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<!-- PWA (홈 화면 앱 설치 · 2027-01-02) -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Class보드">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="강의실 보드">
 <meta property="og:title" content="📝 수업요청 · 🗓️ 나의 강의실 · class.jskim.kr">
@@ -1111,6 +1118,81 @@ body.auth-locked #appMain { display: none; }
   .req-teacher-grid { grid-template-columns: 1fr; }
   .req-cal .cal-cell { min-height: 40px; }
 }
+
+/* ===== PWA 설치 버튼 (📲 앱 설치 · 2027-01-02) ===== */
+.install-area { display: flex; align-items: center; min-width: 0; }
+.install-area[hidden] { display: none; }
+.install-chip { display: inline-flex; align-items: center; gap: 1px; min-width: 0; }
+.install-btn {
+  appearance: none;
+  border: 1px solid rgb(37 99 235 / .35);
+  background: rgb(255 255 255 / .78);
+  color: #1d4ed8;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.25;
+  transition: background 120ms ease;
+}
+.install-btn:hover { background: #fff; }
+.install-btn:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.install-x {
+  appearance: none; border: none; background: transparent; color: var(--quiet);
+  font-size: 11px; width: 22px; height: 22px; border-radius: 7px; cursor: pointer; line-height: 1; padding: 0;
+}
+.install-x:hover { background: rgb(255 255 255 / .7); color: var(--text); }
+@media (prefers-color-scheme: dark) {
+  .install-btn { background: rgb(255 255 255 / .08); border-color: rgb(96 165 250 / .4); color: #bfdbfe; }
+  .install-btn:hover { background: rgb(255 255 255 / .14); }
+  .install-x { color: #cbd5e1; }
+  .install-x:hover { background: rgb(255 255 255 / .12); color: #fff; }
+}
+.install-chip .pwa-txt-short { display: none; }
+@media (max-width: 620px) {
+  .install-header .pwa-txt-full { display: none; }
+  .install-header .pwa-txt-short { display: inline; }
+  .install-header .install-btn { font-size: 11.5px; padding: 5px 8px; }
+  .install-header .install-x { width: 18px; height: 18px; font-size: 10px; }
+  body.has-install-chip .brand span { display: none; }
+  body.has-install-chip .auth-who { max-width: 96px; }
+}
+.gate-install { display: flex; justify-content: center; width: 100%; min-width: 0; }
+.gate-install[hidden] { display: none; }
+.install-gate .install-btn {
+  border: 1px solid #E7D5BE;
+  background: #FFF8EF;
+  color: #8A4B14;
+  font-size: 13.5px;
+  padding: 9px 18px;
+  border-radius: 12px;
+}
+.install-gate .install-btn:hover { background: #FFF1DE; }
+.install-gate .install-x { color: #9A7B5B; }
+@media (prefers-color-scheme: dark) {
+  .install-gate .install-btn { border-color: var(--border); background: var(--fill); color: #fde68a; }
+  .install-gate .install-btn:hover { background: rgb(255 255 255 / .12); }
+  .install-gate .install-x { color: #cbd5e1; }
+}
+
+/* ===== 로그인 [이메일 기억하기] (2027-01-02) ===== */
+.remember-row { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--quiet); cursor: pointer; user-select: none; -webkit-user-select: none; }
+.remember-row[hidden] { display: none; }
+.remember-row input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue); cursor: pointer; flex: 0 0 auto; }
+
+/* ===== iOS 홈 화면 추가 안내 모달 ===== */
+.ios-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.ios-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #EFE3D5; border-radius: 14px; background: #FBF6EE; min-width: 0; }
+@media (prefers-color-scheme: dark) { .ios-step { border-color: var(--border); background: var(--fill); } }
+.ios-step-num { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 999px; background: #2563eb; color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.ios-step-ico { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 12px; background: #fff; border: 1px solid #E7D5BE; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; }
+@media (prefers-color-scheme: dark) { .ios-step-ico { background: #1b1d22; border-color: var(--border); } }
+.ios-step-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 0; }
+.ios-step-body b { font-size: 13px; font-weight: 800; color: var(--text); }
+.ios-step-body span { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+.ios-step-body span b { font-size: inherit; color: var(--text); }
 </style>
 </head>
 <body class="auth-locked">
@@ -1119,6 +1201,7 @@ body.auth-locked #appMain { display: none; }
   <div class="nav-bar">
     <h1 class="brand"><img class="brand-ico" src="assets/brand-icon.png" alt="" width="30" height="30">Class <span>class.jskim.kr</span></h1>
     <div class="nav-actions">
+      <div class="install-area" id="installArea" hidden></div>
       <div class="auth-area" id="authArea">
         <button type="button" class="auth-btn" id="authOpenBtn">로그인</button>
       </div>
@@ -1418,6 +1501,7 @@ body.auth-locked #appMain { display: none; }
     <h2 class="gate-title">수업 요청 · 나의 강의실 · class.jskim.kr</h2>
     <p class="gate-desc">승인된 강의보드 회원이 수업을 요청하고<br>관리자 승인 후 나의 강의실 캘린더에서 입장하는 보드입니다.<br>로그인 후 이용할 수 있습니다.</p>
     <button type="button" class="gate-btn" id="gateLoginBtn">로그인 / 회원가입</button>
+    <div class="gate-install" id="gateInstallSlot" hidden></div>
     <div class="gate-note" id="gateNote" hidden></div>
     <div class="gate-foot">jskim.kr 통합 회원 계정 · 회원가입 시 가입 경로 <b>class</b> 로 신청됩니다.</div>
   </div>
@@ -1436,9 +1520,10 @@ body.auth-locked #appMain { display: none; }
       <button type="button" class="auth-tab" data-auth-mode="recover" id="authTabRecover" role="tab">비밀번호 찾기</button>
     </div>
     <p class="modal-sub" id="authSub">jskim.kr 통합 회원 계정으로 로그인합니다. 승인된 강의보드 회원만 이용할 수 있습니다.</p>
-    <form id="authForm" class="form" novalidate>
-      <label class="field"><span>이메일</span><input id="authEmail" type="email" autocomplete="username" required placeholder="you@example.com"></label>
-      <label class="field" id="authPassWrap"><span>비밀번호</span><input id="authPass" type="password" autocomplete="current-password" required minlength="6"></label>
+    <form id="authForm" class="form" method="post" action="#" novalidate>
+      <label class="field"><span>이메일</span><input id="authEmail" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required placeholder="you@example.com"></label>
+      <label class="field" id="authPassWrap"><span>비밀번호</span><input id="authPass" name="password" type="password" autocomplete="current-password" required minlength="6"></label>
+      <label class="remember-row" id="authRememberWrap"><input type="checkbox" id="authRememberEmail" checked><span>이메일 기억하기</span></label>
       <div class="form-msg" id="authMsg" role="status"></div>
       <div class="modal-foot">
         <span class="spacer"></span>
@@ -1446,6 +1531,33 @@ body.auth-locked #appMain { display: none; }
         <button type="submit" class="btn primary" id="authSubmit">로그인</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- iOS 홈 화면 추가 안내 모달 (PWA · 2027-01-02) -->
+<div class="modal" id="iosInstallModal" hidden role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+  <div class="modal-card narrow">
+    <div class="modal-head">
+      <h3 id="iosInstallTitle">📲 아이폰에서 앱으로 설치하기</h3>
+      <button type="button" class="modal-x" data-close="iosInstallModal" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-sub">Safari 하단의 공유 버튼으로 <b>홈 화면에 추가</b>를 누르면, 다른 앱처럼 홈 화면 아이콘을 눌러 바로 열 수 있습니다.</p>
+    <ol class="ios-steps">
+      <li class="ios-step" id="iosStep1">
+        <span class="ios-step-num">1</span>
+        <span class="ios-step-ico" aria-hidden="true">⬆️</span>
+        <div class="ios-step-body"><b>하단 공유 버튼 누르기</b><span>Safari 화면 맨 아래 가운데의 <b>공유(⬆️)</b> 버튼을 누릅니다. (iPad는 오른쪽 위)</span></div>
+      </li>
+      <li class="ios-step" id="iosStep2">
+        <span class="ios-step-num">2</span>
+        <span class="ios-step-ico" aria-hidden="true">➕</span>
+        <div class="ios-step-body"><b>“홈 화면에 추가” 선택</b><span>메뉴를 내려 <b>홈 화면에 추가</b>를 누른 뒤 오른쪽 위 <b>추가</b>를 누르면 끝입니다.</span></div>
+      </li>
+    </ol>
+    <div class="modal-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn primary" data-close="iosInstallModal">확인</button>
+    </div>
   </div>
 </div>
 
@@ -1636,6 +1748,10 @@ body.auth-locked #appMain { display: none; }
   var SB_KEY = "sb_publishable_R-MoSeRkTvjXtC4s4Dmfnw_lwL6Rtmd";
   var STORAGE_KEY = "class_board_sb_session_v1";
   var MENU_KEY = "class_board_menu_v1";
+  // 2027-01-02 — 로그인 [이메일 기억하기](이메일만 저장 · 비밀번호는 절대 저장 안 함) · PWA 설치 안내 닫기 기간
+  var REMEMBER_EMAIL_KEY = "class_board_remember_email_v1";
+  var PWA_DISMISS_KEY = "class_pwa_install_dismiss_v1";
+  var PWA_DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
   var SITE = "class";
   var REDIRECT_TO = "https://class.jskim.kr/";
   var REFRESH_INTERVAL_MS = 25 * 60 * 1000;
@@ -1785,6 +1901,9 @@ body.auth-locked #appMain { display: none; }
     monShowDone: false,
     zoom: null,
     zoomBusy: false,
+    // 2027-01-02 — PWA 설치 프롬프트(beforeinstallprompt) · 게이트 종류
+    installPrompt: null,
+    gateKind: null,
     rt: { ws: null, status: "off", refSeq: 0, hbTimer: null, reconnectTimer: null, reloadTimer: null, inFlight: false, manualClose: false }
   };
 
@@ -2082,9 +2201,11 @@ body.auth-locked #appMain { display: none; }
           return { access_token: s.access_token, refresh_token: s.refresh_token, user: data };
         }
         if (res.status === 401 && s.refresh_token) return refreshSession(s);
-        return null;
+        if (res.status === 401 || res.status === 403) return null;
+        // 5xx 등 일시 오류 — 세션을 지우지 않고 네트워크 오류로 표시(자동 재시도)
+        return { networkError: true, status: res.status };
       });
-    }).catch(function () { return null; });
+    }).catch(function () { return { networkError: true, status: 0 }; });
   }
 
   function renderAuthArea() {
@@ -2109,6 +2230,7 @@ body.auth-locked #appMain { display: none; }
   }
 
   function showGate(kind, note) {
+    STATE.gateKind = kind;
     document.body.classList.add("auth-locked");
     document.body.classList.remove("auth-ok");
     var g = $("authGate");
@@ -2153,16 +2275,20 @@ body.auth-locked #appMain { display: none; }
         '<h2 class="gate-title">수업 요청 · 나의 강의실 · class.jskim.kr</h2>' +
         '<p class="gate-desc">승인된 강의보드 회원이 수업을 요청하고<br>관리자 승인 후 나의 강의실 캘린더에서 입장하는 보드입니다.<br>로그인 후 이용할 수 있습니다.</p>' +
         '<button type="button" class="gate-btn" id="gateLoginBtn">로그인 / 회원가입</button>' +
+        '<div class="gate-install" id="gateInstallSlot" hidden></div>' +
         (note ? '<div class="gate-note">' + escapeHtml(note) + '</div>' : '') +
         '<div class="gate-foot">jskim.kr 통합 회원 계정 · 회원가입 시 가입 경로 <b>class</b> 로 신청됩니다.</div>' +
         '</div>';
     }
     g.innerHTML = html;
     g.hidden = false;
+    renderInstallUI();
   }
   function hideGate() {
+    STATE.gateKind = null;
     var g = $("authGate");
     if (g) { g.hidden = true; g.innerHTML = ""; }
+    renderInstallUI();
   }
   function clearAuthAndGate(note) {
     stopKeepAlive();
@@ -2213,6 +2339,9 @@ body.auth-locked #appMain { display: none; }
     passWrap.hidden = (mode === "recover");
     passInput.required = (mode !== "recover");
     passInput.setAttribute("autocomplete", mode === "signup" ? "new-password" : "current-password");
+    // 2027-01-02 — [이메일 기억하기]는 로그인 탭에서만 보인다
+    var remWrap = $("authRememberWrap");
+    if (remWrap) remWrap.hidden = (mode !== "login");
     $("authSubmit").textContent = mode === "signup" ? "회원가입" : (mode === "recover" ? "재설정 메일 보내기" : "로그인");
     $("authSub").textContent = mode === "signup"
       ? "가입 신청 시 가입 경로가 강의보드(class)로 기록됩니다. 이메일 인증 후 관리자가 승인하면 이용할 수 있습니다."
@@ -2223,6 +2352,7 @@ body.auth-locked #appMain { display: none; }
   }
   function openAuthModal(mode) {
     setAuthMode(mode || "login");
+    applyRememberedEmail();
     $("authModal").hidden = false;
     setTimeout(function () { try { $("authEmail").focus(); } catch (e) {} }, 30);
   }
@@ -4378,6 +4508,11 @@ body.auth-locked #appMain { display: none; }
         return;
       }
       if (!r.ok || !r.data || r.data.authenticated !== true) {
+        if (r.status >= 500 || r.status === 0) {
+          // 일시적 서버·네트워크 오류 — 저장된 세션은 그대로 두고 자동 재시도를 기다린다
+          showGate("login", "📶 연결이 원활하지 않습니다. 잠시 후 자동으로 다시 시도합니다.");
+          return;
+        }
         clearAuthAndGate("로그인이 필요합니다. 다시 로그인해 주세요.");
         return;
       }
@@ -4391,6 +4526,7 @@ body.auth-locked #appMain { display: none; }
         hideGate();
         document.body.classList.remove("auth-locked");
         document.body.classList.add("auth-ok");
+        renderInstallUI();   // 로그인 후 헤더에 📲 앱 설치 칩 표시
         updateMenuVisibility();
         return loadAll().then(function () {
           if (isAdmin()) return loadAdminTeachers();
@@ -4405,7 +4541,14 @@ body.auth-locked #appMain { display: none; }
       if (perm.status === "suspended") { showGate("suspended", ""); return; }
       showGate("noperm", "");
     }).catch(function () {
-      clearAuthAndGate("⚠️ 권한 확인 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+      if (sessionAlive()) {
+        // 네트워크 오류로 로그인 세션을 지우지 않는다 — 연결이 돌아오면(online) 자동으로 이어서 로그인
+        STATE.session = STATE.session || loadSession();
+        renderAuthArea();
+        showGate("login", "📶 네트워크 연결을 확인해 주세요. 연결되면 자동으로 로그인됩니다.");
+      } else {
+        clearAuthAndGate("⚠️ 권한 확인 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+      }
     });
   }
   function initAuth() {
@@ -4420,10 +4563,23 @@ body.auth-locked #appMain { display: none; }
         showGate("login", "로그인이 필요합니다. 다시 로그인해 주세요.");
         return;
       }
+      if (v.networkError) {
+        // 자동 로그인 세션 보존 — 오프라인/일시 오류가 풀리면 online 이벤트에서 initAuth 재시도
+        STATE.session = STATE.session || s;
+        renderAuthArea();
+        showGate("login", "📶 네트워크 연결을 확인해 주세요. 연결되면 자동으로 로그인됩니다.");
+        return;
+      }
       saveSession(v);
       return bootForSession(v);
     });
   }
+  window.addEventListener("online", function () {
+    if (!document.body.classList.contains("auth-locked")) return;
+    if (!sessionAlive()) return;
+    if (STATE.gateKind && STATE.gateKind !== "login") return;   // 승인 대기·이용 중지·권한 없음 게이트는 건드리지 않음
+    initAuth();
+  });
 
   /* ================= 액션 ================= */
   function withBusy(btn, fn) {
@@ -5035,7 +5191,7 @@ body.auth-locked #appMain { display: none; }
       if (e.target.classList && e.target.classList.contains("modal")) closeModal(e.target.id);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { closeModal("authModal"); closeModal("joinModal"); closeModal("teacherModal"); closeModal("feedbackModal"); closeModal("resultModal"); }
+      if (e.key === "Escape") { closeModal("authModal"); closeModal("iosInstallModal"); closeModal("joinModal"); closeModal("teacherModal"); closeModal("feedbackModal"); closeModal("resultModal"); }
     });
     // 인증 탭
     Array.prototype.forEach.call(document.querySelectorAll(".auth-tab"), function (t) {
@@ -5086,6 +5242,16 @@ body.auth-locked #appMain { display: none; }
           STATE.session = sess;
           STATE.perm = null;
           saveSession(sess);
+          // 2027-01-02 — 로그인 성공: [이메일 기억하기]면 이메일(아이디)만 저장 · 비밀번호는 localStorage에 절대 저장하지 않는다
+          if (authMode === "login") {
+            try {
+              var rememberCb = $("authRememberEmail");
+              var rememberOn = !rememberCb || rememberCb.checked !== false;
+              saveRememberedEmail(rememberOn ? email : "");
+              // 브라우저/OS 비밀번호 관리자(Chrome PasswordCredential)에 저장 제안 — 미지원 브라우저에서는 조용히 건너뜀
+              if (rememberOn) maybeStorePasswordCredential(email, pw);
+            } catch (e) {}
+          }
           $("authPass").value = "";
           closeModal("authModal");
           bootForSession(sess);
@@ -5535,10 +5701,140 @@ body.auth-locked #appMain { display: none; }
     }).catch(function () {});
   }
 
+  /* ================= 2027-01-02 — PWA(홈 화면 앱 설치) · [이메일 기억하기] ================= */
+  function loadRememberedEmail() {
+    try { return localStorage.getItem(REMEMBER_EMAIL_KEY) || ""; } catch (e) { return ""; }
+  }
+  function saveRememberedEmail(email) {
+    try { if (email) localStorage.setItem(REMEMBER_EMAIL_KEY, email); else localStorage.removeItem(REMEMBER_EMAIL_KEY); } catch (e) {}
+  }
+  function applyRememberedEmail() {
+    try {
+      var email = loadRememberedEmail();
+      var inp = $("authEmail");
+      if (inp && email && !inp.value) inp.value = email;
+      var cb = $("authRememberEmail");
+      if (cb) cb.checked = true;   // 기본 ON — 저장된 이메일이 없어도 다음 로그인을 기억하도록 체크 상태로 시작
+    } catch (e) {}
+  }
+  // Credential Management API(Chrome/Android) — 지원 브라우저에서만 조용히 시도, 오류·미지원은 무시
+  function maybeStorePasswordCredential(email, pw) {
+    try {
+      if (!pw || !email) return;
+      if (typeof window.PasswordCredential !== "function" || !navigator.credentials || typeof navigator.credentials.store !== "function") return;
+      var cred = new window.PasswordCredential({ id: email, password: pw, name: email });
+      var p = navigator.credentials.store(cred);
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function pwaIsStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    } catch (e) {}
+    try { return window.navigator.standalone === true; } catch (e) { return false; }
+  }
+  function pwaIsIOS() {
+    try {
+      var ua = navigator.userAgent || "";
+      if (/iPad|iPhone|iPod/.test(ua)) return true;
+      return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    } catch (e) { return false; }
+  }
+  function pwaDismissed() {
+    try {
+      var until = parseInt(localStorage.getItem(PWA_DISMISS_KEY) || "0", 10);
+      return until > Date.now();
+    } catch (e) { return false; }
+  }
+  function pwaMode() {
+    if (pwaIsStandalone()) return "standalone";   // 이미 홈 화면 앱으로 실행 중이면 설치 안내 숨김
+    if (pwaDismissed()) return "hidden";
+    if (STATE.installPrompt) return "android";     // beforeinstallprompt 를 받은 Chromium(Android·데스크톱)
+    if (pwaIsIOS()) return "ios";                  // iOS Safari — 네이티브 설치 프롬프트가 없어 2단계 안내
+    return "none";
+  }
+  function pwaInstallHTML(mode, slot) {
+    var label = (mode === "ios") ? "앱 설치 방법" : "앱 설치";
+    return '<span class="install-chip install-' + slot + '">' +
+      '<button type="button" class="install-btn" data-pwa-install aria-label="📲 ' + attr(label) + '">📲 ' +
+        '<span class="pwa-txt pwa-txt-full">' + label + '</span><span class="pwa-txt pwa-txt-short">설치</span>' +
+      '</button>' +
+      '<button type="button" class="install-x" data-pwa-dismiss aria-label="앱 설치 안내 닫기" title="7일 동안 보지 않기">✕</button>' +
+    '</span>';
+  }
+  function renderInstallUI() {
+    var mode = pwaMode();
+    var active = (mode === "android" || mode === "ios");
+    var locked = document.body.classList.contains("auth-locked");
+    var headerArea = $("installArea");
+    var showHeader = active && !locked;   // 로그인 후 앱 내부(헤더)에만 — 로그인 화면은 게이트 안 버튼
+    if (headerArea) {
+      headerArea.hidden = !showHeader;
+      headerArea.innerHTML = showHeader ? pwaInstallHTML(mode, "header") : "";
+    }
+    var gateSlot = $("gateInstallSlot");
+    if (gateSlot) {
+      gateSlot.innerHTML = active ? pwaInstallHTML(mode, "gate") : "";
+      gateSlot.hidden = !active;
+    }
+    try { document.body.classList.toggle("has-install-chip", showHeader); } catch (e) {}
+  }
+  function pwaDismissInstall() {
+    try { localStorage.setItem(PWA_DISMISS_KEY, String(Date.now() + PWA_DISMISS_MS)); } catch (e) {}
+    renderInstallUI();
+    toast("앱 설치 안내를 7일 동안 숨깁니다.");
+  }
+  function pwaOpenInstall() {
+    var mode = pwaMode();
+    if (mode === "ios") {
+      var m = $("iosInstallModal");
+      if (m) m.hidden = false;   // 2단계 그림 안내 모달(공유 ⬆️ → 홈 화면에 추가)
+      return;
+    }
+    var ev = STATE.installPrompt;
+    if (!ev || typeof ev.prompt !== "function") { renderInstallUI(); return; }
+    STATE.installPrompt = null;   // beforeinstallprompt 는 1회만 prompt() 가능
+    try {
+      var p = ev.prompt();
+      Promise.resolve(ev.userChoice).catch(function () { return null; }).then(function (choice) {
+        if (choice && choice.outcome === "accepted") toast("📲 홈 화면에 앱을 설치했습니다.");
+        renderInstallUI();
+      });
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    } catch (e) { renderInstallUI(); }
+  }
+  function initPWA() {
+    // 서비스워커 등록 — Network-First 라 항상 최신 index.html, Supabase/Zoom 등 외부 요청은 bypass (sw.js)
+    if ("serviceWorker" in navigator) {
+      var reg = function () {
+        try { navigator.serviceWorker.register("./sw.js").catch(function () {}); } catch (e) {}
+      };
+      if (document.readyState === "complete") reg();
+      else window.addEventListener("load", reg);
+    }
+    window.addEventListener("beforeinstallprompt", function (e) {
+      try { e.preventDefault(); } catch (err) {}
+      STATE.installPrompt = e;
+      renderInstallUI();
+    });
+    window.addEventListener("appinstalled", function () {
+      STATE.installPrompt = null;
+      renderInstallUI();
+    });
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-pwa-install]")) { e.preventDefault(); pwaOpenInstall(); return; }
+      if (e.target.closest("[data-pwa-dismiss]")) { e.preventDefault(); pwaDismissInstall(); return; }
+    });
+    renderInstallUI();
+  }
+
   /* ================= 시작 ================= */
   function init() {
     bindEvents();
     consumeZoomQuery();
+    applyRememberedEmail();   // 2027-01-02 — 저장된 이메일(아이디) 미리 채움
+    initPWA();
     initAuth();
     recordVisit();
     setInterval(function () {
