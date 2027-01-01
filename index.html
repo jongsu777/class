@@ -732,6 +732,42 @@ body.auth-locked #appMain { display: none; }
 }
 .visitor-chip b { color: var(--text); font-weight: 800; }
 @media (max-width: 720px) { .site-foot { padding: 0 12px calc(18px + env(safe-area-inset-bottom)); } }
+.site-foot a { color: var(--quiet); text-decoration: none; font-weight: 700; }
+.site-foot a:hover { text-decoration: underline; }
+.foot-links { white-space: nowrap; }
+
+/* Zoom 연결 상태 바 (v5) — 수업요청 · 나의 강의실 상단 1줄 */
+.zoom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 4px;
+  padding: 0 2px;
+  min-height: 26px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.zoom-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mute-fg);
+  white-space: nowrap;
+}
+.zoom-pill.on { color: var(--ok-fg); background: var(--ok-bg); border-color: rgb(22 163 74 / .35); }
+.zoom-bar .zoom-email { font-size: 12px; font-weight: 700; color: var(--quiet); overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.zoom-bar .zoom-hint { font-size: 11.5px; font-weight: 600; color: var(--faint); }
+.zoom-bar .btn { padding: 4px 9px; font-size: 12px; border-radius: 8px; }
+.join-open-wrap { margin: 2px 0 4px; }
+.join-open-link { width: 100%; justify-content: center; padding: 10px 14px; font-size: 13.5px; }
 </style>
 </head>
 <body class="auth-locked">
@@ -756,6 +792,7 @@ body.auth-locked #appMain { display: none; }
 
   <!-- ===== 📝 수업요청 ===== -->
   <div class="view-pane" id="viewRequest" role="tabpanel" aria-labelledby="tabRequest">
+    <div class="zoom-bar" id="zoomBarRequest" aria-label="Zoom 연결 상태"></div>
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>📝 수업요청</b></nav>
       <h2 class="ph-title">📝 수업요청</h2>
@@ -817,6 +854,7 @@ body.auth-locked #appMain { display: none; }
 
   <!-- ===== 🗓️ 나의 강의실 ===== -->
   <div class="view-pane" id="viewMine" role="tabpanel" aria-labelledby="tabMine" hidden>
+    <div class="zoom-bar" id="zoomBarMine" aria-label="Zoom 연결 상태"></div>
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🗓️ 나의 강의실</b></nav>
       <h2 class="ph-title">🗓️ 나의 강의실</h2>
@@ -969,23 +1007,27 @@ body.auth-locked #appMain { display: none; }
   </div>
 </div>
 
-<!-- 입장 안내 모달 (v3: Zoom 연동 준비 중 — 먼저 누른 사람이 강의실 개설, 다음 사람은 같은 방 합류) -->
+<!-- 입장 모달 (v5: Zoom 자동 개설·합류 / Zoom 계정 연결 안내) -->
 <div class="modal" id="joinModal" hidden role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
   <div class="modal-card narrow">
     <div class="modal-head">
-      <h3 id="joinModalTitle">🎥 수업 입장 — Zoom 연동 준비 중</h3>
+      <h3 id="joinModalTitle">🎥 수업 입장</h3>
       <button type="button" class="modal-x" data-close="joinModal" aria-label="닫기">✕</button>
     </div>
     <div class="notice n-info" id="joinInfo"></div>
-    <div class="notice n-warn" id="joinNotice" role="status">Zoom 연동 준비 중 — 곧 자동 생성으로 연결됩니다</div>
-    <ol class="join-flow" id="joinFlow" aria-label="입장 흐름 안내">
+    <div class="notice n-warn" id="joinNotice" role="status" hidden></div>
+    <ol class="join-flow" id="joinFlow" aria-label="입장 흐름 안내" hidden>
       <li><b>먼저 입장</b>을 누른 분이 <b>Zoom 강의실을 1번 개설</b>합니다. (고정 호스트·방장 없음)</li>
       <li>늦게 들어오는 분은 이미 만들어진 <b>같은 방</b>으로 합류합니다.</li>
       <li>입장 버튼은 약속 <b>시작 10분 전 ~ 수업 종료 시각</b>에만 열립니다.</li>
     </ol>
-    <div class="field-hint" id="joinHint">Zoom OAuth 연결이 완료되면 이 버튼 하나로 강의실이 자동 생성·입장됩니다. 지금은 안내만 표시되며 링크나 방은 만들지 않습니다.</div>
+    <div class="field-hint" id="joinHint"></div>
+    <div class="join-open-wrap" id="joinOpenWrap" hidden>
+      <a class="btn primary join-open-link" id="joinOpenLink" href="#" target="_blank" rel="noopener">Zoom 강의실 열기</a>
+    </div>
     <div class="modal-foot">
       <span class="spacer"></span>
+      <button type="button" class="btn primary" id="joinConnectBtn" hidden>Zoom 계정 연결하기</button>
       <button type="button" class="btn primary" data-close="joinModal">확인</button>
     </div>
   </div>
@@ -995,6 +1037,7 @@ body.auth-locked #appMain { display: none; }
   <span class="visitor-chip"><span>총 방문자</span><b id="visTotal">–</b></span>
   <span class="visitor-chip"><span>금일 방문자</span><b id="visToday">–</b></span>
   <span>KST(Asia/Seoul) 기준 · 🏫 class.jskim.kr · <a href="https://www.jskim.kr/" style="color:inherit">www.jskim.kr</a></span>
+  <span class="foot-links"><a href="./privacy.html">개인정보처리방침</a> · <a href="./terms.html">이용약관</a> · <a href="./support.html">지원</a></span>
 </footer>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -1039,7 +1082,14 @@ body.auth-locked #appMain { display: none; }
     join_too_early: "입장 버튼은 수업 시작 전 입장 가능 시간에 열립니다.",
     join_window_closed: "입장 가능 시간이 지났습니다.",
     already_ended: "이미 종료된 수업입니다.",
-    zoom_not_connected: "Zoom 연동 준비 중 — 곧 자동 생성으로 연결됩니다",
+    zoom_not_connected: "Zoom 계정 연결이 필요합니다. [Zoom 계정 연결]을 먼저 눌러 주세요.",
+    zoom_reconnect_required: "Zoom 연결이 만료되었습니다. [Zoom 계정 연결]을 다시 눌러 주세요.",
+    zoom_not_configured: "Zoom 앱 설정이 아직 완료되지 않았습니다.",
+    zoom_meeting_create_failed: "Zoom 회의를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    zoom_auth_failed: "Zoom 인증이 거부되었습니다. [Zoom 계정 연결]을 다시 시도해 주세요.",
+    zoom_timeout: "Zoom 응답이 없습니다. 잠시 후 다시 시도해 주세요.",
+    zoom_refresh_failed: "Zoom 인증 갱신에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    creating_timeout: "Zoom 강의실 준비가 지연되고 있습니다. 잠시 후 다시 시도해 주세요.",
     invalid_booking_id: "매칭 번호가 올바르지 않습니다. 새로고침 후 다시 시도해 주세요.",
     invalid_request: "요청 형식이 올바르지 않습니다. 새로고침 후 다시 시도해 주세요.",
     invalid_booking_time: "매칭 시간 정보를 읽지 못했습니다. 관리자에게 알려 주세요.",
@@ -1081,6 +1131,8 @@ body.auth-locked #appMain { display: none; }
     membersError: null,
     calMonth: null,
     calSelected: null,
+    zoom: null,
+    zoomBusy: false,
     rt: { ws: null, status: "off", refSeq: 0, hbTimer: null, reconnectTimer: null, reloadTimer: null, inFlight: false, manualClose: false }
   };
 
@@ -1266,6 +1318,67 @@ body.auth-locked #appMain { display: none; }
     }).then(handleJson);
   }
 
+  /* ================= Edge Function · Zoom 연결 (v5) ================= */
+  var FN_BASE = SB_URL + "/functions/v1";
+  function fnPost(path, body, retried) {
+    var s = currentSession();
+    var token = (s && s.access_token) || "";
+    return fetch(FN_BASE + "/" + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": SB_KEY, "Authorization": "Bearer " + token },
+      body: JSON.stringify(body || {})
+    }).then(function (res) {
+      if (res.status === 401 && !retried && s && s.refresh_token) {
+        return refreshSession().then(function (r) { return (r && r.access_token) ? fnPost(path, body, true) : res; });
+      }
+      return res;
+    }).then(handleJson).catch(function () {
+      return { ok: false, status: 0, data: { error: "network_error", message: ERR_MAP.network_error } };
+    });
+  }
+  function isZoomUrl(u) {
+    return typeof u === "string" && /^https:\/\/([a-z0-9-]+\.)*zoom\.us\//i.test(u);
+  }
+  function normalizeZoomStatus(d) {
+    if (d && typeof d === "object") {
+      return {
+        connected: d.connected === true,
+        zoom_email: typeof d.zoom_email === "string" ? d.zoom_email : null,
+        connected_at: d.connected_at || null
+      };
+    }
+    return { connected: false, zoom_email: null, connected_at: null };
+  }
+  function startZoomConnect() {
+    if (STATE.zoomBusy) return Promise.resolve(false);
+    STATE.zoomBusy = true;
+    return fnPost("class-zoom-oauth/start", { return_to: "/" }).then(function (r) {
+      STATE.zoomBusy = false;
+      var d = (r.data && typeof r.data === "object") ? r.data : {};
+      if (r.ok && typeof d.authorize_url === "string" && /^https:\/\//.test(d.authorize_url)) {
+        try { window.location.href = d.authorize_url; } catch (e) {}
+        return true;
+      }
+      toast("⚠️ " + (d.message || ERR_MAP[d.error] || "Zoom 연결을 시작하지 못했습니다."));
+      return false;
+    });
+  }
+  function disconnectZoom() {
+    if (STATE.zoomBusy) return Promise.resolve();
+    STATE.zoomBusy = true;
+    return fnPost("class-zoom-oauth/disconnect", {}).then(function (r) {
+      STATE.zoomBusy = false;
+      if (!r.ok) {
+        var d = (r.data && typeof r.data === "object") ? r.data : {};
+        toast("⚠️ " + (d.message || ERR_MAP[d.error] || "Zoom 연결 해제에 실패했습니다."));
+        return;
+      }
+      STATE.zoom = normalizeZoomStatus(null);
+      renderZoomBars();
+      toast("Zoom 연결을 해제했습니다.");
+    });
+  }
+
   function fetchMyPermissions(token) {
     return fetch(SB_URL + "/rest/v1/rpc/get_my_permissions", {
       method: "POST",
@@ -1369,6 +1482,7 @@ body.auth-locked #appMain { display: none; }
     saveSession(null);
     STATE.session = null;
     STATE.perm = null;
+    STATE.zoom = null;
     renderAuthArea();
     showGate("login", note);
   }
@@ -1430,7 +1544,8 @@ body.auth-locked #appMain { display: none; }
       profile: apiRpc("get_my_class_profile", {}),
       myBookings: apiGet("/rest/v1/class_bookings?select=*&or=(host_id.eq." + encodeURIComponent(uid) + ",guest_id.eq." + encodeURIComponent(uid) + ")&order=slot_date.asc,start_time.asc"),
       mySlots: apiGet("/rest/v1/class_slots?select=*&host_id=eq." + encodeURIComponent(uid) + "&order=slot_date.asc,start_time.asc"),
-      hosts: apiGet("/rest/v1/class_public_hosts?select=user_id,display_name,bio")
+      hosts: apiGet("/rest/v1/class_public_hosts?select=user_id,display_name,bio"),
+      zoom: apiRpc("get_my_zoom_status", {})
     };
     if (isAdmin()) {
       tasks.allBookings = apiGet("/rest/v1/class_bookings?select=*&order=slot_date.asc,start_time.asc");
@@ -1451,11 +1566,13 @@ body.auth-locked #appMain { display: none; }
       if (res.hosts.ok && Array.isArray(res.hosts.data)) {
         res.hosts.data.forEach(function (h) { if (h && h.user_id) STATE.hosts[h.user_id] = h; });
       }
+      STATE.zoom = (res.zoom && res.zoom.ok && res.zoom.data && typeof res.zoom.data === "object")
+        ? normalizeZoomStatus(res.zoom.data) : normalizeZoomStatus(null);
       if (isAdmin()) {
         STATE.allBookings = (res.allBookings && res.allBookings.ok && Array.isArray(res.allBookings.data)) ? res.allBookings.data : [];
         STATE.allSlots = (res.allSlots && res.allSlots.ok && Array.isArray(res.allSlots.data)) ? res.allSlots.data : [];
       }
-      STATE.loadError = keys.filter(function (k) { return !res[k].ok; }).map(function (k) { return k + " — " + rpcErrText(res[k].data, res[k].status); });
+      STATE.loadError = keys.filter(function (k) { return k !== "zoom" && !res[k].ok; }).map(function (k) { return k + " — " + rpcErrText(res[k].data, res[k].status); });
       STATE.loaded = true;
     });
   }
@@ -2062,9 +2179,49 @@ body.auth-locked #appMain { display: none; }
     }, 4000);
   }
 
+  /* ================= Zoom 상태 바 (v5) ================= */
+  function zoomEmailShort(email) {
+    var e = String(email || "").trim();
+    if (!e) return "";
+    if (e.length <= 28) return e;
+    var at = e.indexOf("@");
+    if (at > 14) return e.slice(0, 12) + "…" + e.slice(at);
+    return e.slice(0, 25) + "…";
+  }
+  function renderZoomBars() {
+    var z = STATE.zoom || normalizeZoomStatus(null);
+    ["zoomBarRequest", "zoomBarMine"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      if (z.connected) {
+        el.innerHTML = '<span class="zoom-pill on">✅ Zoom 연결됨</span>' +
+          (z.zoom_email ? '<span class="zoom-email" title="' + attr(z.zoom_email) + '">' + escapeHtml(zoomEmailShort(z.zoom_email)) + '</span>' : '') +
+          '<button type="button" class="btn ghost" data-zoom-disconnect="1" title="Zoom 연결 해제">해제</button>';
+      } else {
+        el.innerHTML = '<span class="zoom-pill">Zoom 미연결</span>' +
+          '<button type="button" class="btn primary" data-zoom-connect="1">Zoom 계정 연결</button>' +
+          '<span class="zoom-hint">방 여는 회원만 처음 1번 Google/Apple로 연결</span>';
+      }
+    });
+  }
+  // OAuth 복귀(?zoom=connected | ?zoom=error) — 토스트 1회 표시 후 주소창 쿼리 정리
+  function consumeZoomQuery() {
+    var q = "";
+    try { q = new URLSearchParams(window.location.search).get("zoom") || ""; } catch (e) { q = ""; }
+    if (q !== "connected" && q !== "error") return;
+    toast(q === "connected" ? "✅ Zoom 계정이 연결되었습니다." : "⚠️ Zoom 연결에 실패했습니다. 다시 시도해 주세요.");
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.delete("zoom");
+      var qs = u.searchParams.toString();
+      window.history.replaceState(null, "", u.pathname + (qs ? "?" + qs : "") + u.hash);
+    } catch (e) {}
+  }
+
   /* ================= 렌더 전체 · 메뉴 ================= */
   function renderAll() {
     if (document.body.classList.contains("auth-locked")) return;
+    renderZoomBars();
     renderRequest();
     renderMine();
     if (isAdmin()) renderAdmin();
@@ -2239,27 +2396,77 @@ body.auth-locked #appMain { display: none; }
     if (d) { var t = rpcErrText(d, status); if (t) return t; }
     return "입장에 실패했습니다. (HTTP " + status + ")";
   }
-  /* ===== 강의실 입장 플러그인 슬롯 (v3 뼈대) =====
-     Zoom OAuth 연동 전: connected=false → [🎥 입장] 은 안내 모달만 표시한다.
-       · 가짜 Zoom 링크 생성 0 · 외부 요청 0 · DB 변경 0 (mark_booking_joined 호출 안 함)
-     연동 후: connected=true 로 바꾸고 requestEntry(booking) 만 Edge Function class-enter-room 호출로 교체한다.
-       · 첫 번째 클릭자 = room_creator_id 기록 + Zoom 강의실 1개 생성 (DB row lock 으로 동시 클릭도 1개만)
-       · 두 번째 클릭자 = 이미 생성된 zoom_join_url 로 같은 방 합류
-     반환: { ok:true, start_url?, join_url? } 또는 { ok:false, code:"zoom_not_connected", ... } */
+  /* ===== 강의실 입장 플러그인 슬롯 (v5: Edge Function class-enter-room) =====
+     [🎥 입장] 클릭 → POST class-enter-room { booking_id }
+       · state 'creating' → retry_after_ms(기본 1500ms) 간격으로 최대 8회 자동 재시도
+       · state 'created' | 'existing' → start_url(방을 만든 본인) 또는 join_url 로 Zoom 열기
+       · error zoom_not_connected / 409·412 → 모달에 [Zoom 계정 연결하기] 버튼 표시
+     반환: { ok:true, url, state, data } 또는 { ok:false, code, status, data, message } */
   var CLASSROOM = {
-    connected: false,
+    MAX_RETRIES: 8,
+    DEFAULT_RETRY_MS: 1500,
     requestEntry: function (booking) {
-      return Promise.resolve({ ok: false, code: "zoom_not_connected" });
+      var self = this;
+      var attempts = 0;
+      function once() {
+        return fnPost("class-enter-room", { booking_id: Number(booking.id) }).then(function (r) {
+          var d = (r.data && typeof r.data === "object") ? r.data : {};
+          if (r.ok && d.state === "creating" && attempts < self.MAX_RETRIES) {
+            attempts += 1;
+            var wait = Number(d.retry_after_ms) > 0 ? Number(d.retry_after_ms) : self.DEFAULT_RETRY_MS;
+            return new Promise(function (resolve) { setTimeout(resolve, wait); }).then(once);
+          }
+          if (r.ok && (d.state === "created" || d.state === "create" || d.state === "existing")) {
+            var url = isZoomUrl(d.start_url) ? d.start_url : (isZoomUrl(d.join_url) ? d.join_url : "");
+            if (url) return { ok: true, url: url, state: d.state, data: d };
+            return { ok: false, code: "invalid_zoom_url", status: r.status, data: d, message: "Zoom 주소를 받지 못했습니다. 잠시 후 다시 시도해 주세요." };
+          }
+          if (r.ok && d.state === "creating") {
+            return { ok: false, code: "creating_timeout", status: r.status, data: d, message: ERR_MAP.creating_timeout };
+          }
+          return { ok: false, code: d.error || "internal_error", status: r.status, data: d, message: typeof d.message === "string" ? d.message : "" };
+        });
+      }
+      return once();
     }
   };
-  function showJoinPendingModal(b) {
+  function joinInfoHtml(b) {
     var t = bookingTimes(b);
     var role = roleOf(b);
     var otherId = role === "host" ? b.guest_id : b.host_id;
-    $("joinInfo").innerHTML = '🎥 <b>' + escapeHtml(fmtDateKst(b.slot_date)) + ' ' + hmOf(t.start) + ' ~ ' + hmOf(t.end) + ' KST</b> · ' + durationOf(b) + '분' +
+    return '🎥 <b>' + escapeHtml(fmtDateKst(b.slot_date)) + ' ' + hmOf(t.start) + ' ~ ' + hmOf(t.end) + ' KST</b> · ' + durationOf(b) + '분' +
       '<br>' + (b.host_id === b.guest_id ? "📝 수업 신청자" : (role === "host" ? "🎤 호스트" : "🙋 게스트")) + ': <b>' + escapeHtml(profileName(otherId)) + '</b>' +
       '<br>입장 가능: ' + hmOf(t.opens) + ' ~ ' + hmOf(t.end) + ' (수업 시작 ' + STATE.settings.join_open_before_min + '분 전 ~ 수업 종료 시각)';
-    $("joinNotice").textContent = "Zoom 연동 준비 중 — 곧 자동 생성으로 연결됩니다";
+  }
+  function resetJoinModal() {
+    $("joinNotice").hidden = true;
+    $("joinNotice").textContent = "";
+    $("joinFlow").hidden = true;
+    $("joinHint").textContent = "";
+    $("joinOpenWrap").hidden = true;
+    $("joinOpenLink").setAttribute("href", "#");
+    $("joinConnectBtn").hidden = true;
+  }
+  // error === 'zoom_not_connected' (또는 409/412) → [Zoom 계정 연결하기] 1클릭 연결
+  function showJoinConnectModal(b, res) {
+    var code = (res && res.code) || "zoom_not_connected";
+    resetJoinModal();
+    $("joinModalTitle").textContent = "🎥 Zoom 계정 연결이 필요합니다";
+    $("joinInfo").innerHTML = joinInfoHtml(b);
+    $("joinNotice").textContent = (res && res.message) || ERR_MAP[code] || ERR_MAP.zoom_not_connected;
+    $("joinNotice").hidden = false;
+    $("joinHint").textContent = "방 여는 회원만 처음 1번 Google/Apple로 연결하면 됩니다.";
+    $("joinConnectBtn").hidden = false;
+    $("joinModal").hidden = false;
+  }
+  // 성공 → 새 창으로 Zoom 열기 + 팝업 차단 대비 [Zoom 강의실 열기] 링크 버튼
+  function showJoinOpenModal(b, url, d) {
+    resetJoinModal();
+    $("joinModalTitle").textContent = (d && d.state === "existing") ? "🎥 Zoom 강의실로 입장합니다" : "🎥 Zoom 강의실이 준비되었습니다";
+    $("joinInfo").innerHTML = joinInfoHtml(b);
+    $("joinHint").textContent = "새 창이 자동으로 열리지 않으면 아래 [Zoom 강의실 열기] 버튼을 눌러 주세요.";
+    $("joinOpenLink").setAttribute("href", url);
+    $("joinOpenWrap").hidden = false;
     $("joinModal").hidden = false;
   }
   function doJoin(id, btn) {
@@ -2270,18 +2477,34 @@ body.auth-locked #appMain { display: none; }
       if (!joinableNow(b)) { toast("⚠️ 입장 버튼은 수업 시작 " + STATE.settings.join_open_before_min + "분 전 ~ 수업 종료 시각 사이에만 열립니다."); return reloadAll(); }
       return CLASSROOM.requestEntry(b).then(function (res) {
         if (!res || !res.ok) {
-          if (res && res.code === "zoom_not_connected") { showJoinPendingModal(b); return; }
-          toast("⚠️ " + joinErrText(res && res.data, (res && res.status) || 0));
+          var code = (res && res.code) || "";
+          var st = (res && res.status) || 0;
+          if (code === "zoom_not_connected" || code === "zoom_reconnect_required" || st === 409 || st === 412) {
+            showJoinConnectModal(b, res);
+            return;
+          }
+          toast("⚠️ " + ((res && res.message) || joinErrText(res && res.data, st)));
           return;
         }
-        var url = res.start_url || res.join_url;
-        if (url) { try { window.open(url, "_blank", "noopener"); } catch (e) {} }
-        return reloadAll();
+        try { window.open(res.url, "_blank", "noopener"); } catch (e) {}
+        showJoinOpenModal(b, res.url, res.data);
+        reloadAll();
       });
     });
   }
+
   /* ================= 이벤트 ================= */
   function bindEvents() {
+    // Zoom 상태 바: 연결 / 해제 (수업요청 · 나의 강의실 공통 위임)
+    ["zoomBarRequest", "zoomBarMine"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener("click", function (e) {
+        if (e.target.closest("[data-zoom-connect]")) { startZoomConnect(); return; }
+        if (e.target.closest("[data-zoom-disconnect]")) { disconnectZoom(); return; }
+      });
+    });
+    $("joinConnectBtn").addEventListener("click", function () { startZoomConnect(); });
     // 헤더 인증 영역
     $("authArea").addEventListener("click", function (e) {
       if (e.target.closest("#authOpenBtn")) { openAuthModal("login"); return; }
@@ -2595,6 +2818,7 @@ body.auth-locked #appMain { display: none; }
   /* ================= 시작 ================= */
   function init() {
     bindEvents();
+    consumeZoomQuery();
     initAuth();
     recordVisit();
     setInterval(function () {

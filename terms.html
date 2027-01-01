@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이용약관 · class.jskim.kr</title>
+<meta name="description" content="class.jskim.kr 이용약관 — 수업 일정 보드와 Zoom 계정 연동 화상 강의실 이용 조건">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='32' font-weight='800' text-anchor='middle' fill='%23fff'%3E%F0%9F%8F%AB%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --ground: #F6F7F9; --card: #FFFFFF; --fill: #F3F4F6; --border: #E5E7EB;
+  --text: #111214; --quiet: #4B5563; --faint: #6B7078; --blue: #2563EB;
+  --shadow: 0 1px 2px rgb(16 17 20 / .04), 0 8px 24px rgb(16 17 20 / .06);
+  --note-bg: rgb(37 99 235 / .07); --note-fg: #1D4ED8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114; --card: #1B1D22; --fill: #25272E; --border: rgb(255 255 255 / .12);
+    --text: #F4F5F7; --quiet: #C9CDD6; --faint: #9AA0A8; --blue: #60A5FA;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .35);
+    --note-bg: rgb(96 165 250 / .13); --note-fg: #93C5FD;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, "Segoe UI", Roboto, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.72; word-break: keep-all; overflow-wrap: break-word;
+}
+a { color: var(--blue); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 56px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); text-decoration: none; font-weight: 700; font-size: 14px; }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.nav a { color: var(--quiet); text-decoration: none; padding: 6px 10px; border-radius: 8px; border: 1px solid transparent; }
+.nav a[aria-current="page"] { color: var(--text); font-weight: 800; border-color: var(--border); background: var(--card); }
+header.doc { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 20px; box-shadow: var(--shadow); }
+header.doc h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.02em; }
+header.doc p { margin: 4px 0; color: var(--quiet); font-size: 14px; }
+main { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+section.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+section.card h2 { margin: 0 0 10px; font-size: 17px; letter-spacing: -.01em; }
+section.card h3 { margin: 14px 0 6px; font-size: 15px; }
+section.card p, section.card li { font-size: 14.5px; }
+section.card p { margin: 6px 0; }
+section.card ul, section.card ol { margin: 6px 0; padding-left: 20px; }
+section.card li { margin: 4px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--fill); padding: 1px 5px; border-radius: 5px; word-break: break-all; }
+.note { background: var(--note-bg); color: var(--note-fg); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; margin: 10px 0; }
+footer.doc { margin-top: 16px; color: var(--faint); font-size: 12.5px; text-align: center; }
+@media (max-width: 480px) {
+  .wrap { padding: 14px 12px 40px; }
+  header.doc, section.card { padding: 16px 14px; border-radius: 14px; }
+  header.doc h1 { font-size: 21px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="https://class.jskim.kr/">← 강의실 보드</a>
+    <nav class="nav" aria-label="심사 필수 안내 문서">
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html" aria-current="page">이용약관</a>
+      <a href="/support.html">지원 · 앱 제거</a>
+    </nav>
+  </div>
+
+  <header class="doc">
+    <h1>이용약관</h1>
+    <p><strong>class.jskim.kr</strong> (운영: jskim.kr · 운영자 김종수)</p>
+    <p>시행일: 2027년 1월 1일 · 버전 1.0</p>
+    <p>문의: <a href="mailto:help@jskim.kr">help@jskim.kr</a></p>
+  </header>
+
+  <main>
+    <section class="card" id="art1">
+      <h2>제1조 (목적)</h2>
+      <p>이 약관은 jskim.kr(운영자 김종수, 이하 "운영자")가 제공하는 <strong>class.jskim.kr</strong>(이하 "서비스")의 이용 조건, 절차, 운영자와 회원의 권리·의무 및 책임 사항을 정하는 것을 목적으로 합니다.</p>
+    </section>
+
+    <section class="card" id="art2">
+      <h2>제2조 (용어의 정의)</h2>
+      <ol>
+        <li><strong>회원</strong>: jskim.kr 통합 회원으로 가입하고 운영자의 승인을 받아 서비스의 강의실 보드 권한을 부여받은 자를 말합니다.</li>
+        <li><strong>수업 요청</strong>: 회원이 날짜·시작 시각·수업명을 정해 강의실 사용을 신청하는 것을 말합니다.</li>
+        <li><strong>매칭(확정)</strong>: 운영자가 수업 요청을 승인(또는 자동 승인 설정에 따라 즉시 확정)하여 입장이 가능한 상태가 된 것을 말합니다.</li>
+        <li><strong>Zoom 연결</strong>: 회원이 본인의 Zoom 계정으로 서비스에 로그인·동의하여, 서비스가 회원의 Zoom 계정에 회의를 만들 수 있도록 권한을 부여하는 것을 말합니다.</li>
+        <li><strong>강의실</strong>: 입장 시 회원 본인의 Zoom 계정에 자동으로 만들어지는 Zoom 회의를 말합니다.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="art3">
+      <h2>제3조 (약관의 게시와 변경)</h2>
+      <ol>
+        <li>운영자는 이 약관을 서비스 화면에 게시합니다.</li>
+        <li>운영자는 필요한 경우 약관을 변경할 수 있으며, 변경 시 시행일 7일 전부터 이 페이지에 게시합니다. 회원에게 불리한 중요한 변경은 30일 전에 게시합니다.</li>
+        <li>변경된 약관의 시행일 이후 서비스를 계속 이용하면 변경에 동의한 것으로 봅니다.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="art4">
+      <h2>제4조 (회원가입과 계정)</h2>
+      <ol>
+        <li>회원가입은 jskim.kr 통합 회원 가입 절차를 따르며, 운영자가 가입을 승인하고 강의실 보드 권한을 부여한 때 서비스 이용이 가능합니다.</li>
+        <li>회원은 본인의 계정 정보를 정확하게 관리해야 하며, 비밀번호 등을 제3자에게 알려 주거나 대여할 수 없습니다.</li>
+        <li>회원 계정으로 이루어진 모든 행위는 회원 본인의 행위로 봅니다. 다만 운영자의 고의·과실이 있는 경우는 예외로 합니다.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="art5">
+      <h2>제5조 (서비스의 내용)</h2>
+      <ol>
+        <li>서비스는 다음 기능을 제공합니다: 수업 요청, 운영자 승인, 나의 강의실 월간 캘린더, 수업 시간에 맞춘 입장 버튼, Zoom 계정 연결, 입장 시 Zoom 회의 자동 생성 및 합류.</li>
+        <li>입장 버튼은 <strong>수업 시작 10분 전부터 수업 종료 시각까지</strong> 표시되며, 먼저 입장을 누른 회원의 Zoom 계정에 회의 1개가 만들어지고 이후 입장하는 회원은 같은 방으로 합류합니다.</li>
+        <li>서비스는 Zoom Communications, Inc.의 공식 제품이 아니며, Zoom API를 이용해 회원 본인의 계정으로 회의를 만드는 별개의 서비스입니다.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="art6">
+      <h2>제6조 (Zoom 계정 연동과 회원의 책임)</h2>
+      <ol>
+        <li>Zoom 연결은 회원이 직접 동의하는 경우에만 이루어지며, 회원은 언제든지 서비스의 [Zoom 연결 해제] 또는 Zoom 계정의 앱 제거로 연결을 끊을 수 있습니다.</li>
+        <li>회원은 본인의 Zoom 계정 약관과 개인정보처리방침을 함께 준수해야 합니다.</li>
+        <li>Zoom 무료(Basic) 계정의 회의 시간 제한(예: 40분), 동시 진행 가능 회의 수 등 <strong>요금제에 따른 제한은 회원의 Zoom 계정 조건에 따릅니다.</strong> 운영자는 이로 인한 회의 종료·입장 제한에 책임을 지지 않습니다.</li>
+        <li>회원이 연결을 해제하거나 Zoom 앱을 제거하면 서비스에서 Zoom 회의를 자동 생성할 수 없게 됩니다.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="art7">
+      <h2>제7조 (회원의 의무와 금지 행위)</h2>
+      <p>회원은 다음 행위를 하여서는 안 됩니다.</p>
+      <ul>
+        <li>다른 회원의 동의 없이 수업을 녹화·녹음하거나 이를 유포하는 행위</li>
+        <li>타인의 계정·Zoom 계정을 도용하거나 무단으로 사용하는 행위</li>
+        <li>허위 정보를 입력하거나 수업을 신청만 하고 반복적으로 불참하는 행위</li>
+        <li>서비스·Zoom API를 자동화 수단으로 과도하게 호출하거나 장애를 일으키는 행위</li>
+        <li>법령, 공공질서 또는 타인의 권리를 침해하는 내용을 강의실에서 유포하는 행위</li>
+      </ul>
+    </section>
+
+    <section class="card" id="art8">
+      <h2>제8조 (서비스의 변경·중단)</h2>
+      <ol>
+        <li>운영자는 서비스의 내용을 개선하거나 변경할 수 있으며, 변경 내용을 사전에 게시합니다.</li>
+        <li>다음의 경우 서비스의 전부 또는 일부를 일시 중단할 수 있습니다: 시스템 점검, Zoom API·정책 변경, 천재지변, 통신 장애 등 불가피한 사유.</li>
+        <li>운영자는 무료로 제공하는 서비스의 전부 또는 일부를 종료할 수 있으며, 이 경우 종료일 30일 전에 게시합니다.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="art9">
+      <h2>제9조 (요금)</h2>
+      <p>현재 서비스 이용료는 무료입니다. 유료 서비스가 도입되는 경우에는 요금·결제 방법·청약 철회 등을 사전에 게시하고 회원의 동의를 받습니다.</p>
+    </section>
+
+    <section class="card" id="art10">
+      <h2>제10조 (지식재산권 및 수업 내용)</h2>
+      <ol>
+        <li>서비스 화면과 운영자가 만든 자료에 대한 권리는 운영자에게 있습니다.</li>
+        <li>회원이 입력한 수업명·메모 등 게시물의 권리는 회원에게 있으며, 운영자는 서비스 제공에 필요한 범위에서만 이를 사용합니다.</li>
+        <li>강의실에서 이루어지는 수업 내용과 Zoom 회의 녹화물은 해당 회원(및 강의 당사자)의 책임과 권한에 속합니다. 운영자는 별도로 녹화·보관하지 않습니다.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="art11">
+      <h2>제11조 (계정 해지와 이용 제한)</h2>
+      <ol>
+        <li>회원은 언제든지 운영자에게 계정 해지를 요청할 수 있으며, 운영자는 요청을 받은 날부터 지체 없이 처리합니다.</li>
+        <li>회원이 이 약관을 위반하거나 서비스 운영을 방해한 경우, 운영자는 사전 통지 후(긴급한 경우 즉시) 이용을 제한하거나 권한을 회수할 수 있습니다.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="art12">
+      <h2>제12조 (책임의 제한)</h2>
+      <ol>
+        <li>운영자는 천재지변, 회원의 귀책사유, Zoom·호스팅 등 외부 서비스의 장애·정책 변경, 통신 장애 등 운영자의 합리적인 통제를 벗어난 사유로 발생한 손해에 책임을 지지 않습니다.</li>
+        <li>운영자는 회원 간 수업 내용·품질·약속 이행에 대해서는 당사자 간 해결을 원칙으로 하며, 운영자의 고의·중과실이 없는 한 책임을 지지 않습니다.</li>
+        <li>운영자는 무료로 제공되는 서비스의 이용과 관련하여 회원에게 발생한 간접·특별·결과적 손해에 책임을 지지 않습니다.</li>
+      </ol>
+      <div class="note">Zoom 서비스 자체의 이용 조건·장애·요금은 Zoom Communications, Inc.의 약관을 따릅니다. 본 서비스는 Zoom과 제휴·보증 관계에 있지 않습니다.</div>
+    </section>
+
+    <section class="card" id="art13">
+      <h2>제13조 (개인정보의 처리)</h2>
+      <p>운영자는 회원의 개인정보를 <a href="/privacy.html">개인정보처리방침</a>에 따라 처리합니다. Zoom 연결 정보의 수집 항목, 이용 목적, 보관·파기, 이용자의 권리는 개인정보처리방침에 따릅니다.</p>
+    </section>
+
+    <section class="card" id="art14">
+      <h2>제14조 (준거법과 분쟁 해결)</h2>
+      <ol>
+        <li>이 약관은 대한민국 법률에 따라 해석되고 적용됩니다.</li>
+        <li>서비스 이용과 관련한 분쟁은 운영자와 회원이 성실히 협의하여 해결하며, 협의가 되지 않으면 민사소송법에 따른 대한민국 법원을 관할 법원으로 합니다.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="addendum">
+      <h2>부칙</h2>
+      <p>이 약관은 2027년 1월 1일부터 시행합니다.</p>
+      <p>문의: <a href="mailto:help@jskim.kr">help@jskim.kr</a></p>
+    </section>
+  </main>
+
+  <footer class="doc">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a> · <a href="/support.html">지원 · 앱 제거</a> · <a href="https://class.jskim.kr/">class.jskim.kr</a></p>
+    <p>© 2027 jskim.kr · 문의 help@jskim.kr</p>
+  </footer>
+</div>
+</body>
+</html>
