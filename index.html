@@ -1031,7 +1031,47 @@ body.auth-locked #appMain { display: none; }
 .req-tcard-meta { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
 .req-empty { font-size: 12px; font-weight: 600; color: var(--quiet); padding: 9px 10px; border: 1px dashed var(--border); border-radius: 10px; line-height: 1.55; }
 .req-date-chips .time-chip { min-width: 0; font-size: 12px; padding: 7px 10px; }
-#reqTeacherDates, #reqTeacherTimes { min-width: 0; }
+/* v16 — [+ 수업요청] 모달: 👨‍🏫 강사 먼저 → 미니 월간 달력 · ⏰ 시간 먼저 → 다수 강사용 검색·스크롤 그리드 */
+.req-none-pin { flex-shrink: 0; }
+.req-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.req-search { flex: 1 1 150px; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--text); background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 9px; padding: 7px 9px; }
+.req-search:focus { outline: 2px solid var(--blue); border-color: transparent; }
+.req-zoom-chip { appearance: none; flex: 0 0 auto; border: 1px solid var(--border); background: var(--card); color: var(--quiet); font-size: 11.5px; font-weight: 800; padding: 6px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.35; }
+.req-zoom-chip:hover { border-color: var(--blue); color: var(--text); }
+.req-zoom-chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.req-zoom-chip[aria-pressed="true"] { background: var(--ok-bg); border-color: rgb(22 163 74 / .5); color: var(--ok-fg); }
+.req-count { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--quiet); background: var(--fill); border-radius: 999px; padding: 4px 8px; white-space: nowrap; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.req-teacher-scroll { max-height: 220px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; background: var(--fill); padding: 6px; min-width: 0; }
+.req-teacher-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; min-width: 0; align-content: start; }
+.req-teacher-grid .req-tcard { padding: 7px 8px; gap: 2px; }
+.req-teacher-grid .req-tcard-top { flex-wrap: nowrap; width: 100%; gap: 4px; }
+.req-teacher-grid .req-tcard-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+.req-teacher-grid .req-tcard-zoom { flex: 0 0 auto; font-size: 10px; padding: 1px 6px; }
+.req-tcard-sub { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+.req-tcard-pickline { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; font-weight: 800; color: var(--host-fg); line-height: 1.4; }
+.req-zero { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; background: var(--card); }
+.req-zero-reset { font-size: 12px; padding: 5px 10px; }
+.req-cal-sub { font-weight: 700; color: var(--faint); font-size: 11px; }
+#reqTeacherTimes { min-width: 0; }
+/* v16 — 강사 먼저 미니 월간 달력 (#mineCalendar / #adminCalendar 와 같은 시각 언어) */
+.req-cal { border: 1px solid var(--border); border-radius: 12px; padding: 8px; background: var(--card); gap: 6px; }
+.req-cal .cal-title { font-size: 13px; }
+.req-cal .cal-nav button:disabled { opacity: .35; cursor: not-allowed; }
+.req-cal .cal-grid { gap: 3px; }
+.req-cal .cal-cell { min-height: 42px; padding: 4px 1px 3px; gap: 1px; font-size: 11.5px; border-radius: 9px; border: 1px solid transparent; }
+.req-cal .cal-cell .cal-num { font-size: 12px; }
+.req-cal .cal-cell.today { border-color: var(--blue); color: var(--blue-dark); font-weight: 800; }
+.req-cal .cal-cell.bookable { background: var(--info-bg); border-color: rgb(37 99 235 / .3); color: var(--info-fg); font-weight: 800; cursor: pointer; }
+.req-cal .cal-cell.bookable:hover { background: rgb(37 99 235 / .18); border-color: var(--blue); }
+.req-cal .cal-cell.bookable.selected { background: var(--info-fg); border-color: var(--info-fg); color: var(--card); box-shadow: 0 0 0 2px var(--info-bg); }
+.req-cal .cal-cell.bookable.selected .cal-badge { background: var(--card); color: var(--info-fg); }
+.req-cal .cal-cell.disabled, .req-cal .cal-cell:disabled { color: var(--faint); background: transparent; border-color: transparent; cursor: not-allowed; opacity: .42; }
+.req-cal .cal-cell.disabled:hover { background: transparent; }
+.req-cal .cal-badge { min-width: 14px; height: 14px; padding: 0 3px; font-size: 9px; }
+@media (max-width: 560px) {
+  .req-teacher-grid { grid-template-columns: 1fr; }
+  .req-cal .cal-cell { min-height: 40px; }
+}
 </style>
 </head>
 <body class="auth-locked">
@@ -1434,21 +1474,36 @@ body.auth-locked #appMain { display: none; }
         </div>
         <div class="field">
           <span>담당 강사 선택 (선택사항)</span>
-          <div class="req-teacher-cards" id="reqTeacherCards" role="group" aria-label="담당 강사 선택"></div>
+          <div class="req-none-pin" id="reqTeacherNone"></div>
+          <div class="req-toolbar" id="reqTeacherToolbar" hidden>
+            <input id="reqTeacherSearch" class="req-search" type="search" placeholder="🔍 강사 이름 또는 이메일 검색..." aria-label="강사 이름 또는 이메일 검색" autocomplete="off">
+            <button type="button" class="req-zoom-chip" id="btnReqZoomOnly" aria-pressed="false" title="Zoom이 연결된 강사만 보기">✅ Zoom 연결만</button>
+            <span class="req-count" id="reqTeacherCount" aria-live="polite">가능 강사 0명</span>
+          </div>
+          <div class="req-teacher-scroll" id="reqTeacherScroll" hidden>
+            <div class="req-teacher-cards req-teacher-grid" id="reqTeacherCards" role="group" aria-label="담당 강사 선택"></div>
+          </div>
           <div class="field-hint" id="reqTeacherHint">선택안함으로 두면 관리자가 담당 선생님을 배정합니다. 가능한 선생님을 고르면 관리자 승인만 남습니다.</div>
         </div>
       </div>
       <div id="reqTeacherFirstBlock" hidden>
         <div class="field">
           <span>1단계 · 강사 선택</span>
-          <div class="req-teacher-cards" id="reqBookableTeachers" role="group" aria-label="강사 선택"></div>
+          <div class="req-toolbar" id="reqBookToolbar" hidden>
+            <input id="reqBookSearch" class="req-search" type="search" placeholder="🔍 강사 이름 또는 이메일 검색..." aria-label="강사 이름 또는 이메일 검색" autocomplete="off">
+            <button type="button" class="req-zoom-chip" id="btnReqBookZoomOnly" aria-pressed="false" title="Zoom이 연결된 강사만 보기">✅ Zoom 연결만</button>
+            <span class="req-count" id="reqBookCount" aria-live="polite">가능 강사 0명</span>
+          </div>
+          <div class="req-teacher-scroll" id="reqBookScroll">
+            <div class="req-teacher-cards req-teacher-grid" id="reqBookableTeachers" role="group" aria-label="강사 선택"></div>
+          </div>
         </div>
         <div class="field">
-          <span>2단계 · 가능한 날짜 (앞으로 21일)</span>
-          <div class="time-chips req-date-chips" id="reqTeacherDates" role="group" aria-label="가능한 날짜"></div>
+          <span>2단계 · 가능한 날짜 <span class="req-cal-sub" id="reqTeacherCalRange"></span></span>
+          <div class="cal-wrap req-cal" id="reqTeacherCal" aria-label="강사 가능 날짜 달력"></div>
         </div>
         <div class="field" id="reqTeacherTimesField" hidden>
-          <span>3단계 · 가능한 시간</span>
+          <span id="reqTeacherTimesLabel">3단계 · 가능한 시간</span>
           <div class="time-chips" id="reqTeacherTimes" role="group" aria-label="가능한 시간"></div>
         </div>
       </div>
@@ -1670,13 +1725,18 @@ body.auth-locked #appMain { display: none; }
     reqAvailError: null,
     reqAvailSeq: 0,
     reqV14Missing: false,
+    reqAvailQuery: "",
+    reqAvailZoomOnly: false,
     reqBookableTeachers: [],
     reqBookableLoaded: false,
     reqBookableError: null,
+    reqBookQuery: "",
+    reqBookZoomOnly: false,
     reqTeacherId: null,
     reqTeacherSlots: [],
     reqTeacherDate: null,
     reqTeacherTime: null,
+    reqCalMonth: null,
     reqSlotsLoading: false,
     reqSlotsError: null,
     reqSlotsSeq: 0,
@@ -2401,39 +2461,108 @@ body.auth-locked #appMain { display: none; }
     setMsg($("reqMsg"), "", "");
     if (STATE.reqMode === "teacher") {
       if (!STATE.reqBookableLoaded) loadReqBookableTeachers();
-      else { renderReqBookableTeachers(); renderReqTeacherDates(); }
+      else renderReqBookableTeachers();
+      renderReqTeacherDates();
     } else {
       renderReqTeacherCards();
       loadReqAvailableTeachers();
     }
   }
   // --- 모드 1: 시간 먼저 → (날짜, 시간) 에 가능한 선생님 조회 ---
+  // v16 — 강사 검색 공용 필터 (이름·이메일 대소문자 무시, Zoom 연결만 옵션)
+  function reqTeacherHay(t) {
+    return [t && t.display_name, t && t.email, t && t.zoom_email].map(function (x) { return String(x || ""); }).join(" ").toLowerCase();
+  }
+  function reqFilterTeacherList(list, q, zoomOnly) {
+    var needle = String(q || "").trim().toLowerCase();
+    return (list || []).filter(function (t) {
+      if (zoomOnly && !t.zoom_connected) return false;
+      if (needle && reqTeacherHay(t).indexOf(needle) < 0) return false;
+      return true;
+    });
+  }
+  function reqTeacherSub(t) {
+    return String((t && (t.email || t.zoom_email)) || "");
+  }
   function renderReqTeacherCards() {
     var box = $("reqTeacherCards");
     if (!box) return;
+    var noneBox = $("reqTeacherNone");
+    var toolbar = $("reqTeacherToolbar");
+    var scroll = $("reqTeacherScroll");
     var hint = $("reqTeacherHint");
+    var countEl = $("reqTeacherCount");
+    var searchEl = $("reqTeacherSearch");
+    var zoomBtn = $("btnReqZoomOnly");
     var list = STATE.reqAvailTeachers || [];
+    var q = STATE.reqAvailQuery || "";
+    var zoomOnly = !!STATE.reqAvailZoomOnly;
     var sel = STATE.reqSelectedTeacherId || "";
-    var html = '<button type="button" class="req-tcard' + (sel === "" ? " active" : "") + '" data-req-teacher-id="" aria-pressed="' + (sel === "" ? "true" : "false") + '">' +
-      '<span class="req-tcard-top"><span class="req-tcard-name">🙋 선택안함 (관리자 배정)</span>' +
-        (sel === "" ? '<span class="req-tcard-pick">선택됨</span>' : '') + '</span>' +
-      '<span class="req-tcard-meta">관리자가 담당 선생님을 배정합니다.</span></button>';
-    list.forEach(function (t) {
-      var on = sel === t.user_id;
-      html += '<button type="button" class="req-tcard' + (on ? " active" : "") + '" data-req-teacher-id="' + attr(t.user_id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-        '<span class="req-tcard-top"><span class="req-tcard-name">👨‍🏫 ' + escapeHtml(t.display_name || "선생님") + '</span>' +
-          '<span class="req-tcard-zoom ' + (t.zoom_connected ? 'on' : 'off') + '">' + (t.zoom_connected ? '✅ Zoom 연결됨' : '⚠️ Zoom 미연결') + '</span>' +
-          (on ? '<span class="req-tcard-pick">선택됨</span>' : '') + '</span></button>';
-    });
-    box.innerHTML = html;
+    // 선택안함 카드 — 스크롤 박스 밖 상단 고정(강사가 많아도 절대 묻히지 않음)
+    if (noneBox) {
+      noneBox.innerHTML = '<button type="button" class="req-tcard req-none-card' + (sel === "" ? " active" : "") + '" data-req-teacher-id="" aria-pressed="' + (sel === "" ? "true" : "false") + '">' +
+        '<span class="req-tcard-top"><span class="req-tcard-name">🙋 선택안함 (관리자 배정)</span>' +
+          (sel === "" ? '<span class="req-tcard-pick">선택됨</span>' : '') + '</span>' +
+        '<span class="req-tcard-meta">관리자가 담당 선생님을 배정합니다.</span></button>';
+    }
+    if (searchEl && searchEl.value !== q) searchEl.value = q;
+    if (zoomBtn) zoomBtn.setAttribute("aria-pressed", zoomOnly ? "true" : "false");
+    var hasList = list.length > 0;
+    if (toolbar) toolbar.hidden = !hasList;
+    if (scroll) scroll.hidden = !hasList;
+    if (!hasList) {
+      box.innerHTML = "";
+      if (countEl) countEl.textContent = "가능 강사 0명";
+    } else {
+      var filtered = reqFilterTeacherList(list, q, zoomOnly);
+      var filtering = !!(String(q).trim() || zoomOnly);
+      if (countEl) countEl.textContent = filtering ? (filtered.length + " / " + list.length + "명") : ("가능 강사 " + list.length + "명");
+      if (!filtered.length) {
+        box.innerHTML = '<div class="req-empty req-zero" id="reqTeacherZero"><span>조건에 맞는 강사가 없습니다.</span>' +
+          '<button type="button" class="btn ghost req-zero-reset" data-req-filter-reset="time">검색 초기화</button></div>';
+      } else {
+        box.innerHTML = filtered.map(function (t) {
+          var on = sel === t.user_id;
+          var sub = reqTeacherSub(t);
+          return '<button type="button" class="req-tcard' + (on ? " active" : "") + '" data-req-teacher-id="' + attr(t.user_id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+            '<span class="req-tcard-top"><span class="req-tcard-name" title="' + attr(t.display_name || "선생님") + '">👨‍🏫 ' + escapeHtml(t.display_name || "선생님") + '</span>' +
+              '<span class="req-tcard-zoom ' + (t.zoom_connected ? 'on' : 'off') + '" title="' + (t.zoom_connected ? '✅ Zoom 연결됨' : '⚠️ Zoom 미연결') + '">' + (t.zoom_connected ? '✅ Zoom' : '미연결') + '</span></span>' +
+            (on ? '<span class="req-tcard-pickline">✓ 선택됨</span>' : (sub ? '<span class="req-tcard-sub" title="' + attr(sub) + '">' + escapeHtml(sub) + '</span>' : '')) +
+            '</button>';
+        }).join("");
+      }
+    }
     if (hint) {
       if (STATE.reqAvailLoading) hint.textContent = "가능한 선생님을 확인하는 중…";
       else if (STATE.reqV14Missing) hint.textContent = ERR_MAP.db_v14_pending + " '선택안함 (관리자 배정)'으로 기존 수업요청은 그대로 가능합니다.";
       else if (STATE.reqAvailError) hint.textContent = STATE.reqAvailError;
       else if (!list.length) hint.textContent = "이 시간에 가능 시간을 등록한 선생님이 없습니다. '선택안함 (관리자 배정)'으로 요청해 주세요.";
-      else hint.textContent = "이 시간에 가능한 선생님 " + list.length + "명 — 선택안함이면 관리자가 담당 선생님을 배정합니다.";
+      else {
+        var selT = sel ? list.filter(function (x) { return x.user_id === sel; })[0] : null;
+        hint.textContent = "이 시간에 가능한 선생님 " + list.length + "명" + (selT ? " · 선택: " + (selT.display_name || "선생님") : "") + " — 선택안함이면 관리자가 담당 선생님을 배정합니다.";
+      }
     }
   }
+  function reqResetFilter(scope) {
+    if (scope === "book") {
+      STATE.reqBookQuery = ""; STATE.reqBookZoomOnly = false;
+      renderReqBookableTeachers();
+    } else {
+      STATE.reqAvailQuery = ""; STATE.reqAvailZoomOnly = false;
+      renderReqTeacherCards();
+    }
+  }
+  function reqToggleZoomFilter(scope) {
+    if (scope === "book") {
+      STATE.reqBookZoomOnly = !STATE.reqBookZoomOnly;
+      renderReqBookableTeachers();
+    } else {
+      STATE.reqAvailZoomOnly = !STATE.reqAvailZoomOnly;
+      renderReqTeacherCards();
+    }
+  }
+
+  // --- 모드 1: 가능한 선생님 조회 ---
   function loadReqAvailableTeachers() {
     var dateEl = $("reqDate"), timeEl = $("reqTime");
     if (!dateEl || !timeEl) return;
@@ -2502,23 +2631,43 @@ body.auth-locked #appMain { display: none; }
   function renderReqBookableTeachers() {
     var box = $("reqBookableTeachers");
     if (!box) return;
+    var toolbar = $("reqBookToolbar");
+    var countEl = $("reqBookCount");
+    var searchEl = $("reqBookSearch");
+    var zoomBtn = $("btnReqBookZoomOnly");
     var list = STATE.reqBookableTeachers || [];
+    var q = STATE.reqBookQuery || "";
+    var zoomOnly = !!STATE.reqBookZoomOnly;
+    if (searchEl && searchEl.value !== q) searchEl.value = q;
+    if (zoomBtn) zoomBtn.setAttribute("aria-pressed", zoomOnly ? "true" : "false");
     if (!list.length) {
+      if (toolbar) toolbar.hidden = true;
+      if (countEl) countEl.textContent = "가능 강사 0명";
       var msg = STATE.reqBookableError
         ? STATE.reqBookableError
         : "아직 가능 시간을 등록한 강사가 없습니다. '시간 먼저 선택' → '선택안함'으로 요청해 주세요.";
-      box.innerHTML = '<div class="req-empty" id="reqBookableEmpty">' + escapeHtml(msg) + '</div>';
+      box.innerHTML = '<div class="req-empty req-zero" id="reqBookableEmpty">' + escapeHtml(msg) + '</div>';
       return;
     }
-    box.innerHTML = list.map(function (t) {
+    if (toolbar) toolbar.hidden = false;
+    var filtered = reqFilterTeacherList(list, q, zoomOnly);
+    var filtering = !!(String(q).trim() || zoomOnly);
+    if (countEl) countEl.textContent = filtering ? (filtered.length + " / " + list.length + "명") : ("가능 강사 " + list.length + "명");
+    if (!filtered.length) {
+      box.innerHTML = '<div class="req-empty req-zero" id="reqBookZero"><span>조건에 맞는 강사가 없습니다.</span>' +
+        '<button type="button" class="btn ghost req-zero-reset" data-req-filter-reset="book">검색 초기화</button></div>';
+      return;
+    }
+    box.innerHTML = filtered.map(function (t) {
       var on = STATE.reqTeacherId === t.user_id;
       return '<button type="button" class="req-tcard' + (on ? " active" : "") + '" data-req-book-teacher="' + attr(t.user_id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-        '<span class="req-tcard-top"><span class="req-tcard-name">👨‍🏫 ' + escapeHtml(t.display_name || "선생님") + '</span>' +
-          '<span class="req-tcard-zoom ' + (t.zoom_connected ? 'on' : 'off') + '">' + (t.zoom_connected ? '✅ Zoom 연결됨' : '⚠️ Zoom 미연결') + '</span>' +
-          (on ? '<span class="req-tcard-pick">선택됨</span>' : '') + '</span>' +
-        '<span class="req-tcard-meta">주간 가능 시간 ' + (Number(t.total_weekly_slots) || 0) + '칸</span></button>';
+        '<span class="req-tcard-top"><span class="req-tcard-name" title="' + attr(t.display_name || "선생님") + '">👨‍🏫 ' + escapeHtml(t.display_name || "선생님") + '</span>' +
+          '<span class="req-tcard-zoom ' + (t.zoom_connected ? 'on' : 'off') + '" title="' + (t.zoom_connected ? '✅ Zoom 연결됨' : '⚠️ Zoom 미연결') + '">' + (t.zoom_connected ? '✅ Zoom' : '미연결') + '</span></span>' +
+        (on ? '<span class="req-tcard-pickline">✓ 선택됨</span>' : '<span class="req-tcard-sub">주간 가능 시간 ' + (Number(t.total_weekly_slots) || 0) + '칸</span>') +
+        '</button>';
     }).join("");
   }
+  var REQ_SLOT_DAYS = 21;   // list_available_slots_for_teacher 조회 창(일) — 서버 상한 31
   function reqSlotDates() {
     var seen = {}, out = [];
     (STATE.reqTeacherSlots || []).forEach(function (s) {
@@ -2531,6 +2680,22 @@ body.auth-locked #appMain { display: none; }
     return (STATE.reqTeacherSlots || []).filter(function (s) { return s.slot_date === d; })
       .map(function (s) { return s.start_time; }).sort();
   }
+  // v16 — 날짜별 가능 시간 개수(배지) · 조회 창 / 달력 이동 경계
+  function reqSlotCounts() {
+    var map = {};
+    (STATE.reqTeacherSlots || []).forEach(function (s) { map[s.slot_date] = (map[s.slot_date] || 0) + 1; });
+    return map;
+  }
+  function reqDateAddDays(ds, n) {
+    var t = Date.parse(String(ds).slice(0, 10) + "T00:00:00Z");
+    if (isNaN(t)) return ds;
+    return new Date(t + n * 86400000).toISOString().slice(0, 10);
+  }
+  function reqCalBounds() {
+    var from = todayKstStr();
+    var to = reqDateAddDays(from, REQ_SLOT_DAYS - 1);
+    return { from: from, to: to, minMonth: calMonthOf(from), maxMonth: calMonthOf(to) };
+  }
   function loadReqTeacherSlots(uid) {
     STATE.reqSlotsSeq = (STATE.reqSlotsSeq || 0) + 1;
     var seq = STATE.reqSlotsSeq;
@@ -2539,8 +2704,9 @@ body.auth-locked #appMain { display: none; }
     STATE.reqTeacherSlots = [];
     STATE.reqTeacherDate = null;
     STATE.reqTeacherTime = null;
+    STATE.reqCalMonth = null;
     renderReqTeacherDates();
-    return apiRpc("list_available_slots_for_teacher", { p_teacher_id: uid, p_from_date: todayKstStr(), p_days: 21 }).then(function (r) {
+    return apiRpc("list_available_slots_for_teacher", { p_teacher_id: uid, p_from_date: todayKstStr(), p_days: REQ_SLOT_DAYS }).then(function (r) {
       if (seq !== STATE.reqSlotsSeq) return;
       STATE.reqSlotsLoading = false;
       if (r && r.ok && Array.isArray(r.data)) {
@@ -2560,6 +2726,7 @@ body.auth-locked #appMain { display: none; }
       var dates = reqSlotDates();
       STATE.reqTeacherDate = dates.length ? dates[0] : null;
       STATE.reqTeacherTime = null;
+      STATE.reqCalMonth = dates.length ? calMonthOf(dates[0]) : calMonthOf(todayKstStr());
       renderReqTeacherDates();
     }, function () {
       if (seq !== STATE.reqSlotsSeq) return;
@@ -2567,13 +2734,17 @@ body.auth-locked #appMain { display: none; }
       STATE.reqTeacherSlots = [];
       STATE.reqSlotsError = "네트워크 오류가 발생했습니다.";
       STATE.reqTeacherDate = null;
+      STATE.reqCalMonth = calMonthOf(todayKstStr());
       renderReqTeacherDates();
     });
   }
+  // v16 — 강사 먼저: 21일 칩 목록 → 미니 월간 달력(#mineCalendar·#adminCalendar 와 같은 7열 일~토 · ‹ › 이동)
   function renderReqTeacherDates() {
-    var box = $("reqTeacherDates");
+    var box = $("reqTeacherCal");
     if (!box) return;
     var tf = $("reqTeacherTimesField");
+    var rangeEl = $("reqTeacherCalRange");
+    if (rangeEl) rangeEl.textContent = "(앞으로 " + REQ_SLOT_DAYS + "일";
     if (!STATE.reqTeacherId) {
       box.innerHTML = '<div class="req-empty">강사를 먼저 선택해 주세요.</div>';
       if (tf) tf.hidden = true;
@@ -2584,27 +2755,77 @@ body.auth-locked #appMain { display: none; }
       if (tf) tf.hidden = true;
       return;
     }
-    var dates = reqSlotDates();
+    var counts = reqSlotCounts();
+    var dates = Object.keys(counts).sort();
+    if (rangeEl) rangeEl.textContent = "(앞으로 " + REQ_SLOT_DAYS + "일 · 예약 가능 " + dates.length + "일)";
     if (!dates.length) {
-      var msg = STATE.reqSlotsError || "이 강사는 앞으로 21일간 등록된 가능 시간이 없습니다.";
+      var msg = STATE.reqSlotsError || ("이 강사는 앞으로 " + REQ_SLOT_DAYS + "일간 등록된 가능 시간이 없습니다.");
       box.innerHTML = '<div class="req-empty" id="reqTeacherDatesEmpty">' + escapeHtml(msg) + '</div>';
       if (tf) tf.hidden = true;
       var tb0 = $("reqTeacherTimes"); if (tb0) tb0.innerHTML = "";
       return;
     }
-    box.innerHTML = dates.map(function (d) {
-      var on = d === STATE.reqTeacherDate;
-      return '<button type="button" class="time-chip' + (on ? " active" : "") + '" data-req-tdate="' + attr(d) + '" aria-pressed="' + (on ? "true" : "false") + '">' + escapeHtml(fmtDateKst(d)) + '</button>';
-    }).join("");
+    var b = reqCalBounds();
+    var today = todayKstStr();
+    var month = STATE.reqCalMonth;
+    if (!month || !/^\d{4}-\d{2}$/.test(month) || month < b.minMonth || month > b.maxMonth) {
+      month = calMonthOf(STATE.reqTeacherDate && counts[STATE.reqTeacherDate] ? STATE.reqTeacherDate : dates[0]);
+      if (month < b.minMonth) month = b.minMonth;
+      if (month > b.maxMonth) month = b.maxMonth;
+      STATE.reqCalMonth = month;
+    }
+    var y = +month.slice(0, 4), m = +month.slice(5, 7);
+    var firstDow = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+    var daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    var prevDis = month <= b.minMonth, nextDis = month >= b.maxMonth;
+    var html = '<div class="cal-head">' +
+      '<div class="cal-title">📅 ' + y + '년 ' + m + '월</div>' +
+      '<div class="cal-nav">' +
+        '<button type="button" data-req-cal-nav="-1" aria-label="이전 달"' + (prevDis ? ' disabled' : '') + '>‹</button>' +
+        '<button type="button" class="cal-today-btn" data-req-cal-nav="0" aria-label="오늘이 있는 달로 이동">오늘</button>' +
+        '<button type="button" data-req-cal-nav="1" aria-label="다음 달"' + (nextDis ? ' disabled' : '') + '>›</button>' +
+      '</div></div>' +
+      '<div class="cal-grid" role="grid" aria-label="' + y + '년 ' + m + '월 강사 가능 날짜 달력">';
+    ["일", "월", "화", "수", "목", "금", "토"].forEach(function (d, i) {
+      html += '<div class="cal-dow' + (i === 0 ? " sun" : (i === 6 ? " sat" : "")) + '">' + d + '</div>';
+    });
+    for (var i = 0; i < firstDow; i++) html += '<span class="cal-cell blank" aria-hidden="true"></span>';
+    for (var d = 1; d <= daysInMonth; d++) {
+      var ds = calDateStr(y, m, d);
+      var cnt = counts[ds] || 0;
+      var inWindow = ds >= b.from && ds <= b.to;
+      var bookable = cnt > 0 && inWindow;
+      var on = bookable && ds === STATE.reqTeacherDate;
+      var cls = "cal-cell" + (ds === today ? " today" : "") + (bookable ? " bookable" : " disabled") + (on ? " selected" : "");
+      var aria = m + "월 " + d + "일" + (bookable ? ", 예약 가능 — 가능한 시간 " + cnt + "개" : (inWindow ? ", 예약 불가" : ", 조회 기간 아님"));
+      html += '<button type="button" class="' + cls + '" data-req-cal-date="' + ds + '" aria-label="' + attr(aria) + '" aria-pressed="' + (on ? "true" : "false") + '"' + (bookable ? '' : ' disabled') + '>' +
+        '<span class="cal-num">' + d + '</span>' +
+        (bookable ? '<span class="cal-badge" title="가능한 시간 ' + cnt + '개">' + cnt + '</span>' : '') +
+      '</button>';
+    }
+    html += '</div>';
+    box.innerHTML = html;
     renderReqTeacherTimes();
+  }
+  function reqCalNav(delta) {
+    var b = reqCalBounds();
+    var cur = STATE.reqCalMonth || b.minMonth;
+    var next = delta === 0 ? calMonthOf(todayKstStr()) : shiftMonth(cur, delta);
+    if (next < b.minMonth) next = b.minMonth;
+    if (next > b.maxMonth) next = b.maxMonth;
+    if (next === cur) return;
+    STATE.reqCalMonth = next;
+    renderReqTeacherDates();
   }
   function renderReqTeacherTimes() {
     var box = $("reqTeacherTimes");
     var tf = $("reqTeacherTimesField");
+    var lbl = $("reqTeacherTimesLabel");
     if (!box || !tf) return;
-    if (!STATE.reqTeacherDate) { tf.hidden = true; box.innerHTML = ""; return; }
+    if (!STATE.reqTeacherDate) { tf.hidden = true; box.innerHTML = ""; if (lbl) lbl.textContent = "3단계 · 가능한 시간"; return; }
     var times = reqTimesForDate(STATE.reqTeacherDate);
     tf.hidden = times.length === 0;
+    if (lbl) lbl.textContent = "3단계 · 가능한 시간 — " + fmtDateKst(STATE.reqTeacherDate) + " (" + times.length + "개)";
     box.innerHTML = times.map(function (t) {
       var on = t === STATE.reqTeacherTime;
       return '<button type="button" class="time-chip' + (on ? " active" : "") + '" data-req-ttime="' + attr(t) + '" aria-pressed="' + (on ? "true" : "false") + '">' + escapeHtml(t) + '</button>';
@@ -2615,12 +2836,15 @@ body.auth-locked #appMain { display: none; }
     STATE.reqTeacherId = uid;
     STATE.reqTeacherDate = null;
     STATE.reqTeacherTime = null;
+    STATE.reqCalMonth = null;
     renderReqBookableTeachers();
     loadReqTeacherSlots(uid);
   }
   function selectReqTeacherDate(d) {
+    if (!reqTimesForDate(d).length) return;   // 예약 불가(가능 시간 0 / 기간 밖) 날짜는 무시
     STATE.reqTeacherDate = d;
     STATE.reqTeacherTime = null;
+    STATE.reqCalMonth = calMonthOf(d);
     renderReqTeacherDates();
     setMsg($("reqMsg"), "", "");
   }
@@ -2672,15 +2896,20 @@ body.auth-locked #appMain { display: none; }
     STATE.reqAvailLoading = false;
     STATE.reqAvailError = null;
     STATE.reqV14Missing = false;
+    STATE.reqAvailQuery = "";
+    STATE.reqAvailZoomOnly = false;
     STATE.reqTeacherId = null;
     STATE.reqTeacherSlots = [];
     STATE.reqTeacherDate = null;
     STATE.reqTeacherTime = null;
+    STATE.reqCalMonth = null;
     STATE.reqSlotsError = null;
     STATE.reqSlotsLoading = false;
     STATE.reqBookableLoaded = false;
     STATE.reqBookableTeachers = [];
     STATE.reqBookableError = null;
+    STATE.reqBookQuery = "";
+    STATE.reqBookZoomOnly = false;
     reqApplyModeUI();
     renderReqTeacherCards();
     setMsg($("reqMsg"), "", "");
@@ -4895,12 +5124,18 @@ body.auth-locked #appMain { display: none; }
       syncRequestTitle(true);
       setMsg($("reqMsg"), "", "");
     });
-    // v14 — 수업요청 모달: ⏰ 시간 먼저 / 👨‍🏫 강사 먼저 세그먼트 · 담당 강사 카드 · 가능한 날짜/시간 선택
+    // v14/v16 — 수업요청 모달: ⏰ 시간 먼저 / 👨‍🏫 강사 먼저 세그먼트 · 담당 강사 검색·필터·스크롤 목록 · 미니 월간 달력 · 가능한 시간 선택
     var reqModalEl = $("requestModal");
     if (reqModalEl) {
       reqModalEl.addEventListener("click", function (e) {
         var mb = e.target.closest("[data-req-mode]");
         if (mb) { reqSetMode(mb.getAttribute("data-req-mode")); return; }
+        var fr = e.target.closest("[data-req-filter-reset]");
+        if (fr) { reqResetFilter(fr.getAttribute("data-req-filter-reset")); return; }
+        var zn = e.target.closest("#btnReqZoomOnly, #btnReqBookZoomOnly");
+        if (zn) { reqToggleZoomFilter(zn.id === "btnReqBookZoomOnly" ? "book" : "time"); return; }
+        var nav = e.target.closest("[data-req-cal-nav]");
+        if (nav) { if (!nav.disabled) reqCalNav(Number(nav.getAttribute("data-req-cal-nav"))); return; }
         var tc = e.target.closest("[data-req-teacher-id]");
         if (tc) {
           STATE.reqSelectedTeacherId = tc.getAttribute("data-req-teacher-id") || "";
@@ -4910,10 +5145,25 @@ body.auth-locked #appMain { display: none; }
         }
         var bt = e.target.closest("[data-req-book-teacher]");
         if (bt) { selectReqBookTeacher(bt.getAttribute("data-req-book-teacher")); return; }
-        var dc = e.target.closest("[data-req-tdate]");
-        if (dc) { selectReqTeacherDate(dc.getAttribute("data-req-tdate")); return; }
+        var dc = e.target.closest("[data-req-cal-date]");
+        if (dc) { if (!dc.disabled) selectReqTeacherDate(dc.getAttribute("data-req-cal-date")); return; }
         var mc = e.target.closest("[data-req-ttime]");
         if (mc) { selectReqTeacherTime(mc.getAttribute("data-req-ttime")); return; }
+      });
+    }
+    // v16 — 강사 실시간 검색(이름·이메일, 대소문자 무시): 카드 목록만 다시 그려 입력 포커스를 유지
+    var reqTeacherSearchEl = $("reqTeacherSearch");
+    if (reqTeacherSearchEl) {
+      reqTeacherSearchEl.addEventListener("input", function () {
+        STATE.reqAvailQuery = this.value || "";
+        renderReqTeacherCards();
+      });
+    }
+    var reqBookSearchEl = $("reqBookSearch");
+    if (reqBookSearchEl) {
+      reqBookSearchEl.addEventListener("input", function () {
+        STATE.reqBookQuery = this.value || "";
+        renderReqBookableTeachers();
       });
     }
     // v14 — ⏰ 내 가능시간: 매트릭스 셀/요일 머리글 · 프리셋 · 저장 · 날짜 예외 폼/삭제 · 관리자 강사 선택
