@@ -2039,7 +2039,7 @@ body.auth-locked #appMain { display: none; }
     if (!b) return "";
     var picked = STATE.adminAssignTeacher[String(b.id)];
     if (picked) return picked;
-    if (b.teacher_id) return b.teacher_id;
+    if (b.teacher_id && teacherById(b.teacher_id)) return b.teacher_id;
     return "";
   }
   function isActiveBooking(b) {
@@ -3022,9 +3022,10 @@ body.auth-locked #appMain { display: none; }
         var id = btn.getAttribute("data-adm-approve");
         var bk = findBookingById(id);
         var tid = assignedTeacherId(bk);
-        // 배정된 강사가 없으면 친절하게 안내하고 강사배정 모달을 자동으로 연다 (실수 방지)
+        // 배정된 강사가 없으면 명확히 안내하고 강사배정 모달을 자동으로 연다 (실수 방지)
         if (!tid) {
-          toast("👨‍🏫 먼저 담당 강사를 배정해 주세요. 강사배정 창을 엽니다.");
+          toast("먼저 강사배정부터 해 주세요.");
+          alert("먼저 강사배정부터 해 주세요.");
           openTeacherModal(id);
           return;
         }
