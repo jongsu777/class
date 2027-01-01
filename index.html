@@ -2255,7 +2255,9 @@ body.auth-locked #appMain { display: none; }
       if (canJoin) actions += '<button type="button" class="btn primary" data-bk-join="' + attr(b.id) + '">🎥 입장</button>';
       // v9 — [✅ 수업종료] 는 담당 선생님 본인에게만 노출한다(학생·일반 회원에게는 절대 미노출 · DB RPC 에서도 teacher_only 로 차단).
       if (isAssignedTeacher(b)) actions += '<button type="button" class="btn ok-btn" data-bk-end="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="feedbackModal">✅ 수업종료</button>';
-      actions += '<button type="button" class="btn danger" data-bk-cancel="' + attr(b.id) + '">취소</button>';
+      // [취소] 는 아직 방이 열리지 않았고 아무도 입장하지 않았으며 수업 종료 전일 때만 노출
+      var canCancelConfirmed = !b.zoom_meeting_id && !b.room_creator_id && !b.host_joined_at && !b.guest_joined_at && now < t.end;
+      if (canCancelConfirmed) actions += '<button type="button" class="btn danger" data-bk-cancel="' + attr(b.id) + '">취소</button>';
       if (joinHint) actions += '<span class="bk-hint">' + escapeHtml(joinHint) + '</span>';
     } else if (b.status === "done") {
       // v9 — 종료된 수업: 코멘트를 카드에 펼치지 않고 [📋 수업결과] 버튼으로 모달에서 본다(학생·선생님 공통).
