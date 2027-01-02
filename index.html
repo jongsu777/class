@@ -3563,13 +3563,13 @@ body.auth-locked #appMain { display: none; }
   function joinWinCount(dayList) {
     return (dayList || []).filter(function (b) { return joinableNow(b); }).length;
   }
-  // 2027-01-02 — 시작 30분 이내 ~ 입장 창 열리기 전(확정 수업) 가장 빠른 건
+  // 2027-01-02 — 입장 창 열리기 전(확정 수업, now < t.opens) 가장 빠른 건 → 시간 제한 없이 ⏳ 수업대기 표시
   function soonWaitPickOf(dayList) {
     var now = Date.now(), picked = null;
     (dayList || []).forEach(function (b) {
       if (!b || b.status !== "confirmed") return;
       var t = bookingTimes(b);
-      if (now >= (t.start - 30 * 60 * 1000) && now < t.opens) {
+      if (now < t.opens) {
         if (!picked || sortByStartAsc(b, picked) < 0) picked = b;
       }
     });
@@ -3639,7 +3639,7 @@ body.auth-locked #appMain { display: none; }
       var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.calSelected ? " selected" : "") + (dayList.length ? " has-bk" : "") + (hol ? " holiday" : "") + (joinable ? " join-open" : (soonWait ? " soon-wait" : ""));
       var firstB = dayList.length ? dayList.slice().sort(sortByStartAsc)[0] : null;
       var firstTitle = firstB ? classTitleOf(firstB) : "";
-      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (hol ? ", 휴일 — " + holidayTitleOf(hol) : "") + (dayList.length ? ", 수업 " + dayList.length + "개 — " + dayList.map(classTitleOf).join(", ") : ", 수업 없음") + (joinable ? ", 지금 입장 가능" + (joinCnt > 1 ? " " + joinCnt + "건" : "") : (soonWait ? ", 30분 이내 시작 대기" : ""));
+      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (hol ? ", 휴일 — " + holidayTitleOf(hol) : "") + (dayList.length ? ", 수업 " + dayList.length + "개 — " + dayList.map(classTitleOf).join(", ") : ", 수업 없음") + (joinable ? ", 지금 수업입장 가능" + (joinCnt > 1 ? " " + joinCnt + "건" : "") : (soonWait ? ", 수업대기" : ""));
       // v18 — 칸 전체는 div[role=button] (안쪽 [🎥 수업입장] 버튼과 중첩 button 불가 → 날짜 선택은 위임 클릭/키보드로 처리)
       html += '<div class="' + cls + '" data-cal-date="' + ds + '" role="button" tabindex="0"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.calSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
