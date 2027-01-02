@@ -947,7 +947,7 @@ body.auth-locked #appMain { display: none; }
 .zoom-bar .zoom-hint { font-size: 11.5px; font-weight: 600; color: var(--faint); }
 .zoom-bar .btn { padding: 4px 9px; font-size: 12px; border-radius: 8px; }
 .zoom-bar .zoom-note { font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.5; }
-/* v6 → v8 — 담당 강사 배정 배지 · 강사배정 모달 (승인 대기 수업 시간대별 가능 선생님 선택) */
+/* v6 → v8 — 담당 강사 배정 배지 · 강사배정 모달 (승인 대기 수업 시간대별 가능 강사 선택) */
 .teacher-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 2px; min-width: 0; }
 .assign-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--ok-bg); border: 1px solid rgb(22 163 74 / .35); color: var(--ok-fg); font-size: 12px; font-weight: 800; max-width: 100%; line-height: 1.45; }
 .assign-badge b { font-weight: 800; }
@@ -976,7 +976,7 @@ body.auth-locked #appMain { display: none; }
 .tp-card-conflict { font-size: 12px; font-weight: 700; color: var(--bad-fg); line-height: 1.45; }
 .tp-card-picked { font-size: 11px; font-weight: 800; color: var(--host-fg); background: var(--host-bg); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 .tp-none { font-size: 12.5px; font-weight: 600; color: var(--quiet); padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px; line-height: 1.55; }
-/* 2027-01-02 v17 — [👨‍🏫 강사배정] 모달: 가능시간 오픈 강사 필터 + ⚠️ 선생님 강제배정 */
+/* 2027-01-02 v17 — [👨‍🏫 강사배정] 모달: 가능시간 오픈 강사 필터 + ⚠️ 강사 강제배정 */
 .tp-mode-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 10px; border-radius: 12px; background: var(--warn-bg); border: 1px solid rgb(234 179 8 / .35); min-width: 0; }
 .tp-back-avail { padding: 6px 10px; font-size: 12.5px; font-weight: 800; }
 .tp-mode-note { font-size: 11.5px; font-weight: 700; color: var(--warn-fg); line-height: 1.45; min-width: 0; }
@@ -999,7 +999,7 @@ body.auth-locked #appMain { display: none; }
 @media (max-width: 480px) { .tp-force-row .tp-force-small { flex: 1 1 auto; justify-content: center; } }
 .join-open-wrap { margin: 2px 0 4px; }
 .join-open-link { width: 100%; justify-content: center; padding: 10px 14px; font-size: 13.5px; }
-/* v9 — 담당 선생님 전용 수업종료 · 필수 Feedback 모달 + 💬 선생님 Feedback 표시 박스 */
+/* v9 — 담당 강사 전용 수업종료 · 필수 Feedback 모달 + 💬 강사 Feedback 표시 박스 */
 .fb-box {
   border: 1px solid rgb(59 109 128 / .28);
   background: var(--info-bg);
@@ -1490,7 +1490,7 @@ body.auth-locked #appMain { display: none; }
     </section>
   </div>
 
-  <!-- ===== ⏰ 내 가능시간 (v14 · 선생님 역할·관리자 전용 · 기본 주간 가능 시간 + 특정 날짜 예외) ===== -->
+  <!-- ===== ⏰ 내 가능시간 (v14 · 강사 역할·관리자 전용 · 기본 주간 가능 시간 + 특정 날짜 예외) ===== -->
   <div class="view-pane" id="viewAvail" role="tabpanel" aria-labelledby="tabAvail" hidden>
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>⏰ 내 가능시간</b></nav>
@@ -1619,10 +1619,10 @@ body.auth-locked #appMain { display: none; }
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🛠️ 관리자</b></nav>
       <h2 class="ph-title">🛠️ 관리자 — 수업 승인 · 실시간 상태판 · 설정</h2>
-      <p class="ph-sub"><b>수업 요청</b>은 <b>담당 선생님</b>을 고른 뒤 승인하며(방은 항상 선생님 Zoom 계정으로 개설), 수업 상태(<b>⬜ 매칭 · 🟡 대기 · 🟢 수업 중 · 🔴 노쇼 의심 · ✅ 종료</b>)를 실시간으로 지켜봅니다. <b>자동 승인</b> 스위치를 켜면 수업 요청이 즉시 확정됩니다.</p>
+      <p class="ph-sub"><b>수업 요청</b>은 <b>담당 강사</b>를 고른 뒤 승인하며(방은 항상 강사 Zoom 계정으로 개설), 수업 상태(<b>⬜ 매칭 · 🟡 대기 · 🟢 수업 중 · 🔴 노쇼 의심 · ✅ 종료</b>)를 실시간으로 지켜봅니다. <b>자동 승인</b> 스위치를 켜면 수업 요청이 즉시 확정됩니다.</p>
     </section>
 
-    <div class="notice n-info dev-link-bar" id="devMemberLinkBar">👤 회원 승인 · 보드 권한 · 선생님/학생 역할 변경은 <a href="https://dev.jskim.kr/" target="_blank" rel="noopener">dev.jskim.kr ↗</a> 에서 통합 관리합니다.</div>
+    <div class="notice n-info dev-link-bar" id="devMemberLinkBar">👤 회원 승인 · 보드 권한 · 강사/학생 역할 변경은 <a href="https://dev.jskim.kr/" target="_blank" rel="noopener">dev.jskim.kr ↗</a> 에서 통합 관리합니다.</div>
 
     <section class="panel" aria-label="실시간 상태판">
       <div class="panel-head">
@@ -1813,7 +1813,7 @@ body.auth-locked #appMain { display: none; }
     <div class="notice n-info" id="joinInfo"></div>
     <div class="notice n-warn" id="joinNotice" role="status" hidden></div>
     <ol class="join-flow" id="joinFlow" aria-label="입장 흐름 안내" hidden>
-      <li>강의실은 <b>담당 선생님의 Zoom 계정</b>으로 열립니다. (학생이 먼저 입장해도 선생님 계정으로 개설)</li>
+      <li>강의실은 <b>담당 강사의 Zoom 계정</b>으로 열립니다. (학생이 먼저 입장해도 강사 계정으로 개설)</li>
       <li>학생은 Zoom 가입·연결 없이 <b>[🎥 입장]</b>만 누르면 같은 방으로 합류합니다.</li>
       <li>입장 버튼은 약속 <b>시작 10분 전 ~ 수업 종료 시각</b>에만 열립니다.</li>
     </ol>
@@ -1829,7 +1829,7 @@ body.auth-locked #appMain { display: none; }
   </div>
 </div>
 
-<!-- 강사배정 모달 (v8: 승인 대기 수업의 [starts_at, ends_at) 시간대에 수업 가능한 선생님 선택) -->
+<!-- 강사배정 모달 (v8: 승인 대기 수업의 [starts_at, ends_at) 시간대에 수업 가능한 강사 선택) -->
 <div class="modal" id="teacherModal" hidden role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
   <div class="modal-card">
     <div class="modal-head">
@@ -1883,7 +1883,7 @@ body.auth-locked #appMain { display: none; }
           <div class="req-teacher-scroll" id="reqTeacherScroll" hidden>
             <div class="req-teacher-cards req-teacher-grid" id="reqTeacherCards" role="group" aria-label="담당 강사 선택"></div>
           </div>
-          <div class="field-hint" id="reqTeacherHint">선택안함으로 두면 관리자가 담당 선생님을 배정합니다. 가능한 선생님을 고르면 관리자 승인만 남습니다.</div>
+          <div class="field-hint" id="reqTeacherHint">선택안함으로 두면 관리자가 담당 강사를 배정합니다. 가능한 강사를 고르면 관리자 승인만 남습니다.</div>
         </div>
       </div>
       <div id="reqTeacherFirstBlock" hidden>
@@ -1926,9 +1926,9 @@ body.auth-locked #appMain { display: none; }
 <div class="modal modal-confirm" id="noTeacherModal" hidden role="dialog" aria-modal="true" aria-labelledby="noTeacherTitle" aria-describedby="noTeacherDesc">
   <div class="modal-card narrow">
     <div class="modal-head">
-      <h3 id="noTeacherTitle">⚠️ 지금은 가능한 선생님이 없습니다</h3>
+      <h3 id="noTeacherTitle">⚠️ 지금은 가능한 강사가 없습니다</h3>
     </div>
-    <div class="notice n-warn no-teacher-body" id="noTeacherDesc">지금 이 시간에는 수업이 가능한 선생님이 안 계십니다. 다른 시간을 선택해 주세요.</div>
+    <div class="notice n-warn no-teacher-body" id="noTeacherDesc">지금 이 시간에는 수업이 가능한 강사가 없습니다. 다른 시간을 선택해 주세요.</div>
     <p class="modal-sub" id="noTeacherSub">계속 진행하시면 관리자가 확인 후 별도 배정·안내해 드립니다.</p>
     <div class="modal-foot no-teacher-foot">
       <span class="spacer"></span>
@@ -1938,7 +1938,7 @@ body.auth-locked #appMain { display: none; }
   </div>
 </div>
 
-<!-- 수업종료 · Feedback 모달 (v9: 담당 선생님 전용 · Feedback 필수) -->
+<!-- 수업종료 · Feedback 모달 (v9: 담당 강사 전용 · Feedback 필수) -->
 <div class="modal" id="feedbackModal" hidden role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
   <div class="modal-card narrow">
     <div class="modal-head">
@@ -1947,7 +1947,7 @@ body.auth-locked #appMain { display: none; }
     </div>
     <div class="fb-modal-info" id="feedbackInfo"></div>
     <form id="feedbackForm" class="form" novalidate>
-      <label class="field"><span>선생님 Feedback <em class="req-mark" aria-hidden="true">*</em></span>
+      <label class="field"><span>강사 Feedback <em class="req-mark" aria-hidden="true">*</em></span>
         <textarea id="feedbackText" rows="6" maxlength="2000" autocomplete="off" placeholder="오늘 수업의 간단한 피드백·진도·숙제 등을 남겨 주세요." aria-describedby="feedbackHint"></textarea>
       </label>
       <div class="fb-meta">
@@ -1964,17 +1964,17 @@ body.auth-locked #appMain { display: none; }
   </div>
 </div>
 
-<!-- 수업 결과 · 선생님 Feedback 모달 (v9: 읽기 전용 → v10: 담당 선생님만 [✏️ 수정] → 수정 모드 textarea + [💾 저장]) -->
+<!-- 수업 결과 · 강사 Feedback 모달 (v9: 읽기 전용 → v10: 담당 강사만 [✏️ 수정] → 수정 모드 textarea + [💾 저장]) -->
 <div class="modal" id="resultModal" hidden role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
   <div class="modal-card narrow">
     <div class="modal-head">
-      <h3 id="resultModalTitle">📋 수업 결과 · 선생님 Feedback</h3>
+      <h3 id="resultModalTitle">📋 수업 결과 · 강사 Feedback</h3>
       <button type="button" class="modal-x" data-close="resultModal" aria-label="닫기">✕</button>
     </div>
     <div class="fb-modal-info" id="resultInfo"></div>
     <div class="fb-result-body" id="resultBody"></div>
     <form id="resultEditForm" class="form" novalidate hidden>
-      <label class="field"><span>선생님 Feedback <em class="req-mark" aria-hidden="true">*</em></span>
+      <label class="field"><span>강사 Feedback <em class="req-mark" aria-hidden="true">*</em></span>
         <textarea id="resultEditText" rows="6" maxlength="2000" autocomplete="off" placeholder="수업 Feedback을 입력해 주세요." aria-describedby="resultEditHint"></textarea>
       </label>
       <div class="fb-meta">
@@ -2018,7 +2018,7 @@ body.auth-locked #appMain { display: none; }
     </div>
     <div class="notice n-warn holiday-cancel-intro" id="holidayCancelIntro">관리자가 아래 날짜를 휴일로 등록하여 수업이 취소되었습니다.</div>
     <div class="holiday-cancel-list" id="holidayCancelList" aria-live="polite"></div>
-    <p class="modal-sub" id="holidayCancelSub">[📅 다른 날짜로 재요청]을 누르면 담당 선생님과 수업명이 채워진 수업요청 창이 바로 열립니다. 날짜·시간만 새로 골라 주세요.</p>
+    <p class="modal-sub" id="holidayCancelSub">[📅 다른 날짜로 재요청]을 누르면 담당 강사와 수업명이 채워진 수업요청 창이 바로 열립니다. 날짜·시간만 새로 골라 주세요.</p>
     <div class="modal-foot holiday-cancel-foot">
       <span class="spacer"></span>
       <button type="button" class="btn ghost" id="btnHolidayCancelLater">확인 (나중에 신청)</button>
@@ -2081,9 +2081,9 @@ body.auth-locked #appMain { display: none; }
     already_ended: "이미 종료된 수업입니다.",
     zoom_not_connected: "Zoom 계정 연결이 필요합니다. [Zoom 계정 연결]을 먼저 눌러 주세요.",
     zoom_reconnect_required: "Zoom 연결이 만료되었습니다. [Zoom 계정 연결]을 다시 눌러 주세요.",
-    teacher_zoom_not_connected: "담당 선생님이 아직 Zoom 계정을 연결하지 않았습니다. 선생님께 연결을 요청해 주세요.",
-    invalid_teacher: "담당 선생님으로 지정할 수 없는 회원입니다. (승인된 강의실 선생님 회원만 지정 가능)",
-    invalid_role: "역할은 선생님 또는 학생만 선택할 수 있습니다.",
+    teacher_zoom_not_connected: "담당 강사가 아직 Zoom 계정을 연결하지 않았습니다. 강사에게 연결을 요청해 주세요.",
+    invalid_teacher: "담당 강사로 지정할 수 없는 회원입니다. (승인된 강의실 강사 회원만 지정 가능)",
+    invalid_role: "역할은 강사 또는 학생만 선택할 수 있습니다.",
     user_required: "대상 회원이 필요합니다.",
     db_v6_pending: "DB 업데이트(v6 SQL) 적용 후 사용할 수 있습니다.",
     db_v7_delete_pending: "DB 업데이트(v7 삭제 SQL) 적용 후 사용할 수 있습니다.",
@@ -2094,9 +2094,9 @@ body.auth-locked #appMain { display: none; }
     holiday_closed: "선택한 날짜는 휴일로 등록되어 수업을 요청할 수 없습니다. 다른 날짜를 선택해 주세요.",
     holiday_title_required: "휴일 사유를 입력해 주세요.",
     holiday_date_required: "휴일 날짜를 선택해 주세요.",
-    teacher_unavailable: "선택한 선생님은 이 시간에 수업이 불가합니다. 다른 시간이나 선생님을 선택해 주세요.",
-    self_teacher_not_allowed: "본인은 담당 선생님으로 선택할 수 없습니다.",
-    teacher_required: "담당 선생님을 선택해 주세요.",
+    teacher_unavailable: "선택한 강사는 이 시간에 수업이 불가합니다. 다른 시간이나 강사를 선택해 주세요.",
+    self_teacher_not_allowed: "본인은 담당 강사로 선택할 수 없습니다.",
+    teacher_required: "담당 강사를 선택해 주세요.",
     date_required: "날짜를 선택해 주세요.",
     invalid_kind: "구분은 휴무 또는 임시 시간 추가만 가능합니다.",
     date_in_past: "지난 날짜에는 예외를 추가할 수 없습니다.",
@@ -2106,11 +2106,11 @@ body.auth-locked #appMain { display: none; }
     invalid_weekday: "요일은 일~토 중에서 선택해 주세요.",
     time_required: "임시 시간 추가는 시간을 선택해 주세요.",
     invalid_weekday_time: "가능 시간은 30분 단위로만 저장할 수 있습니다.",
-    feedback_edit_teacher_only: "수업 피드백 수정은 담당 선생님만 처리할 수 있습니다.",
+    feedback_edit_teacher_only: "수업 피드백 수정은 담당 강사만 처리할 수 있습니다.",
     edit_feedback_required: "수업 코멘트(Feedback)를 입력해야 저장할 수 있습니다.",
-    reset_not_allowed: "수업 초기화는 담당 선생님 또는 관리자만 처리할 수 있습니다.",
+    reset_not_allowed: "수업 초기화는 담당 강사 또는 관리자만 처리할 수 있습니다.",
     reset_conflict: "같은 시간에 이미 진행 중인 다른 수업이 있어 초기화할 수 없습니다. 새로고침 후 확인해 주세요.",
-    teacher_only: "수업 종료는 담당 선생님만 처리할 수 있습니다.",
+    teacher_only: "수업 종료는 담당 강사만 처리할 수 있습니다.",
     feedback_required: "수업 코멘트(Feedback)를 입력해야 수업을 종료할 수 있습니다.",
     feedback_too_long: "피드백은 2000자 이하로 입력해 주세요.",
     zoom_not_configured: "Zoom 앱 설정이 아직 완료되지 않았습니다.",
@@ -2193,7 +2193,7 @@ body.auth-locked #appMain { display: none; }
     holidayNoticeOpen: false,
     holidayNoticeSig: null,
     reqKeepTitle: false,        // 휴일 재요청 시 기존 수업명 유지
-    // v17 — [👨‍🏫 강사배정] 모달: 가능시간 오픈 강사 필터 + ⚠️ 선생님 강제배정
+    // v17 — [👨‍🏫 강사배정] 모달: 가능시간 오픈 강사 필터 + ⚠️ 강사 강제배정
     teacherModalForce: false,
     teacherModalAvail: [],
     teacherModalAvailState: "idle",   // idle | loading | ok | error
@@ -2535,7 +2535,7 @@ body.auth-locked #appMain { display: none; }
         if (STATE.perm.is_admin === true) badge = '<span class="auth-grade">관리자</span>';
         else if (STATE.perm.status === "pending") badge = '<span class="auth-grade">승인 대기</span>';
         else if (STATE.perm.status === "suspended") badge = '<span class="auth-grade">이용 중지</span>';
-        else if (STATE.perm.status === "approved" && Array.isArray(STATE.perm.allowed_boards) && STATE.perm.allowed_boards.indexOf("class") >= 0) badge = '<span class="auth-grade">회원</span>';
+        else if (STATE.perm.status === "approved" && Array.isArray(STATE.perm.allowed_boards) && STATE.perm.allowed_boards.indexOf("class") >= 0) badge = '<span class="auth-grade">' + (myClassRole() === "teacher" ? "강사" : "회원") + '</span>';
       }
       area.innerHTML =
         '<span class="auth-who" title="' + attr(s.user.email || "") + '">👤 ' + escapeHtml(s.user.email || "회원") + '</span>' +
@@ -2688,7 +2688,7 @@ body.auth-locked #appMain { display: none; }
     var base = "/rest/v1/class_bookings?select=*";
     var order = "&order=slot_date.asc,start_time.asc";
     var mine = "host_id.eq." + encodeURIComponent(uid) + ",guest_id.eq." + encodeURIComponent(uid);
-    // v6: 담당 선생님도 자기 수업(teacher_id = 나)을 본다. v6 SQL 적용 전이면(컬럼 없음) 기존 조건으로 폴백.
+    // v6: 담당 강사도 자기 수업(teacher_id = 나)을 본다. v6 SQL 적용 전이면(컬럼 없음) 기존 조건으로 폴백.
     return apiGet(base + "&or=(" + mine + ",teacher_id.eq." + encodeURIComponent(uid) + ")" + order).then(function (r) {
       if (r && r.ok) return r;
       return apiGet(base + "&or=(" + mine + ")" + order);
@@ -2749,7 +2749,7 @@ body.auth-locked #appMain { display: none; }
       STATE.loaded = true;
     });
   }
-  // 관리자: 담당 선생님 드롭다운용 선생님 목록만 불러온다 (회원 승인·역할 관리는 dev.jskim.kr 전담)
+  // 관리자: 담당 강사 드롭다운용 강사 목록만 불러온다 (회원 승인·역할 관리는 dev.jskim.kr 전담)
   function loadAdminTeachers() {
     if (!isAdmin()) return Promise.resolve();
     return apiRpc("list_class_teachers", {}).then(function (tr) {
@@ -2783,7 +2783,7 @@ body.auth-locked #appMain { display: none; }
     if (h && h.display_name) return h.display_name;
     return "이름 미등록 회원";
   }
-  // v6 — 담당 선생님 표시 이름 (선생님 목록 → 강의실 회원 → 공개 프로필 순)
+  // v6 — 담당 강사 표시 이름 (강사 목록 → 강의실 회원 → 공개 프로필 순)
   function teacherName(uid) {
     if (!uid) return "";
     if (uid === myUid() && STATE.profile && STATE.profile.display_name) return STATE.profile.display_name;
@@ -2795,7 +2795,7 @@ body.auth-locked #appMain { display: none; }
     }
     var h = STATE.hosts[uid];
     if (h && h.display_name) return h.display_name;
-    return "선생님";
+    return "강사";
   }
   function durationOf(b) {
     var pools = [STATE.allSlots || [], STATE.mySlots || []];
@@ -2840,21 +2840,21 @@ body.auth-locked #appMain { display: none; }
     }
   }
   function roleBadge(role, b) {
-    if (b && b.teacher_id && b.teacher_id === myUid()) return '<span class="badge role-host">👨‍🏫 담당 선생님</span>';
+    if (b && b.teacher_id && b.teacher_id === myUid()) return '<span class="badge role-host">👨‍🏫 담당 강사</span>';
     if (b && b.host_id && b.host_id === b.guest_id && b.host_id === myUid()) return '<span class="badge role-host">📝 내 수업</span>';
     return role === "host"
       ? '<span class="badge role-host">🎤 호스트</span>'
       : '<span class="badge role-guest">🙋 게스트</span>';
   }
-  // v9 — 담당 선생님 판정(teacher_id 우선 · v6 이전 행은 host_id 폴백). DB RPC 의 coalesce(teacher_id, host_id) 와 같은 기준.
+  // v9 — 담당 강사 판정(teacher_id 우선 · v6 이전 행은 host_id 폴백). DB RPC 의 coalesce(teacher_id, host_id) 와 같은 기준.
   function assignedTeacherOf(b) { return b ? (b.teacher_id || b.host_id || "") : ""; }
   function isAssignedTeacher(b) { var uid = myUid(); return !!(b && uid && assignedTeacherOf(b) === uid); }
-  // v9 — 💬 선생님 Feedback 모달 본문(읽기 전용 · 줄바꿈 유지 white-space: pre-wrap · escapeHtml)
+  // v9 — 💬 강사 Feedback 모달 본문(읽기 전용 · 줄바꿈 유지 white-space: pre-wrap · escapeHtml)
   function feedbackBodyHtml(b) {
     var fb = (b && b.teacher_feedback != null) ? String(b.teacher_feedback) : "";
     if (!fb.trim()) return '<div class="fb-none" id="resultEmpty">등록된 수업 피드백이 없습니다.</div>';
     return '<div class="fb-box" data-feedback-box="' + attr(b.id) + '">' +
-      '<div class="fb-box-head"><span>💬 선생님 Feedback</span>' +
+      '<div class="fb-box-head"><span>💬 강사 Feedback</span>' +
         (b.feedback_at ? '<span class="fb-box-time">작성 ' + escapeHtml(fmtKst(b.feedback_at)) + '</span>' : '') +
       '</div>' +
       '<div class="fb-box-body" id="resultFeedbackBody">' + escapeHtml(fb) + '</div>' +
@@ -3013,7 +3013,7 @@ body.auth-locked #appMain { display: none; }
       loadReqAvailableTeachers();
     }
   }
-  // --- 모드 1: 시간 먼저 → (날짜, 시간) 에 가능한 선생님 조회 ---
+  // --- 모드 1: 시간 먼저 → (날짜, 시간) 에 가능한 강사 조회 ---
   // v16 — 강사 검색 공용 필터 (이름·이메일 대소문자 무시, Zoom 연결만 옵션)
   function reqTeacherHay(t) {
     return [t && t.display_name, t && t.email, t && t.zoom_email].map(function (x) { return String(x || ""); }).join(" ").toLowerCase();
@@ -3048,7 +3048,7 @@ body.auth-locked #appMain { display: none; }
       noneBox.innerHTML = '<button type="button" class="req-tcard req-none-card' + (sel === "" ? " active" : "") + '" data-req-teacher-id="" aria-pressed="' + (sel === "" ? "true" : "false") + '">' +
         '<span class="req-tcard-top"><span class="req-tcard-name">🙋 선택안함 (관리자 배정)</span>' +
           (sel === "" ? '<span class="req-tcard-pick">선택됨</span>' : '') + '</span>' +
-        '<span class="req-tcard-meta">관리자가 담당 선생님을 배정합니다.</span></button>';
+        '<span class="req-tcard-meta">관리자가 담당 강사를 배정합니다.</span></button>';
     }
     if (searchEl && searchEl.value !== q) searchEl.value = q;
     if (zoomBtn) zoomBtn.setAttribute("aria-pressed", zoomOnly ? "true" : "false");
@@ -3070,7 +3070,7 @@ body.auth-locked #appMain { display: none; }
           var on = sel === t.user_id;
           var sub = reqTeacherSub(t);
           return '<button type="button" class="req-tcard' + (on ? " active" : "") + '" data-req-teacher-id="' + attr(t.user_id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-            '<span class="req-tcard-top"><span class="req-tcard-name" title="' + attr(t.display_name || "선생님") + '">👨‍🏫 ' + escapeHtml(t.display_name || "선생님") + '</span>' +
+            '<span class="req-tcard-top"><span class="req-tcard-name" title="' + attr(t.display_name || "강사") + '">👨‍🏫 ' + escapeHtml(t.display_name || "강사") + '</span>' +
               '<span class="req-tcard-zoom ' + (t.zoom_connected ? 'on' : 'off') + '" title="' + (t.zoom_connected ? '✅ Zoom 연결됨' : '⚠️ Zoom 미연결') + '">' + (t.zoom_connected ? '✅ Zoom' : '미연결') + '</span></span>' +
             (on ? '<span class="req-tcard-pickline">✓ 선택됨</span>' : (sub ? '<span class="req-tcard-sub" title="' + attr(sub) + '">' + escapeHtml(sub) + '</span>' : '')) +
             '</button>';
@@ -3078,13 +3078,13 @@ body.auth-locked #appMain { display: none; }
       }
     }
     if (hint) {
-      if (STATE.reqAvailLoading) hint.textContent = "가능한 선생님을 확인하는 중…";
+      if (STATE.reqAvailLoading) hint.textContent = "가능한 강사를 확인하는 중…";
       else if (STATE.reqV14Missing) hint.textContent = ERR_MAP.db_v14_pending + " '선택안함 (관리자 배정)'으로 기존 수업요청은 그대로 가능합니다.";
       else if (STATE.reqAvailError) hint.textContent = STATE.reqAvailError;
-      else if (!list.length) hint.textContent = "이 시간에 가능 시간을 등록한 선생님이 없습니다. '선택안함 (관리자 배정)'으로 요청해 주세요.";
+      else if (!list.length) hint.textContent = "이 시간에 가능 시간을 등록한 강사가 없습니다. '선택안함 (관리자 배정)'으로 요청해 주세요.";
       else {
         var selT = sel ? list.filter(function (x) { return x.user_id === sel; })[0] : null;
-        hint.textContent = "이 시간에 가능한 선생님 " + list.length + "명" + (selT ? " · 선택: " + (selT.display_name || "선생님") : "") + " — 선택안함이면 관리자가 담당 선생님을 배정합니다.";
+        hint.textContent = "이 시간에 가능한 강사 " + list.length + "명" + (selT ? " · 선택: " + (selT.display_name || "강사") : "") + " — 선택안함이면 관리자가 담당 강사를 배정합니다.";
       }
     }
   }
@@ -3107,7 +3107,7 @@ body.auth-locked #appMain { display: none; }
     }
   }
 
-  // --- 모드 1: 가능한 선생님 조회 ---
+  // --- 모드 1: 가능한 강사 조회 ---
   function loadReqAvailableTeachers() {
     var dateEl = $("reqDate"), timeEl = $("reqTime");
     if (!dateEl || !timeEl) return;
@@ -3238,7 +3238,7 @@ body.auth-locked #appMain { display: none; }
     box.innerHTML = filtered.map(function (t) {
       var on = STATE.reqTeacherId === t.user_id;
       return '<button type="button" class="req-tcard' + (on ? " active" : "") + '" data-req-book-teacher="' + attr(t.user_id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-        '<span class="req-tcard-top"><span class="req-tcard-name" title="' + attr(t.display_name || "선생님") + '">👨‍🏫 ' + escapeHtml(t.display_name || "선생님") + '</span>' +
+        '<span class="req-tcard-top"><span class="req-tcard-name" title="' + attr(t.display_name || "강사") + '">👨‍🏫 ' + escapeHtml(t.display_name || "강사") + '</span>' +
           '<span class="req-tcard-zoom ' + (t.zoom_connected ? 'on' : 'off') + '" title="' + (t.zoom_connected ? '✅ Zoom 연결됨' : '⚠️ Zoom 미연결') + '">' + (t.zoom_connected ? '✅ Zoom' : '미연결') + '</span></span>' +
         (on ? '<span class="req-tcard-pickline">✓ 선택됨</span>' : '<span class="req-tcard-sub">주간 가능 시간 ' + (Number(t.total_weekly_slots) || 0) + '칸</span>') +
         '</button>';
@@ -3678,7 +3678,7 @@ body.auth-locked #appMain { display: none; }
     if (b.status === "requested") {
       actions += '<span class="bk-hint">관리자 승인 대기 중</span>';
       if (isAdmin()) {
-        actions += '<span class="bk-hint">🛠️ 관리자 탭에서 담당 선생님을 지정해 승인합니다.</span>';
+        actions += '<span class="bk-hint">🛠️ 관리자 탭에서 담당 강사를 지정해 승인합니다.</span>';
         actions += '<button type="button" class="btn danger" data-bk-reject="' + attr(b.id) + '">반려</button>';
       }
       actions += '<button type="button" class="btn danger" data-bk-cancel="' + attr(b.id) + '">요청 취소</button>';
@@ -3686,16 +3686,16 @@ body.auth-locked #appMain { display: none; }
       // [🎥 입장] 버튼은 입장 창(수업 시작 N분 전 ~ 수업 종료 시각) 안에서만 렌더한다.
       // 그 전에는 버튼 자체를 숨기고 "시작 10분 전 열림" 안내만, 종료 시각이 지나면 버튼을 숨기고 종료 안내만 보여 준다.
       if (canJoin) actions += '<button type="button" class="btn primary" data-bk-join="' + attr(b.id) + '">🎥 입장</button>';
-      // v9 — [✅ 수업종료] 는 담당 선생님 본인에게만 노출한다(학생·일반 회원에게는 절대 미노출 · DB RPC 에서도 teacher_only 로 차단).
+      // v9 — [✅ 수업종료] 는 담당 강사 본인에게만 노출한다(학생·일반 회원에게는 절대 미노출 · DB RPC 에서도 teacher_only 로 차단).
       if (isAssignedTeacher(b)) actions += '<button type="button" class="btn ok-btn" data-bk-end="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="feedbackModal">✅ 수업종료</button>';
       // [취소] 는 입장 버튼 열리기 전(시작 N분 전 이전) · 방 미개설 · 아무도 입장 전일 때만 노출
       var canCancelConfirmed = !b.zoom_meeting_id && !b.room_creator_id && !b.host_joined_at && !b.guest_joined_at && now < t.opens;
       if (canCancelConfirmed) actions += '<button type="button" class="btn danger" data-bk-cancel="' + attr(b.id) + '">취소</button>';
       if (joinHint) actions += '<span class="bk-hint">' + escapeHtml(joinHint) + '</span>';
     } else if (b.status === "done") {
-      // v9 — 종료된 수업: 코멘트를 카드에 펼치지 않고 [📋 수업결과] 버튼으로 모달에서 본다(학생·선생님 공통).
+      // v9 — 종료된 수업: 코멘트를 카드에 펼치지 않고 [📋 수업결과] 버튼으로 모달에서 본다(학생·강사 공통).
       actions += '<button type="button" class="btn ghost" data-bk-result="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="resultModal">📋 수업결과</button>';
-      // v10 — [🔄 수업초기화] 는 담당 선생님 본인 또는 관리자에게만 노출(학생 비노출 · DB RPC not_allowed 로 재차단)
+      // v10 — [🔄 수업초기화] 는 담당 강사 본인 또는 관리자에게만 노출(학생 비노출 · DB RPC not_allowed 로 재차단)
       if (isAssignedTeacher(b) || isAdmin()) actions += '<button type="button" class="btn ghost" data-bk-reset="' + attr(b.id) + '" title="관리자 승인 직후(수업 시작 전) 상태로 되돌리기">🔄 수업초기화</button>';
     }
     var times = "";
@@ -3714,7 +3714,7 @@ body.auth-locked #appMain { display: none; }
         '<div class="bk-meta">' + (selfReq
           ? '신청자: <b>' + escapeHtml(profileName(b.guest_id)) + '</b> · ' + dur + '분 수업'
           : otherLabel + ': <b>' + escapeHtml(profileName(otherId)) + '</b> · ' + dur + '분 수업') +
-          (b.teacher_id ? ' · 👨‍🏫 담당 선생님: <b>' + escapeHtml(teacherName(b.teacher_id)) + '</b>' : '') + '</div>' +
+          (b.teacher_id ? ' · 👨‍🏫 담당 강사: <b>' + escapeHtml(teacherName(b.teacher_id)) + '</b>' : '') + '</div>' +
         (b.memo && b.memo !== title ? '<div class="bk-memo">📝 ' + escapeHtml(b.memo) + '</div>' : '') +
         (b.status === "confirmed" ? '<div class="bk-window">🎥 입장 가능: ' + hmOf(t.opens) + ' ~ ' + hmOf(t.end) + ' (시작 ' + s.join_open_before_min + '분 전 ~ 수업 종료 시각 · 그 전에는 입장 버튼이 보이지 않습니다)</div>' : '') +
         times +
@@ -3731,10 +3731,10 @@ body.auth-locked #appMain { display: none; }
     renderAdminHolidays();
     renderRtStatus();
   }
-  // v8 — 강사배정: 승인 대기 수업의 [starts_at, ends_at) 시간대에 수업 가능한 선생님 판정 + 배정 모달
-  //  · 선생님 목록 = list_class_teachers() 결과(STATE.teachers: user_id, display_name, zoom_connected)
+  // v8 — 강사배정: 승인 대기 수업의 [starts_at, ends_at) 시간대에 수업 가능한 강사 판정 + 배정 모달
+  //  · 강사 목록 = list_class_teachers() 결과(STATE.teachers: user_id, display_name, zoom_connected)
   //  · 겹침 판정 = 기존 class_bookings 중 활성(confirmed · requested/pending) 이고 현재 요청 건 본인 제외,
-  //    담당 선생님(teacher_id) 또는 teacher_id 가 없으면 host_id 가 그 선생님인 수업과 [start, end) 반개구간 겹침
+  //    담당 강사(teacher_id) 또는 teacher_id 가 없으면 host_id 가 그 강사인 수업과 [start, end) 반개구간 겹침
   function findBookingById(id) {
     var list = STATE.allBookings || [];
     for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(id)) return list[i];
@@ -3869,7 +3869,7 @@ body.auth-locked #appMain { display: none; }
     });
     for (var i = 0; i < firstDow; i++) html += '<span class="cal-cell blank" aria-hidden="true"></span>';
     var mw = 0, mc = 0, md = 0;
-    // v18 — 관리자 캘린더에도 본인(신청자·담당 선생님 포함) 입장 가능 수업이 있는 날짜 칸에 [🎥 입장] 버튼 (일관 적용)
+    // v18 — 관리자 캘린더에도 본인(신청자·담당 강사 포함) 입장 가능 수업이 있는 날짜 칸에 [🎥 입장] 버튼 (일관 적용)
     var myActiveByDate = {};
     (STATE.myBookings || []).forEach(function (b) {
       if (!b || (b.status !== "requested" && b.status !== "confirmed")) return;
@@ -3967,7 +3967,7 @@ body.auth-locked #appMain { display: none; }
         var assignedId = assignedTeacherId(b);
         var assignedRec = assignedId ? teacherRecord(assignedId) : null;
         var assignedName = assignedId ? ((assignedRec && assignedRec.display_name) ? assignedRec.display_name : teacherName(assignedId)) : "";
-        // v14 — 학생이 담당 선생님을 미리 지정해 요청한 경우(teacher_id 채워짐): '학생 지정: 이름' 배지 · [승인] 즉시 확정
+        // v14 — 학생이 담당 강사를 미리 지정해 요청한 경우(teacher_id 채워짐): '학생 지정: 이름' 배지 · [승인] 즉시 확정
         var studentPickId = (b.teacher_id && b.teacher_id !== b.host_id) ? b.teacher_id : "";
         var isStudentPick = !!(studentPickId && assignedId === studentPickId);
         var assignBadge = assignedId
@@ -4032,7 +4032,7 @@ body.auth-locked #appMain { display: none; }
         if (b.status === "done") {
           // v9 — 관리자 상태판에서도 종료된 수업은 [📋 수업결과] 버튼으로 Feedback 모달을 연다.
           actions += '<button type="button" class="btn ghost" data-adm-result="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="resultModal">📋 수업결과</button>';
-          // v10 — 관리자 상태판 종료 카드에도 [🔄 수업초기화] (담당 선생님 또는 관리자)
+          // v10 — 관리자 상태판 종료 카드에도 [🔄 수업초기화] (담당 강사 또는 관리자)
           if (isAssignedTeacher(b) || isAdmin()) actions += '<button type="button" class="btn ghost" data-adm-reset="' + attr(b.id) + '" title="관리자 승인 직후(수업 시작 전) 상태로 되돌리기">🔄 수업초기화</button>';
         }
         actions += '<button type="button" class="btn danger" data-adm-delete="' + attr(b.id) + '">🗑️ 삭제</button>';
@@ -4045,7 +4045,7 @@ body.auth-locked #appMain { display: none; }
             '</div>' +
             '<div class="bk-title">📝 ' + escapeHtml(classTitleOf(b)) + '</div>' +
             '<div class="bk-meta">' + (b.host_id === b.guest_id ? '신청자: <b>' + escapeHtml(profileName(b.guest_id)) + '</b>' : '강사 <b>' + escapeHtml(profileName(b.host_id)) + '</b> · 학생 <b>' + escapeHtml(profileName(b.guest_id)) + '</b>') +
-              (b.teacher_id ? ' · 👨‍🏫 담당 선생님: <b>' + escapeHtml(teacherName(b.teacher_id)) + '</b>' : '') + '</div>' +
+              (b.teacher_id ? ' · 👨‍🏫 담당 강사: <b>' + escapeHtml(teacherName(b.teacher_id)) + '</b>' : '') + '</div>' +
             '<div class="bk-times">입장: 👨‍🏫 강사 ' + (b.host_joined_at ? fmtKst(b.host_joined_at) : "—") +
               ' · 👨‍🎓 학생 ' + (b.guest_joined_at ? fmtKst(b.guest_joined_at) : "—") +
               (b.ended_at ? ' · 종료 ' + fmtKst(b.ended_at) : "") + '</div>' +
@@ -4055,7 +4055,7 @@ body.auth-locked #appMain { display: none; }
       }).join("");
     }
   }
-  /* ================= v8 — 강사배정 모달 (v17: 가능시간 오픈 강사 필터 + ⚠️ 선생님 강제배정) ================= */
+  /* ================= v8 — 강사배정 모달 (v17: 가능시간 오픈 강사 필터 + ⚠️ 강사 강제배정) ================= */
   function openTeacherModal(bookingId) {
     var b = findBookingById(bookingId);
     if (!b) { toast("⚠️ 수업 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return; }
@@ -4128,7 +4128,7 @@ body.auth-locked #appMain { display: none; }
     var isPicked = tt.user_id === pickedId;
     var dayTxt = row.dayCount > 0 ? ("이 날 예정 수업 " + row.dayCount + "건") : "이 날 예정 수업 없음";
     return '<button type="button" class="tp-card" data-assign-teacher="' + attr(tt.user_id) + '" data-force-status="avail">' +
-        '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "선생님") + '</span>' +
+        '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "강사") + '</span>' +
           '<span class="tp-card-zoom ' + (tt.zoom_connected ? 'on' : 'off') + '">' + teacherZoomLabel(tt) + '</span>' +
           (withBadge ? '<span class="tp-badge tp-badge-ok">✅ 가능</span>' : '') +
           (isPicked ? '<span class="tp-card-picked">현재 배정</span>' : '') + '</span>' +
@@ -4145,7 +4145,7 @@ body.auth-locked #appMain { display: none; }
       var reason = stt === "self" ? "🚫 신청자 본인은 담당 강사로 배정할 수 없습니다."
         : ("⛔ 겹치는 수업: " + classTitleOf(row.overlap.booking) + " (" + hmOf(row.overlap.start) + "~" + hmOf(row.overlap.end) + ")");
       return '<button type="button" class="tp-card busy tp-force-card" data-force-blocked="' + stt + '" data-force-teacher="' + attr(tt.user_id) + '" data-force-status="' + stt + '" disabled aria-disabled="true">' +
-          '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "선생님") + '</span>' +
+          '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "강사") + '</span>' +
             '<span class="tp-card-zoom ' + (tt.zoom_connected ? 'on' : 'off') + '">' + teacherZoomLabel(tt) + '</span>' +
             '<span class="tp-badge tp-badge-' + bg.cls + '">' + bg.txt + '</span></span>' +
           '<span class="tp-card-conflict">' + escapeHtml(reason) + '</span>' +
@@ -4153,7 +4153,7 @@ body.auth-locked #appMain { display: none; }
     }
     var meta = stt === "closed" ? "⚠️ 가능시간이 열려 있지 않습니다 — 강제배정으로 지정합니다." : dayTxt;
     return '<button type="button" class="tp-card tp-force-card tp-force-pick" data-assign-teacher="' + attr(tt.user_id) + '" data-force-status="' + stt + '">' +
-        '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "선생님") + '</span>' +
+        '<span class="tp-card-top"><span class="tp-card-name">' + escapeHtml(tt.display_name || "강사") + '</span>' +
           '<span class="tp-card-zoom ' + (tt.zoom_connected ? 'on' : 'off') + '">' + teacherZoomLabel(tt) + '</span>' +
           '<span class="tp-badge tp-badge-' + bg.cls + '">' + bg.txt + '</span>' +
           (isPicked ? '<span class="tp-card-picked">현재 배정</span>' : '') + '</span>' +
@@ -4184,12 +4184,12 @@ body.auth-locked #appMain { display: none; }
     var force = !!STATE.teacherModalForce;
     var availSet = teacherModalAvailSet();
 
-    // 선생님 목록 = STATE.teachers(승인 강사) ∪ RPC 가 돌려준 강사
+    // 강사 목록 = STATE.teachers(승인 강사) ∪ RPC 가 돌려준 강사
     var teachers = (STATE.teachers || []).slice();
     if (availOk) {
       (STATE.teacherModalAvail || []).forEach(function (x) {
         if (x && x.user_id && !teachers.some(function (y) { return y.user_id === x.user_id; })) {
-          teachers.push({ user_id: x.user_id, display_name: x.display_name || "선생님", zoom_connected: !!x.zoom_connected });
+          teachers.push({ user_id: x.user_id, display_name: x.display_name || "강사", zoom_connected: !!x.zoom_connected });
         }
       });
     }
@@ -4202,8 +4202,8 @@ body.auth-locked #appMain { display: none; }
 
     if (force) {
       html += '<div class="tp-mode-bar tp-force-bar">' +
-        '<button type="button" class="btn ghost tp-back-avail" id="btnTeacherBackAvail">← 가능 선생님만 보기</button>' +
-        '<span class="tp-mode-note">⚠️ 강제배정 — 가능시간 외 선생님도 선택할 수 있습니다. (⛔ 수업 겹침 · ⛔ 신청자 본인은 선택 불가)</span>' +
+        '<button type="button" class="btn ghost tp-back-avail" id="btnTeacherBackAvail">← 가능 강사만 보기</button>' +
+        '<span class="tp-mode-note">⚠️ 강제배정 — 가능시간 외 강사도 선택할 수 있습니다. (⛔ 수업 겹침 · ⛔ 신청자 본인은 선택 불가)</span>' +
       '</div>';
     }
     if (fallback) {
@@ -4215,22 +4215,22 @@ body.auth-locked #appMain { display: none; }
       // ---------- 기본 보기: 실제 가능시간 오픈 + 겹침 없음 + 신청자 본인 아님 ----------
       if (availLoading) {
         html += '<h4 class="tp-heading ok" id="teacherAvailHeading">🟢 수업 가능</h4>' +
-          '<div class="tp-none" id="teacherAvailLoading">가능한 선생님을 확인하는 중…</div>';
+          '<div class="tp-none" id="teacherAvailLoading">가능한 강사를 확인하는 중…</div>';
       } else {
         html += '<h4 class="tp-heading ok" id="teacherAvailHeading">🟢 수업 가능 (' + availRows.length + '명)</h4>';
         if (!availRows.length) {
-          html += '<div class="tp-none tp-zero" id="teacherAvailEmpty">이 시간대에 수업 가능한 선생님이 없습니다.' +
-            '<div class="tp-zero-actions"><button type="button" class="btn primary tp-force-big" id="btnTeacherForceBig">⚠️ 선생님 강제배정</button></div>' +
-            '<div class="tp-zero-hint">구두·SNS로 섭외한 선생님이 있다면 강제배정으로 바로 지정할 수 있습니다.</div></div>';
+          html += '<div class="tp-none tp-zero" id="teacherAvailEmpty">이 시간대에 수업 가능한 강사가 없습니다.' +
+            '<div class="tp-zero-actions"><button type="button" class="btn primary tp-force-big" id="btnTeacherForceBig">⚠️ 강사 강제배정</button></div>' +
+            '<div class="tp-zero-hint">구두·SNS로 섭외한 강사가 있다면 강제배정으로 바로 지정할 수 있습니다.</div></div>';
         } else {
           html += '<div class="tp-cards">' + availRows.map(function (row) { return tpCardHtml(row, pickedId, availOk); }).join("") + '</div>';
         }
       }
-      // 가능 선생님이 1명 이상일 때도 하단에 작은 보조 버튼으로 [⚠️ 선생님 강제배정] 항상 제공
+      // 가능 강사가 1명 이상일 때도 하단에 작은 보조 버튼으로 [⚠️ 강사 강제배정] 항상 제공
       if (!availLoading && availRows.length > 0) {
         html += '<div class="tp-force-row">' +
-          '<span class="tp-force-note">구두·SNS로 섭외한 선생님이 있다면?</span>' +
-          '<button type="button" class="btn ghost tp-force-small" id="btnTeacherForce">⚠️ 선생님 강제배정</button>' +
+          '<span class="tp-force-note">구두·SNS로 섭외한 강사가 있다면?</span>' +
+          '<button type="button" class="btn ghost tp-force-small" id="btnTeacherForce">⚠️ 강사 강제배정</button>' +
         '</div>';
       }
       availEl.innerHTML = html;
@@ -4238,10 +4238,10 @@ body.auth-locked #appMain { display: none; }
       return;
     }
 
-    // ---------- 강제배정 보기: 전체 선생님 + 상태 배지 (✅ 가능 · ⚠️ 가능시간 외 · ⛔ 수업 겹침 · ⛔ 신청자 본인) ----------
-    html += '<h4 class="tp-heading force" id="teacherForceHeading">⚠️ 선생님 강제배정 — 전체 선생님 (' + rows.length + '명)</h4>';
+    // ---------- 강제배정 보기: 전체 강사 + 상태 배지 (✅ 가능 · ⚠️ 가능시간 외 · ⛔ 수업 겹침 · ⛔ 신청자 본인) ----------
+    html += '<h4 class="tp-heading force" id="teacherForceHeading">⚠️ 강사 강제배정 — 전체 강사 (' + rows.length + '명)</h4>';
     if (!rows.length) {
-      html += '<div class="tp-none" id="teacherForceEmpty">등록된 선생님이 없습니다.' +
+      html += '<div class="tp-none" id="teacherForceEmpty">등록된 강사가 없습니다.' +
         (STATE.teachersError ? '<br>(' + escapeHtml(STATE.teachersError) + ')' : '') + '</div>';
     } else {
       html += '<div class="tp-cards tp-force-cards">' + rows.map(function (row) { return tpForceCardHtml(row, pickedId); }).join("") + '</div>';
@@ -4255,7 +4255,7 @@ body.auth-locked #appMain { display: none; }
     var b = findBookingById(id);
     if (!b) return;
     var t = teacherRecord(teacherId);
-    if (!t) { toast("⚠️ 선생님 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return; }
+    if (!t) { toast("⚠️ 강사 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return; }
     if (teacherId === b.host_id) {
       renderTeacherModal();
       toast("🚫 요청자 본인은 담당 강사로 배정할 수 없습니다.");
@@ -4264,7 +4264,7 @@ body.auth-locked #appMain { display: none; }
     // 겹침 재확인 (더블부킹 방지) — 그 사이 다른 수업이 생겼으면 배정하지 않고 모달만 갱신
     if (teacherOverlapFor(teacherId, b)) {
       renderTeacherModal();
-      toast("⚠️ 그 선생님은 이 시간대에 다른 수업이 있어 배정할 수 없습니다.");
+      toast("⚠️ 그 강사는 이 시간대에 다른 수업이 있어 배정할 수 없습니다.");
       return;
     }
     // 이미 승인 완료(confirmed)된 수업은 DB RPC로 즉시 강사 변경(재배정)
@@ -4280,14 +4280,14 @@ body.auth-locked #appMain { display: none; }
         toast("⚠️ 이미 시작되었거나 입장 기록이 있는 수업은 강사를 변경할 수 없습니다.");
         return;
       }
-      if (!confirm((t.display_name || "선생님") + "님으로 담당 강사를 변경(재승인)할까요?")) return;
+      if (!confirm((t.display_name || "강사") + "님으로 담당 강사를 변경(재승인)할까요?")) return;
       apiRpc("admin_reassign_class_teacher", { p_booking_id: Number(b.id), p_teacher_id: teacherId }).then(function (r) {
         if (!r.ok) {
           toast("⚠️ " + rpcErrText(r.data, r.status));
           return;
         }
         closeTeacherModal();
-        toast("✅ 담당 강사를 " + (t.display_name || "선생님") + "님으로 변경해 재승인했습니다.");
+        toast("✅ 담당 강사를 " + (t.display_name || "강사") + "님으로 변경해 재승인했습니다.");
         reloadAll();
       });
       return;
@@ -4296,7 +4296,7 @@ body.auth-locked #appMain { display: none; }
     var forcedPick = (STATE.teacherModalAvailState === "ok" && !teacherModalAvailSet()[teacherId] && teacherId !== (b.teacher_id || ""));
     closeTeacherModal();
     renderAdminBoard();
-    toast((forcedPick ? "⚠️ " : "") + "담당 강사로 " + (t.display_name || "선생님") + "님을 " + (forcedPick ? "강제배정" : "배정") + "했습니다. [승인]을 누르면 확정됩니다.");
+    toast((forcedPick ? "⚠️ " : "") + "담당 강사로 " + (t.display_name || "강사") + "님을 " + (forcedPick ? "강제배정" : "배정") + "했습니다. [승인]을 누르면 확정됩니다.");
   }
   function renderAdminSettings() {
     var s = STATE.settings;
@@ -4996,7 +4996,7 @@ body.auth-locked #appMain { display: none; }
     }
     var cur = STATE.avail.teacherId || myUid();
     var html = list.map(function (t) {
-      return '<option value="' + attr(t.user_id) + '"' + (t.user_id === cur ? " selected" : "") + '>' + escapeHtml(t.display_name || "선생님") + '</option>';
+      return '<option value="' + attr(t.user_id) + '"' + (t.user_id === cur ? " selected" : "") + '>' + escapeHtml(t.display_name || "강사") + '</option>';
     }).join("");
     if (sel.innerHTML !== html) sel.innerHTML = html;
     if (sel.value !== cur) sel.value = cur;
@@ -5322,6 +5322,7 @@ body.auth-locked #appMain { display: none; }
 
   /* ================= 렌더 전체 · 메뉴 ================= */
   function renderAll() {
+    renderAuthArea();
     if (document.body.classList.contains("auth-locked")) return;
     updateMenuVisibility();
     renderZoomBars();
@@ -5338,12 +5339,12 @@ body.auth-locked #appMain { display: none; }
     if (adminTab) adminTab.hidden = !isAdmin();
     var monTab = $("tabMonitor");
     if (monTab) monTab.hidden = !isAdmin();
-    // v14 — ⏰ 내 가능시간 탭은 선생님 역할(class_role=teacher) 또는 관리자에게만 보인다
+    // v14 — ⏰ 내 가능시간 탭은 강사 역할(class_role=teacher) 또는 관리자에게만 보인다
     var availTab = $("tabAvail");
     if (availTab) availTab.hidden = !isTeacherLike();
   }
   function setMenu(m) {
-    // v14: 탭은 🗓️ 나의 강의실 · ⏰ 내 가능시간(선생님·관리자) · 📊 수업관리자(관리자) · 🛠️ 관리자(관리자)
+    // v14: 탭은 🗓️ 나의 강의실 · ⏰ 내 가능시간(강사·관리자) · 📊 수업관리자(관리자) · 🛠️ 관리자(관리자)
     if (m !== "admin" && m !== "mine" && m !== "monitor" && m !== "avail") m = "mine";
     if ((m === "admin" || m === "monitor") && !isAdmin()) m = "mine";
     if (m === "avail" && !isTeacherLike()) m = "mine";
@@ -5468,7 +5469,7 @@ body.auth-locked #appMain { display: none; }
       });
     });
   }
-  // v6 — 관리자: 수업 승인 + 담당 선생님 지정 (approve_class_booking_with_teacher)
+  // v6 — 관리자: 수업 승인 + 담당 강사 지정 (approve_class_booking_with_teacher)
   function doApproveBooking(id, teacherId, btn) {
     return withBusy(btn, function () {
       return apiRpc("approve_class_booking_with_teacher", { p_booking_id: Number(id), p_teacher_id: teacherId || null }).then(function (r) {
@@ -5477,7 +5478,7 @@ body.auth-locked #appMain { display: none; }
             // v6 SQL 적용 전 폴백: 기존 승인 RPC 로 승인만 한다
             return apiRpc("approve_class_booking", { p_booking_id: Number(id) }).then(function (r2) {
               if (!r2.ok) { toast("⚠️ " + rpcErrText(r2.data, r2.status)); return reloadAll(); }
-              toast("수업을 승인했습니다 — 담당 선생님 저장은 v6 SQL 적용 후 반영됩니다.");
+              toast("수업을 승인했습니다 — 담당 강사 저장은 v6 SQL 적용 후 반영됩니다.");
               return reloadAll();
             });
           }
@@ -5486,8 +5487,8 @@ body.auth-locked #appMain { display: none; }
         }
         var d = (r.data && typeof r.data === "object") ? r.data : {};
         delete STATE.adminAssignTeacher[String(id)];
-        var nm = d.teacher_name || teacherName(d.teacher_id) || "선생님";
-        toast("✅ 수업을 승인했습니다 — 👨‍🏫 담당 선생님: " + nm);
+        var nm = d.teacher_name || teacherName(d.teacher_id) || "강사";
+        toast("✅ 수업을 승인했습니다 — 👨‍🏫 담당 강사: " + nm);
         return reloadAll();
       });
     });
@@ -5512,7 +5513,7 @@ body.auth-locked #appMain { display: none; }
     });
   }
   /* ================= v10 — [🔄 수업초기화] 종료된 수업을 관리자 승인 직후(수업 시작 전 · confirmed) 상태로 복원 ================= */
-  //  담당 선생님 본인 또는 관리자만 버튼이 보이고(isAssignedTeacher(b) || isAdmin()), DB RPC reset_class_booking 이 재검증한다.
+  //  담당 강사 본인 또는 관리자만 버튼이 보이고(isAssignedTeacher(b) || isAdmin()), DB RPC reset_class_booking 이 재검증한다.
   //  confirm 확인 → reset_class_booking({ p_booking_id }) → 토스트 + reloadAll()
   function doResetBooking(id, btn) {
     var b = null;
@@ -5537,7 +5538,7 @@ body.auth-locked #appMain { display: none; }
       });
     });
   }
-  /* ================= v9 — 담당 선생님 전용 수업종료 · Feedback 모달 / 📋 수업결과 모달 ================= */
+  /* ================= v9 — 담당 강사 전용 수업종료 · Feedback 모달 / 📋 수업결과 모달 ================= */
   function findAnyBookingById(id) {
     var a = findBookingById(id);
     if (a) return a;
@@ -5551,7 +5552,7 @@ body.auth-locked #appMain { display: none; }
       '<div class="fb-modal-when"><b>' + escapeHtml(fmtDateKst(b.slot_date)) + '</b> · <b>' + hmOf(t.start) + ' ~ ' + hmOf(t.end) + '</b> KST · ' + durationOf(b) + '분</div>';
   }
   // 종료된(done) 수업 카드 [📋 수업결과] → 결과 모달(보기 모드).
-  //  v10: 담당 선생님 본인(isAssignedTeacher)에게만 [✏️ 수정] 버튼 노출 → 수정 모드(textarea + 0/2000 + [취소]/[💾 저장]) → update_class_feedback
+  //  v10: 담당 강사 본인(isAssignedTeacher)에게만 [✏️ 수정] 버튼 노출 → 수정 모드(textarea + 0/2000 + [취소]/[💾 저장]) → update_class_feedback
   function openResultModal(bookingId) {
     var b = findAnyBookingById(bookingId);
     if (!b) { toast("⚠️ 수업 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return; }
@@ -5560,7 +5561,7 @@ body.auth-locked #appMain { display: none; }
     renderResultModal();
     $("resultModal").hidden = false;
   }
-  // 보기 모드 ↔ 수정 모드 렌더 (STATE.resultEditing · 담당 선생님 여부에 따라 버튼/본문/입력폼 토글)
+  // 보기 모드 ↔ 수정 모드 렌더 (STATE.resultEditing · 담당 강사 여부에 따라 버튼/본문/입력폼 토글)
   function renderResultModal() {
     var id = STATE.resultBookingId;
     if (!id) return;
@@ -5571,12 +5572,12 @@ body.auth-locked #appMain { display: none; }
     var tid = assignedTeacherOf(b);
     var editing = !!STATE.resultEditing;
     info.innerHTML = bookingInfoHtml(b) +
-      '<div class="fb-modal-when">👨‍🏫 담당 선생님: <b>' + escapeHtml(tid ? teacherName(tid) : "—") + '</b>' +
+      '<div class="fb-modal-when">👨‍🏫 담당 강사: <b>' + escapeHtml(tid ? teacherName(tid) : "—") + '</b>' +
         (b.ended_at ? ' · 종료 ' + escapeHtml(fmtKst(b.ended_at)) : '') + '</div>';
     body.innerHTML = feedbackBodyHtml(b);
     body.hidden = editing;
     if (form) form.hidden = !editing;
-    // [✏️ 수정] 은 담당 선생님 본인에게만 (학생·일반 회원·비담당 관리자는 계속 보기 전용 — 버튼 0개)
+    // [✏️ 수정] 은 담당 강사 본인에게만 (학생·일반 회원·비담당 관리자는 계속 보기 전용 — 버튼 0개)
     var canEdit = (b.status === "done") && isAssignedTeacher(b);
     var editBtn = $("resultEditBtn"), cancelBtn = $("resultEditCancel"), saveBtn = $("resultEditSave"), closeBtn = $("resultCloseBtn");
     if (editBtn) editBtn.hidden = !(canEdit && !editing);
@@ -5673,7 +5674,7 @@ body.auth-locked #appMain { display: none; }
     c.textContent = n + "/2000";
     c.classList.toggle("over", n > 2000);
   }
-  // 담당 선생님의 [✅ 수업종료] → 📝 수업 종료 · Feedback 남기기 모달
+  // 담당 강사의 [✅ 수업종료] → 📝 수업 종료 · Feedback 남기기 모달
   function openFeedbackModal(bookingId) {
     var b = findAnyBookingById(bookingId);
     if (!b) { toast("⚠️ 수업 정보를 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요."); return; }
@@ -5681,7 +5682,7 @@ body.auth-locked #appMain { display: none; }
     if (b.status !== "confirmed") { toast("⚠️ " + ERR_MAP.invalid_status); return; }
     STATE.feedbackBookingId = String(b.id);
     $("feedbackInfo").innerHTML = bookingInfoHtml(b) +
-      '<div class="fb-modal-when">👨‍🏫 담당 선생님: <b>' + escapeHtml(teacherName(myUid())) + '</b></div>';
+      '<div class="fb-modal-when">👨‍🏫 담당 강사: <b>' + escapeHtml(teacherName(myUid())) + '</b></div>';
     $("feedbackText").value = "";
     updateFeedbackCount();
     setMsg($("feedbackMsg"), "", "");
@@ -5798,7 +5799,7 @@ body.auth-locked #appMain { display: none; }
       }
       var call;
       if (selTeacher) {
-        // v14 — 담당 선생님을 고른 경우(시간 먼저에서 선생님 선택 또는 강사 먼저 모드): request_class_session_v2
+        // v14 — 담당 강사를 고른 경우(시간 먼저에서 강사 선택 또는 강사 먼저 모드): request_class_session_v2
         call = apiRpc("request_class_session_v2", { p_date: date, p_start_time: time.slice(0, 5), p_class_title: title, p_teacher_id: selTeacher });
       } else {
         // 선택안함(관리자 배정) — 기존 v4 RPC 그대로
@@ -5876,7 +5877,7 @@ body.auth-locked #appMain { display: none; }
     var otherId = role === "host" ? b.guest_id : b.host_id;
     return '🎥 <b>' + escapeHtml(fmtDateKst(b.slot_date)) + ' ' + hmOf(t.start) + ' ~ ' + hmOf(t.end) + ' KST</b> · ' + durationOf(b) + '분' +
       '<br>' + (b.host_id === b.guest_id ? "📝 수업 신청자" : (role === "host" ? "🎤 호스트" : "🙋 게스트")) + ': <b>' + escapeHtml(profileName(otherId)) + '</b>' +
-      (b.teacher_id ? '<br>👨‍🏫 담당 선생님: <b>' + escapeHtml(teacherName(b.teacher_id)) + '</b>' : '') +
+      (b.teacher_id ? '<br>👨‍🏫 담당 강사: <b>' + escapeHtml(teacherName(b.teacher_id)) + '</b>' : '') +
       '<br>입장 가능: ' + hmOf(t.opens) + ' ~ ' + hmOf(t.end) + ' (수업 시작 ' + STATE.settings.join_open_before_min + '분 전 ~ 수업 종료 시각)';
   }
   function resetJoinModal() {
@@ -5889,7 +5890,7 @@ body.auth-locked #appMain { display: none; }
     $("joinOpenLink").textContent = "Zoom 강의실 열기";
     $("joinConnectBtn").hidden = true;
   }
-  // error === 'zoom_not_connected' (선생님·관리자 본인) → [Zoom 계정 연결하기] 1클릭 연결
+  // error === 'zoom_not_connected' (강사·관리자 본인) → [Zoom 계정 연결하기] 1클릭 연결
   function showJoinConnectModal(b, res) {
     var code = (res && res.code) || "zoom_not_connected";
     resetJoinModal();
@@ -5897,19 +5898,19 @@ body.auth-locked #appMain { display: none; }
     $("joinInfo").innerHTML = joinInfoHtml(b);
     $("joinNotice").textContent = (res && res.message) || ERR_MAP[code] || ERR_MAP.zoom_not_connected;
     $("joinNotice").hidden = false;
-    $("joinHint").textContent = "선생님 계정은 처음 1번 Google/Apple로 연결하면 됩니다.";
+    $("joinHint").textContent = "강사 계정은 처음 1번 Google/Apple로 연결하면 됩니다.";
     $("joinConnectBtn").hidden = false;
     $("joinModal").hidden = false;
   }
-  // v6 — 학생에게는 [Zoom 계정 연결하기] 버튼을 띄우지 않는다: 담당 선생님 연결/확인 요청 안내만
+  // v6 — 학생에게는 [Zoom 계정 연결하기] 버튼을 띄우지 않는다: 담당 강사 연결/확인 요청 안내만
   function showJoinTeacherZoomModal(b, res) {
     resetJoinModal();
-    $("joinModalTitle").textContent = "🎥 담당 선생님의 Zoom 연결이 필요합니다";
+    $("joinModalTitle").textContent = "🎥 담당 강사의 Zoom 연결이 필요합니다";
     $("joinInfo").innerHTML = joinInfoHtml(b);
     var msg = (res && res.message) || ERR_MAP.teacher_zoom_not_connected;
     $("joinNotice").textContent = msg;
     $("joinNotice").hidden = false;
-    $("joinHint").textContent = "선생님이 Zoom 계정을 연결하면 같은 [🎥 입장] 버튼으로 바로 들어갈 수 있습니다. 잠시 후 다시 시도해 주세요.";
+    $("joinHint").textContent = "강사가 Zoom 계정을 연결하면 같은 [🎥 입장] 버튼으로 바로 들어갈 수 있습니다. 잠시 후 다시 시도해 주세요.";
     $("joinConnectBtn").hidden = true;
     $("joinModal").hidden = false;
   }
@@ -5935,7 +5936,7 @@ body.auth-locked #appMain { display: none; }
           var st = (res && res.status) || 0;
           var isZoomConnErr = (code === "zoom_not_connected" || code === "zoom_reconnect_required" || code === "teacher_zoom_not_connected");
           if (isZoomConnErr) {
-            // v6 — 학생에게는 연결 버튼을 띄우지 않고 담당 선생님 연결 안내만
+            // v6 — 학생에게는 연결 버튼을 띄우지 않고 담당 강사 연결 안내만
             if (!isTeacherLike() || code === "teacher_zoom_not_connected") showJoinTeacherZoomModal(b, res);
             else showJoinConnectModal(b, res);
             return;
@@ -6464,7 +6465,7 @@ body.auth-locked #appMain { display: none; }
       });
     });
 
-    // v8 — 관리자: 강사배정 모달에서 선생님 카드 클릭 → 배정 (겹치는 선생님 카드는 disabled 라 클릭 자체가 안 됨)
+    // v8 — 관리자: 강사배정 모달에서 강사 카드 클릭 → 배정 (겹치는 강사 카드는 disabled 라 클릭 자체가 안 됨)
     $("teacherModal").addEventListener("click", function (e) {
       // v17 — 강제배정 보기 전환/복귀 + 카드 선택(겹침·본인 카드는 disabled 라 클릭되지 않음)
       if (e.target.closest("#btnTeacherForce") || e.target.closest("#btnTeacherForceBig")) {
@@ -6534,7 +6535,7 @@ body.auth-locked #appMain { display: none; }
         }
         // 배정 후 그 사이 다른 수업이 생겼으면 승인하지 않고 모달에서 다시 고르게 한다 (더블부킹 방지)
         if (bk && teacherOverlapFor(tid, bk)) {
-          toast("⚠️ 배정한 선생님이 이 시간대에 다른 수업이 있습니다. 다른 선생님을 배정해 주세요.");
+          toast("⚠️ 배정한 강사가 이 시간대에 다른 수업이 있습니다. 다른 강사를 배정해 주세요.");
           openTeacherModal(id);
           return;
         }
