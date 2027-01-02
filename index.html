@@ -729,12 +729,13 @@ body.auth-locked #appMain { display: none; }
   display: inline-flex; align-items: center; padding: 0 5px; border-radius: 999px;
   background: var(--live-bg); color: var(--live-fg); font-size: 9px; font-weight: 800; line-height: 1.5; white-space: nowrap;
 }
-/* v18 — 캘린더 날짜 칸 안 [🎥 입장] 버튼 (PC: 🎥 입장 · 모바일 ≤640px: 🎥) */
+/* v18 — 캘린더 날짜 칸 안 [🎥 입장] 버튼 (수업명/배지 숨기고 크게 표시: PC 🎥 입장 · 모바일 ≤640px 입장) */
 .cal-join-btn {
-  appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; justify-content: center;
-  max-width: 100%; min-width: 0; margin: 1px 0 0; padding: 1px 6px; border: 0; border-radius: 999px;
-  background: #3F6E48; color: #fff; font: inherit; font-size: 9px; font-weight: 800; line-height: 1.55;
-  letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 3px rgb(47 107 60 / .28);
+  appearance: none; -webkit-appearance: none; display: flex; align-items: center; justify-content: center;
+  flex: 1 1 auto; width: calc(100% - 2px); max-width: 100%; min-width: 0; min-height: 28px;
+  margin: 3px 0 0; padding: 5px 6px; border: 0; border-radius: 10px;
+  background: #3F6E48; color: #fff; font: inherit; font-size: 13px; font-weight: 900; line-height: 1.1;
+  letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 6px rgb(47 107 60 / .32);
 }
 .cal-join-btn:hover { background: #33603D; }
 .cal-join-btn:active { transform: translateY(1px); }
@@ -743,7 +744,7 @@ body.auth-locked #appMain { display: none; }
 .cal-cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
 .cal-cell.join-open { border-color: #7FB082; box-shadow: inset 0 0 0 1px rgb(127 176 130 / .45); }
 @media (max-width: 640px) {
-  .cal-join-btn { padding: 0 3px; font-size: 10px; line-height: 1.45; }
+  .cal-join-btn { min-height: 26px; padding: 4px 2px; border-radius: 8px; font-size: 11px; font-weight: 900; line-height: 1.1; }
   .cal-join-btn .cjb-full { display: none; }
   .cal-join-btn .cjb-mini { display: inline; }
 }
@@ -3547,7 +3548,7 @@ body.auth-locked #appMain { display: none; }
       ' aria-label="' + attr("수업 입장 — " + title + " " + hmOf(t.start) + "~" + hmOf(t.end)) + '"' +
       ' title="' + attr(tip) + '">' +
       '<span class="cjb-full" aria-hidden="true">🎥 입장</span>' +
-      '<span class="cjb-mini" aria-hidden="true">🎥</span>' +
+      '<span class="cjb-mini" aria-hidden="true">입장</span>' +
     '</button>';
   }
   function ensureCalState() {
@@ -3595,8 +3596,8 @@ body.auth-locked #appMain { display: none; }
       html += '<div class="' + cls + '" data-cal-date="' + ds + '" role="button" tabindex="0"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.calSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
         (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
-        (!hol && dayList.length ? '<span class="cal-badge" aria-hidden="true">' + dayList.length + '</span>' : '') +
-        (firstTitle ? '<span class="cal-class">' + escapeHtml(firstTitle) + '</span>' : '') +
+        (!joinPick && !hol && dayList.length ? '<span class="cal-badge" aria-hidden="true">' + dayList.length + '</span>' : '') +
+        (!joinPick && firstTitle ? '<span class="cal-class">' + escapeHtml(firstTitle) + '</span>' : '') +
         (joinPick ? calJoinBtnHtml(joinPick, joinCnt) : '') +
       '</div>';
     }
@@ -3892,7 +3893,7 @@ body.auth-locked #appMain { display: none; }
       html += '<div class="' + cls + '" data-adm-cal-date="' + ds + '" role="button" tabindex="0"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.adminCalSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
         (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
-        (cntHtml ? '<span class="adm-cal-counts" aria-hidden="true">' + cntHtml + '</span>' : '') +
+        (!jPick && cntHtml ? '<span class="adm-cal-counts" aria-hidden="true">' + cntHtml + '</span>' : '') +
         (jPick ? calJoinBtnHtml(jPick, jCnt) : '') +
       '</div>';
     }
