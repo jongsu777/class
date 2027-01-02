@@ -1329,27 +1329,13 @@ body.auth-locked #appMain { display: none; }
 .tab-ico { width: 22px; height: 22px; border-radius: 6px; flex: none; box-shadow: 0 0 0 1px rgb(255 255 255 / .7), 0 1px 3px rgb(120 90 60 / .18); }
 @media (max-width: 560px) { .tab-ico { width: 20px; height: 20px; border-radius: 5px; } }
 
-/* 캘린더 상단 장식 띠 (데스크톱 112px · 모바일 74px) */
-#mineCalendar::before, #adminCalendar::before {
-  content: ""; display: block; height: 112px; margin: -2px 0 2px;
-  background: url("assets/calendar-header.webp") center / contain no-repeat;
-}
-@media (max-width: 560px) { #mineCalendar::before, #adminCalendar::before { height: 74px; } }
-
-/* 워터마크 (캘린더·수업 목록 패널 — 캘린더 셀은 반투명 종이 배경으로 은은하게 비침) */
+/* 캘린더 상단 장식 띠·워터마크 제거 (2027-01-02 요청: 스크롤 단축 및 깔끔한 화면) */
 #mineCalendar, #adminCalendar, #mineList, #admBoardList { position: relative; }
-#mineCalendar::after, #adminCalendar::after, #mineList::after, #admBoardList::after {
-  content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
-  background: url("assets/calendar-watermark.webp") center / 220px repeat; opacity: .10;
-}
-#mineCalendar > *, #adminCalendar > *, #mineList > *, #admBoardList > * { position: relative; z-index: 1; }
 
 @media (prefers-color-scheme: light) {
-  /* 상단 헤더 — nav-banner.webp cover + 크림 오버레이 */
+  /* 상단 헤더 — 깔끔한 크림 배경 (배너 이미지 제거) */
   .site-header {
     background-color: #FBF4E8;
-    background-image: linear-gradient(90deg, rgb(253 248 239 / .52) 0%, rgb(253 248 239 / .16) 18%, rgb(253 248 239 / .16) 82%, rgb(253 248 239 / .52) 100%), url("assets/nav-banner.webp");
-    background-size: cover; background-position: center 42%; background-repeat: no-repeat;
     border-bottom: 1px solid #ECDCC8; box-shadow: 0 2px 14px rgb(140 100 60 / .10);
   }
   .brand { color: #46382C; }
@@ -1394,12 +1380,6 @@ body.auth-locked #appMain { display: none; }
 }
 @media (max-width: 639px) { .panel { border-radius: 18px; } }
 @media (max-width: 560px) { .main-menu { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; } }
-@media (max-width: 560px) and (prefers-color-scheme: light) {
-  .site-header {
-    background-image: linear-gradient(90deg, rgb(253 248 239 / .46) 0%, rgb(253 248 239 / .24) 45%, rgb(253 248 239 / .62) 100%), url("assets/nav-banner.webp");
-    background-position: left 44%;
-  }
-}
 @media (prefers-color-scheme: dark) {
   #mineCalendar::after, #adminCalendar::after, #mineList::after, #admBoardList::after { opacity: .07; }
   #mineCalendar::before, #adminCalendar::before { opacity: .85; }
@@ -1435,7 +1415,7 @@ body.auth-locked #appMain { display: none; }
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🗓️ 나의 강의실</b></nav>
       <h2 class="ph-title">🗓️ 나의 강의실</h2>
-      <p class="ph-sub">승인 대기·승인된 내 수업을 <b>월간 캘린더</b>에서 한눈에 봅니다. 오늘 날짜를 기본으로 보여 주고, 다른 날짜를 누르면 그 날의 수업이 나타납니다. 날짜를 고른 뒤 <b>[+ 수업요청]</b>을 누르면 그 날짜가 자동으로 채워진 수업요청 창이 열립니다. 승인된 수업은 <b>수업 시작 10분 전 ~ 수업 종료 시각</b> 사이에만 <b>[🎥 입장]</b> 버튼이 열리고, 그 전에는 <b>시작 10분 전 열림</b> 안내만 보입니다. 방은 <b>담당 선생님의 Zoom 계정</b>으로 열리며(학생이 먼저 입장해도 선생님 계정으로 개설), 학생은 Zoom 연결 없이 <b>[🎥 입장]</b>만 누르면 같은 방으로 합류합니다.</p>
+      <p class="ph-sub">수업요청 해주시면 원하시는 시간에 원하시는 강사님과 수업을 진행하십니다.<br>수업시간 10분전부터 입장 버튼으로 입장가능하십니다.<br>모든수업은 Zoom 수업으로 진행됩니다.</p>
     </section>
 
     <section class="panel" aria-label="수업 캘린더">
@@ -2228,9 +2208,9 @@ body.auth-locked #appMain { display: none; }
     });
   }
   function attr(s) { return escapeHtml(s); }
-  // B안 빈 상태 일러스트 (따뜻한 책상 일러스트 · 모든 빈 상태에 공통 사용)
+  // 빈 상태 일러스트 제거 (2027-01-02 요청: 로그인 페이지 외 이미지 삭제)
   function emptyIllHtml() {
-    return '<img class="empty-ill" src="assets/empty-classes.webp" alt="" width="600" height="456" decoding="async">';
+    return "";
   }
   var toastTimer = null;
   function toast(msg) {
@@ -4706,10 +4686,12 @@ body.auth-locked #appMain { display: none; }
       var el = $(id);
       if (!el) return;
       if (!teacherLike) {
-        // v6 — 학생에게는 Zoom 미연결 경고·연결 버튼을 보여 주지 않는다(차분한 1줄 안내)
-        el.innerHTML = '<span class="zoom-note">🙋 학생 계정은 Zoom 가입·연결 없이 [🎥 입장]만 누르시면 됩니다.</span>';
+        // 2027-01-02 — 학생용 중복 안내문 숨김 (나의 강의실 3줄 안내만 표시)
+        el.hidden = true;
+        el.innerHTML = "";
         return;
       }
+      el.hidden = false;
       if (z.connected) {
         el.innerHTML = '<span class="zoom-pill on">✅ Zoom 연결됨</span>' +
           (z.zoom_email ? '<span class="zoom-email" title="' + attr(z.zoom_email) + '">' + escapeHtml(zoomEmailShort(z.zoom_email)) + '</span>' : '') +
