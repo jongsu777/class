@@ -1359,14 +1359,14 @@ body.auth-locked #appMain { display: none; }
 .ph-flow-step.is-wait { border-color: #D97706; background: #D97706; color: #fff; }
 .ph-flow-step.is-join, .btn.join-btn { border-color: #2563EB; background: #2563EB; color: #fff; }
 .btn.join-btn:hover { background: #1D4ED8; border-color: #1D4ED8; }
-.ph-flow-step.is-result, .btn.result-btn { border-color: #16A34A; background: #16A34A; color: #fff; }
-.btn.result-btn:hover { background: #15803D; border-color: #15803D; }
+.ph-flow-step.is-result, .btn.result-btn { border-color: #3F6E48; background: #3F6E48; color: #fff; }
+.btn.result-btn:hover { background: #33603D; border-color: #33603D; }
 @media (prefers-color-scheme: dark) {
   .ph-flow-step.is-wait { border-color: #FBBF24; background: #FBBF24; color: #241902; }
   .ph-flow-step.is-join, .btn.join-btn { border-color: #60A5FA; background: #60A5FA; color: #0B1B33; }
   .btn.join-btn:hover { background: #93C5FD; border-color: #93C5FD; }
-  .ph-flow-step.is-result, .btn.result-btn { border-color: #4ADE80; background: #4ADE80; color: #0B2615; }
-  .btn.result-btn:hover { background: #86EFAC; border-color: #86EFAC; }
+  .ph-flow-step.is-result, .btn.result-btn { border-color: #86EFAC; background: #86EFAC; color: #102018; }
+  .btn.result-btn:hover { background: #A7F3C0; border-color: #A7F3C0; }
 }
 .ph-flow-arrow { display: inline-flex; align-items: center; color: var(--quiet); flex: 0 0 auto; }
 @media (max-width: 480px) {
@@ -3939,7 +3939,8 @@ body.auth-locked #appMain { display: none; }
       var hol = holidayOf(ds);
       var jPick = joinPickOf(myActiveByDate[ds] || []);
       var jCnt = jPick ? joinWinCount(myActiveByDate[ds] || []) : 0;
-      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.adminCalSelected ? " selected" : "") + (total ? " has-bk" : "") + (hol ? " holiday" : "") + (jPick ? " join-open" : "");
+      var wPick = !jPick ? soonWaitPickOf(myActiveByDate[ds] || []) : null;
+      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.adminCalSelected ? " selected" : "") + (total ? " has-bk" : "") + (hol ? " holiday" : "") + (jPick ? " join-open" : (wPick ? " soon-wait" : ""));
       var cntHtml = "";
       var ariaParts = [];
       if (hol) ariaParts.push("휴일 — " + holidayTitleOf(hol));
@@ -3948,14 +3949,15 @@ body.auth-locked #appMain { display: none; }
         cntHtml += '<span class="adm-cnt ' + bk.cls + '">' + bk.label + ' ' + c[bk.key] + '</span>';
         ariaParts.push(bk.label + " " + c[bk.key] + "건");
       });
-      if (jPick) ariaParts.push("지금 입장 가능" + (jCnt > 1 ? " " + jCnt + "건" : ""));
+      if (jPick) ariaParts.push("지금 수업입장 가능" + (jCnt > 1 ? " " + jCnt + "건" : ""));
+      else if (wPick) ariaParts.push("수업대기");
       var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (ariaParts.length ? ", " + ariaParts.join(", ") : ", 수업 없음");
       // v18 — 칸 전체는 div[role=button] (안쪽 [🎥 수업입장] 버튼과 중첩 button 불가)
       html += '<div class="' + cls + '" data-adm-cal-date="' + ds + '" role="button" tabindex="0"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.adminCalSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
         (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
-        (!jPick && cntHtml ? '<span class="adm-cal-counts" aria-hidden="true">' + cntHtml + '</span>' : '') +
-        (jPick ? calJoinBtnHtml(jPick, jCnt) : '') +
+        (!jPick && !wPick && cntHtml ? '<span class="adm-cal-counts" aria-hidden="true">' + cntHtml + '</span>' : '') +
+        (jPick ? calJoinBtnHtml(jPick, jCnt) : (wPick ? calWaitFillHtml(wPick) : '')) +
       '</div>';
     }
     html += '</div>';
@@ -4087,7 +4089,7 @@ body.auth-locked #appMain { display: none; }
         }
         if (b.status === "done") {
           // v9 — 관리자 상태판에서도 종료된 수업은 [📋 수업결과] 버튼으로 Feedback 모달을 연다.
-          actions += '<button type="button" class="btn ghost" data-adm-result="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="resultModal">📋 수업결과</button>';
+          actions += '<button type="button" class="btn result-btn" data-adm-result="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="resultModal">📋 수업결과</button>';
           // v10 — 관리자 상태판 종료 카드에도 [🔄 수업초기화] (담당 강사 또는 관리자)
           if (isAssignedTeacher(b) || isAdmin()) actions += '<button type="button" class="btn ghost" data-adm-reset="' + attr(b.id) + '" title="관리자 승인 직후(수업 시작 전) 상태로 되돌리기">🔄 수업초기화</button>';
         }
