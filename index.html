@@ -729,22 +729,23 @@ body.auth-locked #appMain { display: none; }
   display: inline-flex; align-items: center; padding: 0 5px; border-radius: 999px;
   background: var(--live-bg); color: var(--live-fg); font-size: 9px; font-weight: 800; line-height: 1.5; white-space: nowrap;
 }
-/* v18 — 캘린더 날짜 칸 안 [🎥 입장] 버튼 (칸 크기 늘리지 않고 내부에 깔끔하게 꽉 차게 표시) */
+/* v18 — 캘린더 날짜 칸 안 [🎥 입장] 버튼 (입장 가능 시 날짜 숫자까지 덮어 박스 100% 버튼화 · 칸 크기 변화 0) */
+.cal-cell.join-open { position: relative; overflow: hidden; border-color: #7FB082; box-shadow: inset 0 0 0 1px rgb(127 176 130 / .45); }
 .cal-join-btn {
-  appearance: none; -webkit-appearance: none; display: flex; align-items: center; justify-content: center;
-  flex: 1 1 0; width: 100%; max-width: 100%; min-width: 0; min-height: 0;
-  margin: 2px 0 0; padding: 2px 4px; border: 0; border-radius: 7px;
-  background: #3F6E48; color: #fff; font: inherit; font-size: 12px; font-weight: 900; line-height: 1;
-  letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 4px rgb(47 107 60 / .30);
+  appearance: none; -webkit-appearance: none; position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; max-width: 100%; min-width: 0; min-height: 0;
+  margin: 0; padding: 2px; border: 0; border-radius: inherit;
+  background: #3F6E48; color: #fff; font: inherit; font-size: 13px; font-weight: 900; line-height: 1;
+  letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; box-shadow: none;
 }
 .cal-join-btn:hover { background: #33603D; }
-.cal-join-btn:active { transform: translateY(1px); }
-.cal-join-btn:focus-visible { outline: 2px solid #A8553D; outline-offset: 1px; }
+.cal-join-btn:active { filter: brightness(0.95); }
+.cal-join-btn:focus-visible { outline: 2px solid #A8553D; outline-offset: -2px; }
 .cal-join-btn .cjb-mini { display: none; }
 .cal-cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
-.cal-cell.join-open { border-color: #7FB082; box-shadow: inset 0 0 0 1px rgb(127 176 130 / .45); }
 @media (max-width: 640px) {
-  .cal-join-btn { padding: 2px 2px; border-radius: 6px; font-size: 10.5px; font-weight: 900; line-height: 1; }
+  .cal-join-btn { padding: 0 2px; font-size: 11.5px; font-weight: 900; line-height: 1; }
   .cal-join-btn .cjb-full { display: none; }
   .cal-join-btn .cjb-mini { display: inline; }
 }
