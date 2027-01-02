@@ -1329,6 +1329,20 @@ body.auth-locked #appMain { display: none; }
 .tab-ico { width: 22px; height: 22px; border-radius: 6px; flex: none; box-shadow: 0 0 0 1px rgb(255 255 255 / .7), 0 1px 3px rgb(120 90 60 / .18); }
 @media (max-width: 560px) { .tab-ico { width: 20px; height: 20px; border-radius: 5px; } }
 
+/* 2027-01-02 — 나의 강의실 3단계 진행 안내 배지 (+ 수업요청 → 🎥 수업입장 → 📋 수업결과) */
+.ph-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.ph-flow-step {
+  display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--card); color: var(--text);
+  font-size: 12.5px; font-weight: 800; line-height: 1.2; white-space: nowrap;
+}
+.ph-flow-step.is-join { border-color: #7FB082; background: var(--live-bg); color: var(--live-fg); }
+.ph-flow-arrow { display: inline-flex; align-items: center; color: var(--quiet); flex: 0 0 auto; }
+@media (max-width: 420px) {
+  .ph-flow { gap: 4px; }
+  .ph-flow-step { padding: 4px 8px; font-size: 11.5px; }
+  .ph-flow-arrow svg { width: 13px; height: 13px; }
+}
 /* 캘린더 상단 장식 띠·워터마크 제거 (2027-01-02 요청: 스크롤 단축 및 깔끔한 화면) */
 #mineCalendar, #adminCalendar, #mineList, #admBoardList { position: relative; }
 
@@ -1415,7 +1429,14 @@ body.auth-locked #appMain { display: none; }
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🗓️ 나의 강의실</b></nav>
       <h2 class="ph-title">🗓️ 나의 강의실</h2>
-      <p class="ph-sub">수업요청 해주시면 원하시는 시간에 원하시는 강사님과 수업을 진행하십니다.<br>수업시간 10분전부터 입장 버튼으로 입장가능하십니다.<br>모든수업은 Zoom 수업으로 진행됩니다.</p>
+      <p class="ph-sub">수업은 다음과 같이 진행됩니다.</p>
+      <div class="ph-flow" aria-label="수업 진행 순서">
+        <span class="ph-flow-step"><b>+</b> 수업요청</span>
+        <span class="ph-flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="ph-flow-step is-join">🎥 수업입장</span>
+        <span class="ph-flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="ph-flow-step">📋 수업결과</span>
+      </div>
     </section>
 
     <section class="panel" aria-label="수업 캘린더">
