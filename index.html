@@ -745,7 +745,7 @@ body.auth-locked #appMain { display: none; }
 .cal-join-btn .cjb-mini { display: none; }
 .cal-cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
 @media (max-width: 640px) {
-  .cal-join-btn { padding: 0 1px; font-size: 10px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+  .cal-join-btn { padding: 0 1px; font-size: 9px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
   .cal-join-btn .cjb-full { display: none; }
   .cal-join-btn .cjb-mini { display: inline; }
 }
@@ -766,7 +766,7 @@ body.auth-locked #appMain { display: none; }
 }
 .cal-wait-fill .cwb-mini { display: none; }
 @media (max-width: 640px) {
-  .cal-wait-fill { font-size: 10px; letter-spacing: -0.03em; }
+  .cal-wait-fill { font-size: 9px; letter-spacing: -0.04em; }
   .cal-wait-fill .cwb-full { display: none; }
   .cal-wait-fill .cwb-mini { display: inline; }
 }
@@ -1638,7 +1638,7 @@ body.auth-locked #appMain { display: none; }
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🛠️ 관리자</b></nav>
       <h2 class="ph-title">🛠️ 관리자 — 수업 승인 · 실시간 상태판 · 설정</h2>
-      <p class="ph-sub"><b>수업 요청</b>은 <b>담당 강사</b>를 고른 뒤 승인하며(방은 항상 강사 Zoom 계정으로 개설), 수업 상태(<b>⬜ 매칭 · 🟡 수업대기 · 🟢 수업 중 · 🔴 노쇼 의심 · ✅ 종료</b>)를 실시간으로 지켜봅니다. <b>자동 승인</b> 스위치를 켜면 수업 요청이 즉시 확정됩니다.</p>
+      <p class="ph-sub"><b>수업 요청</b>은 <b>담당 강사</b>를 고른 뒤 승인하며(방은 항상 강사 Zoom 계정으로 개설), 수업 상태(<b>⬜ 매칭 · ⏳ 수업대기 · 🟢 수업 중 · 🔴 노쇼 의심 · ✅ 종료</b>)를 실시간으로 지켜봅니다. <b>자동 승인</b> 스위치를 켜면 수업 요청이 즉시 확정됩니다.</p>
     </section>
 
     <div class="notice n-info dev-link-bar" id="devMemberLinkBar">👤 회원 승인 · 보드 권한 · 강사/학생 역할 변경은 <a href="https://dev.jskim.kr/" target="_blank" rel="noopener">dev.jskim.kr ↗</a> 에서 통합 관리합니다.</div>
@@ -3581,7 +3581,7 @@ body.auth-locked #appMain { display: none; }
     var tip = "⏳ 곧 시작 — " + classTitleOf(b) + " (" + hmOf(t.start) + "~" + hmOf(t.end) + ")";
     return '<span class="cal-wait-fill" title="' + attr(tip) + '" aria-hidden="true">' +
       '<span class="cwb-full">⏳ 수업대기</span>' +
-      '<span class="cwb-mini">수업대기</span>' +
+      '<span class="cwb-mini">⏳ 수업대기</span>' +
     '</span>';
   }
   function calJoinBtnHtml(b, count) {
@@ -3594,7 +3594,7 @@ body.auth-locked #appMain { display: none; }
       ' aria-label="' + attr("수업 입장 — " + title + " " + hmOf(t.start) + "~" + hmOf(t.end)) + '"' +
       ' title="' + attr(tip) + '">' +
       '<span class="cjb-full" aria-hidden="true">🎥 수업입장</span>' +
-      '<span class="cjb-mini" aria-hidden="true">수업입장</span>' +
+      '<span class="cjb-mini" aria-hidden="true">🎥 수업입장</span>' +
     '</button>';
   }
   function ensureCalState() {
@@ -3991,7 +3991,7 @@ body.auth-locked #appMain { display: none; }
     });
     chips.innerHTML =
       '<span class="stage-chip c-booked">⬜ 매칭 <b>' + counts.booked + '</b></span>' +
-      '<span class="stage-chip c-wait">🟡 수업대기 <b>' + counts.wait + '</b></span>' +
+      '<span class="stage-chip c-wait">⏳ 수업대기 <b>' + counts.wait + '</b></span>' +
       '<span class="stage-chip c-live">🟢 수업 중 <b>' + counts.live + '</b></span>' +
       '<span class="stage-chip c-noshow">🔴 노쇼 의심 <b>' + counts.noshow + '</b></span>' +
       '<span class="stage-chip c-done">✅ 종료 <b>' + counts.done + '</b></span>' +
