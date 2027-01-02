@@ -3597,7 +3597,6 @@ body.auth-locked #appMain { display: none; }
         '<span class="cal-num">' + d + '</span>' +
         (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
         (!joinPick && !hol && dayList.length ? '<span class="cal-badge" aria-hidden="true">' + dayList.length + '</span>' : '') +
-        (!joinPick && firstTitle ? '<span class="cal-class">' + escapeHtml(firstTitle) + '</span>' : '') +
         (joinPick ? calJoinBtnHtml(joinPick, joinCnt) : '') +
       '</div>';
     }
