@@ -1358,9 +1358,14 @@ body.auth-locked #appMain { display: none; }
 .ph-flow-step.is-req { border-color: var(--blue); background: var(--blue); color: #fff; }
 .ph-flow-step.is-wait { border-color: #D97706; background: #D97706; color: #fff; }
 .ph-flow-step.is-join { border-color: #3F6E48; background: #3F6E48; color: #fff; }
+.ph-flow-step.is-result { border-color: #3B6D80; background: #3B6D80; color: #fff; }
+.btn.result-btn { border-color: #3B6D80; background: #3B6D80; color: #fff; }
+.btn.result-btn:hover { background: #2F5A6B; border-color: #2F5A6B; }
 @media (prefers-color-scheme: dark) {
   .ph-flow-step.is-wait { border-color: #FBBF24; background: #FBBF24; color: #241902; }
   .ph-flow-step.is-join { border-color: #86EFAC; background: #86EFAC; color: #102018; }
+  .ph-flow-step.is-result, .btn.result-btn { border-color: #7DD3FC; background: #7DD3FC; color: #0E1F2A; }
+  .btn.result-btn:hover { background: #9CE0FD; border-color: #9CE0FD; }
 }
 .ph-flow-arrow { display: inline-flex; align-items: center; color: var(--quiet); flex: 0 0 auto; }
 @media (max-width: 480px) {
@@ -1462,7 +1467,7 @@ body.auth-locked #appMain { display: none; }
         <span class="ph-flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="ph-flow-step is-join">🎥 수업입장</span>
         <span class="ph-flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span class="ph-flow-step">📋 수업결과</span>
+        <span class="ph-flow-step is-result">📋 수업결과</span>
       </div>
     </section>
 
@@ -3744,7 +3749,7 @@ body.auth-locked #appMain { display: none; }
       if (joinHint) actions += '<span class="bk-hint">' + escapeHtml(joinHint) + '</span>';
     } else if (b.status === "done") {
       // v9 — 종료된 수업: 코멘트를 카드에 펼치지 않고 [📋 수업결과] 버튼으로 모달에서 본다(학생·강사 공통).
-      actions += '<button type="button" class="btn ghost" data-bk-result="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="resultModal">📋 수업결과</button>';
+      actions += '<button type="button" class="btn result-btn" data-bk-result="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="resultModal">📋 수업결과</button>';
       // v10 — [🔄 수업초기화] 는 담당 강사 본인 또는 관리자에게만 노출(학생 비노출 · DB RPC not_allowed 로 재차단)
       if (isAssignedTeacher(b) || isAdmin()) actions += '<button type="button" class="btn ghost" data-bk-reset="' + attr(b.id) + '" title="관리자 승인 직후(수업 시작 전) 상태로 되돌리기">🔄 수업초기화</button>';
     }
