@@ -793,9 +793,16 @@ body.auth-locked #appMain { display: none; }
   font-size: 8.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.01em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;
 }
-.adm-cnt.c-wait { background: var(--wait-bg); color: var(--wait-fg); }
-.adm-cnt.c-conf { background: var(--info-bg); color: var(--info-fg); }
-.adm-cnt.c-done { background: var(--ok-bg); color: var(--ok-fg); }
+.adm-cnt.c-live { background: #DBEAFE; color: #1D4ED8; }
+.adm-cnt.c-wait { background: #FEF3C7; color: #B45309; }
+.adm-cnt.c-unended { background: #FEE2E2; color: #9A3412; }
+.adm-cnt.c-done { background: #DCFCE7; color: #2D5A36; }
+@media (prefers-color-scheme: dark) {
+  .adm-cnt.c-live { background: rgb(59 130 246 / .25); color: #93C5FD; }
+  .adm-cnt.c-wait { background: rgb(251 191 36 / .22); color: #FDE68A; }
+  .adm-cnt.c-unended { background: rgb(234 88 12 / .25); color: #FDBA74; }
+  .adm-cnt.c-done { background: rgb(134 239 172 / .2); color: #86EFAC; }
+}
 @media (min-width: 640px) {
   .adm-cal .cal-cell { min-height: 74px; }
   .adm-cnt { font-size: 10px; padding: 0 6px; }
@@ -1356,13 +1363,14 @@ body.auth-locked #appMain { display: none; }
   font-size: 12.5px; font-weight: 800; line-height: 1.2; white-space: nowrap;
 }
 .ph-flow-step.is-req { border-color: var(--blue); background: var(--blue); color: #fff; }
-.ph-flow-step.is-wait { border-color: #D97706; background: #D97706; color: #fff; }
+.ph-flow-step.is-wait, .btn.wait-btn { border-color: #D97706; background: #D97706; color: #fff; }
+.btn.wait-btn { cursor: default; opacity: 1; }
 .ph-flow-step.is-join, .btn.join-btn { border-color: #2563EB; background: #2563EB; color: #fff; }
 .btn.join-btn:hover { background: #1D4ED8; border-color: #1D4ED8; }
 .ph-flow-step.is-result, .btn.result-btn { border-color: #3F6E48; background: #3F6E48; color: #fff; }
 .btn.result-btn:hover { background: #33603D; border-color: #33603D; }
 @media (prefers-color-scheme: dark) {
-  .ph-flow-step.is-wait { border-color: #FBBF24; background: #FBBF24; color: #241902; }
+  .ph-flow-step.is-wait, .btn.wait-btn { border-color: #FBBF24; background: #FBBF24; color: #241902; }
   .ph-flow-step.is-join, .btn.join-btn { border-color: #60A5FA; background: #60A5FA; color: #0B1B33; }
   .btn.join-btn:hover { background: #93C5FD; border-color: #93C5FD; }
   .ph-flow-step.is-result, .btn.result-btn { border-color: #86EFAC; background: #86EFAC; color: #102018; }
@@ -3739,9 +3747,9 @@ body.auth-locked #appMain { display: none; }
       // 그 전에는 버튼 자체를 숨기고 "시작 10분 전 열림" 안내만, 종료 시각이 지나면 버튼을 숨기고 종료 안내만 보여 준다.
       if (canJoin) actions += '<button type="button" class="btn join-btn" data-bk-join="' + attr(b.id) + '">🎥 수업입장</button>';
       // v9 — [✅ 수업종료] 는 담당 강사 본인에게만 노출한다(학생·일반 회원에게는 절대 미노출 · DB RPC 에서도 teacher_only 로 차단).
-      // 2027-01-02 — 아직 도래하지 않은 수업(입장 창 열리기 전: now < t.opens)은 [⏳ 수업대기] 로 표시한다.
+      // 2027-01-02 — 아직 도래하지 않은 수업(입장 창 열리기 전: now < t.opens)은 캘린더와 동일한 앰버 [⏳ 수업대기] 로 표시한다.
       if (isAssignedTeacher(b)) {
-        if (now < t.opens) actions += '<span class="btn ghost" aria-disabled="true" style="cursor:default;opacity:.75;">⏳ 수업대기</span>';
+        if (now < t.opens) actions += '<span class="btn wait-btn" aria-disabled="true">⏳ 수업대기</span>';
         else actions += '<button type="button" class="btn ok-btn" data-bk-end="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="feedbackModal">✅ 수업종료</button>';
       }
       // [취소] 는 입장 버튼 열리기 전(시작 N분 전 이전) · 방 미개설 · 아무도 입장 전일 때만 노출
@@ -3876,12 +3884,17 @@ body.auth-locked #appMain { display: none; }
     if (!STATE.adminCalSelected || !/^\d{4}-\d{2}-\d{2}$/.test(STATE.adminCalSelected)) STATE.adminCalSelected = today;
     if (!STATE.adminCalMonth || !/^\d{4}-\d{2}$/.test(STATE.adminCalMonth)) STATE.adminCalMonth = calMonthOf(STATE.adminCalSelected);
   }
-  // 날짜 칸 카운트 분류: 대기=requested · 확정=confirmed(수업 전) · 종료=done 또는 종료(자동 표시) · 취소·반려는 카운트하지 않음
+  // 2027-01-02 — 관리자 운영 캘린더 4분류 (승인 대기·취소·반려 제외 · now 기준)
+  //   live=confirmed(진행 중) · wait=confirmed(시작 전 대기) · unended=confirmed(시간 경과 미종료) · done=종료
   function adminCalBucketOf(b) {
     if (!b) return null;
-    if (b.status === "requested") return "wait";
     if (b.status === "done") return "done";
-    if (b.status === "confirmed") return stageOf(b).key === "done" ? "done" : "conf";
+    if (b.status === "confirmed") {
+      var now = Date.now(), t = bookingTimes(b);
+      if (now < t.opens) return "wait";
+      if (now <= t.end) return "live";
+      return "unended";
+    }
     return null;
   }
   function adminCalCountsByDate() {
@@ -3891,14 +3904,15 @@ body.auth-locked #appMain { display: none; }
       if (!k) return;
       var ds = String(b.slot_date || "").slice(0, 10);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return;
-      var o = byDate[ds] || (byDate[ds] = { wait: 0, conf: 0, done: 0 });
+      var o = byDate[ds] || (byDate[ds] = { live: 0, wait: 0, unended: 0, done: 0 });
       o[k]++;
     });
     return byDate;
   }
   var ADM_CAL_BUCKETS = [
+    { key: "live", cls: "c-live", label: "진행" },
     { key: "wait", cls: "c-wait", label: "대기" },
-    { key: "conf", cls: "c-conf", label: "확정" },
+    { key: "unended", cls: "c-unended", label: "미종료" },
     { key: "done", cls: "c-done", label: "종료" }
   ];
   function renderAdminCalendar(byDate) {
@@ -3924,23 +3938,14 @@ body.auth-locked #appMain { display: none; }
       html += '<div class="cal-dow' + (i === 0 ? " sun" : (i === 6 ? " sat" : "")) + '">' + d + '</div>';
     });
     for (var i = 0; i < firstDow; i++) html += '<span class="cal-cell blank" aria-hidden="true"></span>';
-    var mw = 0, mc = 0, md = 0;
-    // v18 — 관리자 캘린더에도 본인(신청자·담당 강사 포함) 입장 가능 수업이 있는 날짜 칸에 [🎥 수업입장] 버튼 (일관 적용)
-    var myActiveByDate = {};
-    (STATE.myBookings || []).forEach(function (b) {
-      if (!b || (b.status !== "requested" && b.status !== "confirmed")) return;
-      (myActiveByDate[b.slot_date] = myActiveByDate[b.slot_date] || []).push(b);
-    });
+    var mTotals = { live: 0, wait: 0, unended: 0, done: 0 };
     for (var d = 1; d <= daysInMonth; d++) {
       var ds = calDateStr(y, m, d);
-      var c = byDate[ds] || { wait: 0, conf: 0, done: 0 };
-      mw += c.wait; mc += c.conf; md += c.done;
-      var total = c.wait + c.conf + c.done;
+      var c = byDate[ds] || { live: 0, wait: 0, unended: 0, done: 0 };
+      mTotals.live += c.live; mTotals.wait += c.wait; mTotals.unended += c.unended; mTotals.done += c.done;
+      var total = c.live + c.wait + c.unended + c.done;
       var hol = holidayOf(ds);
-      var jPick = joinPickOf(myActiveByDate[ds] || []);
-      var jCnt = jPick ? joinWinCount(myActiveByDate[ds] || []) : 0;
-      var wPick = !jPick ? soonWaitPickOf(myActiveByDate[ds] || []) : null;
-      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.adminCalSelected ? " selected" : "") + (total ? " has-bk" : "") + (hol ? " holiday" : "") + (jPick ? " join-open" : (wPick ? " soon-wait" : ""));
+      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.adminCalSelected ? " selected" : "") + (total ? " has-bk" : "") + (hol ? " holiday" : "");
       var cntHtml = "";
       var ariaParts = [];
       if (hol) ariaParts.push("휴일 — " + holidayTitleOf(hol));
@@ -3949,15 +3954,11 @@ body.auth-locked #appMain { display: none; }
         cntHtml += '<span class="adm-cnt ' + bk.cls + '">' + bk.label + ' ' + c[bk.key] + '</span>';
         ariaParts.push(bk.label + " " + c[bk.key] + "건");
       });
-      if (jPick) ariaParts.push("지금 수업입장 가능" + (jCnt > 1 ? " " + jCnt + "건" : ""));
-      else if (wPick) ariaParts.push("수업대기");
       var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (ariaParts.length ? ", " + ariaParts.join(", ") : ", 수업 없음");
-      // v18 — 칸 전체는 div[role=button] (안쪽 [🎥 수업입장] 버튼과 중첩 button 불가)
       html += '<div class="' + cls + '" data-adm-cal-date="' + ds + '" role="button" tabindex="0"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.adminCalSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
         (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
-        (!jPick && !wPick && cntHtml ? '<span class="adm-cal-counts" aria-hidden="true">' + cntHtml + '</span>' : '') +
-        (jPick ? calJoinBtnHtml(jPick, jCnt) : (wPick ? calWaitFillHtml(wPick) : '')) +
+        (cntHtml ? '<span class="adm-cal-counts" aria-hidden="true">' + cntHtml + '</span>' : '') +
       '</div>';
     }
     html += '</div>';
@@ -3973,7 +3974,7 @@ body.auth-locked #appMain { display: none; }
       }
     }
     if (sum) {
-      sum.innerHTML = "이 달 대기 <b>" + mw + "</b> · 확정 <b>" + mc + "</b> · 종료 <b>" + md + "</b> · 오늘 <b>" + escapeHtml(fmtDateKst(today)) + "</b>";
+      sum.innerHTML = "이 달 진행 <b>" + mTotals.live + "</b> · 대기 <b>" + mTotals.wait + "</b> · 미종료 <b>" + mTotals.unended + "</b> · 종료 <b>" + mTotals.done + "</b> · 오늘 <b>" + escapeHtml(fmtDateKst(today)) + "</b>";
     }
   }
 
@@ -4081,6 +4082,7 @@ body.auth-locked #appMain { display: none; }
         var isClosed = (b.status === "canceled" || b.status === "rejected");
         var actions = "";
         if (b.status === "confirmed") {
+          if (Date.now() < t.opens) actions += '<span class="btn wait-btn" aria-disabled="true">⏳ 수업대기</span>';
           var notStartedYet = !b.zoom_meeting_id && !b.room_creator_id && !b.host_joined_at && !b.guest_joined_at;
           if (notStartedYet) {
             actions += '<button type="button" class="btn ghost" data-adm-assign="' + attr(b.id) + '" aria-haspopup="dialog" aria-controls="teacherModal">🔄 재승인(강사변경)</button>';
