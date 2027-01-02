@@ -1336,7 +1336,11 @@ body.auth-locked #appMain { display: none; }
   border: 1px solid var(--border-strong); background: var(--card); color: var(--text);
   font-size: 12.5px; font-weight: 800; line-height: 1.2; white-space: nowrap;
 }
-.ph-flow-step.is-join { border-color: #7FB082; background: var(--live-bg); color: var(--live-fg); }
+.ph-flow-step.is-req { border-color: var(--blue); background: var(--blue); color: #fff; }
+.ph-flow-step.is-join { border-color: #3F6E48; background: #3F6E48; color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .ph-flow-step.is-join { border-color: #86EFAC; background: #86EFAC; color: #102018; }
+}
 .ph-flow-arrow { display: inline-flex; align-items: center; color: var(--quiet); flex: 0 0 auto; }
 @media (max-width: 420px) {
   .ph-flow { gap: 4px; }
@@ -1431,7 +1435,7 @@ body.auth-locked #appMain { display: none; }
       <h2 class="ph-title">🗓️ 나의 강의실</h2>
       <p class="ph-sub">수업은 다음과 같이 진행됩니다.</p>
       <div class="ph-flow" aria-label="수업 진행 순서">
-        <span class="ph-flow-step"><b>+</b> 수업요청</span>
+        <span class="ph-flow-step is-req"><b>+</b> 수업요청</span>
         <span class="ph-flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="ph-flow-step is-join">🎥 수업입장</span>
         <span class="ph-flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
