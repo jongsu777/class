@@ -755,6 +755,25 @@ body.auth-locked #appMain { display: none; }
   .cal-join-btn:focus-visible { outline: 2px solid #93C5FD; }
   .cal-cell.join-open { border-color: #4ADE80; box-shadow: inset 0 0 0 1px rgb(74 222 128 / .35); }
 }
+/* 2027-01-02 — 캘린더 날짜 칸 [⏳ 대기] 표시 (수업 시작 30분 이내 ~ 입장 창 열리기 전 · 클릭 시 날짜 선택 유지) */
+.cal-cell.soon-wait { position: relative; overflow: hidden; border-color: #D99B26; box-shadow: inset 0 0 0 1px rgb(217 155 38 / .45); }
+.cal-wait-fill {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; border-radius: inherit;
+  background: #D97706; color: #fff; font-size: 13px; font-weight: 900; line-height: 1;
+  letter-spacing: -0.01em; white-space: nowrap;
+}
+.cal-wait-fill .cwb-mini { display: none; }
+@media (max-width: 640px) {
+  .cal-wait-fill { font-size: 11.5px; }
+  .cal-wait-fill .cwb-full { display: none; }
+  .cal-wait-fill .cwb-mini { display: inline; }
+}
+@media (prefers-color-scheme: dark) {
+  .cal-wait-fill { background: #FBBF24; color: #241902; }
+  .cal-cell.soon-wait { border-color: #FBBF24; box-shadow: inset 0 0 0 1px rgb(251 191 36 / .4); }
+}
 .cal-class {
   display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font-size: 8.5px; font-weight: 800; color: var(--info-fg); line-height: 1.25;
@@ -3544,6 +3563,27 @@ body.auth-locked #appMain { display: none; }
   function joinWinCount(dayList) {
     return (dayList || []).filter(function (b) { return joinableNow(b); }).length;
   }
+  // 2027-01-02 — 시작 30분 이내 ~ 입장 창 열리기 전(확정 수업) 가장 빠른 건
+  function soonWaitPickOf(dayList) {
+    var now = Date.now(), picked = null;
+    (dayList || []).forEach(function (b) {
+      if (!b || b.status !== "confirmed") return;
+      var t = bookingTimes(b);
+      if (now >= (t.start - 30 * 60 * 1000) && now < t.opens) {
+        if (!picked || sortByStartAsc(b, picked) < 0) picked = b;
+      }
+    });
+    return picked;
+  }
+  function calWaitFillHtml(b) {
+    if (!b) return "";
+    var t = bookingTimes(b);
+    var tip = "⏳ 곧 시작 — " + classTitleOf(b) + " (" + hmOf(t.start) + "~" + hmOf(t.end) + ")";
+    return '<span class="cal-wait-fill" title="' + attr(tip) + '" aria-hidden="true">' +
+      '<span class="cwb-full">⏳ 대기</span>' +
+      '<span class="cwb-mini">대기</span>' +
+    '</span>';
+  }
   function calJoinBtnHtml(b, count) {
     if (!b) return "";
     var t = bookingTimes(b);
@@ -3593,17 +3633,19 @@ body.auth-locked #appMain { display: none; }
       var joinPick = joinPickOf(dayList);
       var joinCnt = joinPick ? joinWinCount(dayList) : 0;
       var joinable = !!joinPick;
+      var waitPick = !joinable ? soonWaitPickOf(dayList) : null;
+      var soonWait = !!waitPick;
       var hol = holidayOf(ds);
-      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.calSelected ? " selected" : "") + (dayList.length ? " has-bk" : "") + (hol ? " holiday" : "") + (joinable ? " join-open" : "");
+      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.calSelected ? " selected" : "") + (dayList.length ? " has-bk" : "") + (hol ? " holiday" : "") + (joinable ? " join-open" : (soonWait ? " soon-wait" : ""));
       var firstB = dayList.length ? dayList.slice().sort(sortByStartAsc)[0] : null;
       var firstTitle = firstB ? classTitleOf(firstB) : "";
-      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (hol ? ", 휴일 — " + holidayTitleOf(hol) : "") + (dayList.length ? ", 수업 " + dayList.length + "개 — " + dayList.map(classTitleOf).join(", ") : ", 수업 없음") + (joinable ? ", 지금 입장 가능" + (joinCnt > 1 ? " " + joinCnt + "건" : "") : "");
+      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (hol ? ", 휴일 — " + holidayTitleOf(hol) : "") + (dayList.length ? ", 수업 " + dayList.length + "개 — " + dayList.map(classTitleOf).join(", ") : ", 수업 없음") + (joinable ? ", 지금 입장 가능" + (joinCnt > 1 ? " " + joinCnt + "건" : "") : (soonWait ? ", 30분 이내 시작 대기" : ""));
       // v18 — 칸 전체는 div[role=button] (안쪽 [🎥 입장] 버튼과 중첩 button 불가 → 날짜 선택은 위임 클릭/키보드로 처리)
       html += '<div class="' + cls + '" data-cal-date="' + ds + '" role="button" tabindex="0"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.calSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
         (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
-        (!joinPick && !hol && dayList.length ? '<span class="cal-badge" aria-hidden="true">' + dayList.length + '</span>' : '') +
-        (joinPick ? calJoinBtnHtml(joinPick, joinCnt) : '') +
+        (!joinPick && !waitPick && !hol && dayList.length ? '<span class="cal-badge" aria-hidden="true">' + dayList.length + '</span>' : '') +
+        (joinPick ? calJoinBtnHtml(joinPick, joinCnt) : (waitPick ? calWaitFillHtml(waitPick) : '')) +
       '</div>';
     }
     html += '</div>';
