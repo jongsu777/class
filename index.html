@@ -729,6 +729,30 @@ body.auth-locked #appMain { display: none; }
   display: inline-flex; align-items: center; padding: 0 5px; border-radius: 999px;
   background: var(--live-bg); color: var(--live-fg); font-size: 9px; font-weight: 800; line-height: 1.5; white-space: nowrap;
 }
+/* v18 — 캘린더 날짜 칸 안 [🎥 입장] 버튼 (PC: 🎥 입장 · 모바일 ≤640px: 🎥) */
+.cal-join-btn {
+  appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  max-width: 100%; min-width: 0; margin: 1px 0 0; padding: 1px 6px; border: 0; border-radius: 999px;
+  background: #3F6E48; color: #fff; font: inherit; font-size: 9px; font-weight: 800; line-height: 1.55;
+  letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 3px rgb(47 107 60 / .28);
+}
+.cal-join-btn:hover { background: #33603D; }
+.cal-join-btn:active { transform: translateY(1px); }
+.cal-join-btn:focus-visible { outline: 2px solid #A8553D; outline-offset: 1px; }
+.cal-join-btn .cjb-mini { display: none; }
+.cal-cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.cal-cell.join-open { border-color: #7FB082; box-shadow: inset 0 0 0 1px rgb(127 176 130 / .45); }
+@media (max-width: 640px) {
+  .cal-join-btn { padding: 0 3px; font-size: 10px; line-height: 1.45; }
+  .cal-join-btn .cjb-full { display: none; }
+  .cal-join-btn .cjb-mini { display: inline; }
+}
+@media (prefers-color-scheme: dark) {
+  .cal-join-btn { background: #86EFAC; color: #102018; box-shadow: 0 1px 3px rgb(0 0 0 / .35); }
+  .cal-join-btn:hover { background: #A7F3C0; }
+  .cal-join-btn:focus-visible { outline: 2px solid #93C5FD; }
+  .cal-cell.join-open { border-color: #4ADE80; box-shadow: inset 0 0 0 1px rgb(74 222 128 / .35); }
+}
 .cal-class {
   display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font-size: 8.5px; font-weight: 800; color: var(--info-fg); line-height: 1.25;
@@ -1358,6 +1382,7 @@ body.auth-locked #appMain { display: none; }
   .cal-cell:hover { background: rgb(255 252 246 / .95); }
   .cal-cell.today { border-color: #E0A28A; color: #A8553D; box-shadow: inset 0 0 0 1px rgb(224 162 138 / .55); }
   .cal-cell.selected { background: #FAE9DD; border-color: #A8553D; box-shadow: inset 0 0 0 1px rgb(168 85 61 / .35), 0 3px 10px rgb(160 100 70 / .16); }
+  .cal-cell.join-open, .cal-cell.today.join-open, .cal-cell.selected.join-open { border-color: #7FB082; box-shadow: inset 0 0 0 1px rgb(127 176 130 / .55); }
   /* 수업 카드 — 반투명 종이 + 좌측 4px 상태 바(입장 가능 세이지 · 확정 코랄 · 대기 버터) */
   .bk-card { background: var(--card-soft); border-left-color: #DFC9AF; }
   .bk-card.st-requested { border-left-color: #EBC97C; }
@@ -3500,6 +3525,31 @@ body.auth-locked #appMain { display: none; }
     var now = Date.now();
     return now >= t.opens && now <= t.end;
   }
+  // v18 — 날짜 칸 [🎥 입장] 버튼용: 같은 날짜에서 지금 입장 가능한 수업 중 가장 빠른 1건 선택 (조건은 joinableNow/doJoin 과 100% 동일)
+  function joinPickOf(dayList) {
+    var picked = null;
+    (dayList || []).forEach(function (b) {
+      if (!joinableNow(b)) return;
+      if (!picked || sortByStartAsc(b, picked) < 0) picked = b;
+    });
+    return picked;
+  }
+  function joinWinCount(dayList) {
+    return (dayList || []).filter(function (b) { return joinableNow(b); }).length;
+  }
+  function calJoinBtnHtml(b, count) {
+    if (!b) return "";
+    var t = bookingTimes(b);
+    var title = classTitleOf(b);
+    var tip = "🎥 지금 입장 — " + title + " (" + hmOf(t.start) + "~" + hmOf(t.end) + ")";
+    if (count > 1) tip += " · 입장 가능 " + count + "건 중 가장 빠른 수업 (나머지는 날짜를 눌러 아래 목록에서 확인)";
+    return '<button type="button" class="cal-join-btn" data-cal-join="' + attr(b.id) + '"' +
+      ' aria-label="' + attr("수업 입장 — " + title + " " + hmOf(t.start) + "~" + hmOf(t.end)) + '"' +
+      ' title="' + attr(tip) + '">' +
+      '<span class="cjb-full" aria-hidden="true">🎥 입장</span>' +
+      '<span class="cjb-mini" aria-hidden="true">🎥</span>' +
+    '</button>';
+  }
   function ensureCalState() {
     var today = todayKstStr();
     if (!STATE.calSelected || !/^\d{4}-\d{2}-\d{2}$/.test(STATE.calSelected)) STATE.calSelected = today;
@@ -3533,19 +3583,22 @@ body.auth-locked #appMain { display: none; }
     for (var d = 1; d <= daysInMonth; d++) {
       var ds = calDateStr(y, m, d);
       var dayList = byDate[ds] || [];
-      var joinable = dayList.some(function (b) { return joinableNow(b); });
+      var joinPick = joinPickOf(dayList);
+      var joinCnt = joinPick ? joinWinCount(dayList) : 0;
+      var joinable = !!joinPick;
       var hol = holidayOf(ds);
-      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.calSelected ? " selected" : "") + (dayList.length ? " has-bk" : "") + (hol ? " holiday" : "");
+      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.calSelected ? " selected" : "") + (dayList.length ? " has-bk" : "") + (hol ? " holiday" : "") + (joinable ? " join-open" : "");
       var firstB = dayList.length ? dayList.slice().sort(sortByStartAsc)[0] : null;
       var firstTitle = firstB ? classTitleOf(firstB) : "";
-      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (hol ? ", 휴일 — " + holidayTitleOf(hol) : "") + (dayList.length ? ", 수업 " + dayList.length + "개 — " + dayList.map(classTitleOf).join(", ") : ", 수업 없음") + (joinable ? ", 지금 입장 가능" : "");
-      html += '<button type="button" class="' + cls + '" data-cal-date="' + ds + '"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.calSelected ? "true" : "false") + '">' +
+      var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (hol ? ", 휴일 — " + holidayTitleOf(hol) : "") + (dayList.length ? ", 수업 " + dayList.length + "개 — " + dayList.map(classTitleOf).join(", ") : ", 수업 없음") + (joinable ? ", 지금 입장 가능" + (joinCnt > 1 ? " " + joinCnt + "건" : "") : "");
+      // v18 — 칸 전체는 div[role=button] (안쪽 [🎥 입장] 버튼과 중첩 button 불가 → 날짜 선택은 위임 클릭/키보드로 처리)
+      html += '<div class="' + cls + '" data-cal-date="' + ds + '" role="button" tabindex="0"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.calSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
         (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
         (!hol && dayList.length ? '<span class="cal-badge" aria-hidden="true">' + dayList.length + '</span>' : '') +
         (firstTitle ? '<span class="cal-class">' + escapeHtml(firstTitle) + '</span>' : '') +
-        (joinable ? '<span class="cal-join">입장</span>' : '') +
-      '</button>';
+        (joinPick ? calJoinBtnHtml(joinPick, joinCnt) : '') +
+      '</div>';
     }
     html += '</div>';
     box.innerHTML = html;
@@ -3810,13 +3863,21 @@ body.auth-locked #appMain { display: none; }
     });
     for (var i = 0; i < firstDow; i++) html += '<span class="cal-cell blank" aria-hidden="true"></span>';
     var mw = 0, mc = 0, md = 0;
+    // v18 — 관리자 캘린더에도 본인(신청자·담당 선생님 포함) 입장 가능 수업이 있는 날짜 칸에 [🎥 입장] 버튼 (일관 적용)
+    var myActiveByDate = {};
+    (STATE.myBookings || []).forEach(function (b) {
+      if (!b || (b.status !== "requested" && b.status !== "confirmed")) return;
+      (myActiveByDate[b.slot_date] = myActiveByDate[b.slot_date] || []).push(b);
+    });
     for (var d = 1; d <= daysInMonth; d++) {
       var ds = calDateStr(y, m, d);
       var c = byDate[ds] || { wait: 0, conf: 0, done: 0 };
       mw += c.wait; mc += c.conf; md += c.done;
       var total = c.wait + c.conf + c.done;
       var hol = holidayOf(ds);
-      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.adminCalSelected ? " selected" : "") + (total ? " has-bk" : "") + (hol ? " holiday" : "");
+      var jPick = joinPickOf(myActiveByDate[ds] || []);
+      var jCnt = jPick ? joinWinCount(myActiveByDate[ds] || []) : 0;
+      var cls = "cal-cell" + (ds === today ? " today" : "") + (ds === STATE.adminCalSelected ? " selected" : "") + (total ? " has-bk" : "") + (hol ? " holiday" : "") + (jPick ? " join-open" : "");
       var cntHtml = "";
       var ariaParts = [];
       if (hol) ariaParts.push("휴일 — " + holidayTitleOf(hol));
@@ -3825,12 +3886,15 @@ body.auth-locked #appMain { display: none; }
         cntHtml += '<span class="adm-cnt ' + bk.cls + '">' + bk.label + ' ' + c[bk.key] + '</span>';
         ariaParts.push(bk.label + " " + c[bk.key] + "건");
       });
+      if (jPick) ariaParts.push("지금 입장 가능" + (jCnt > 1 ? " " + jCnt + "건" : ""));
       var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (ariaParts.length ? ", " + ariaParts.join(", ") : ", 수업 없음");
-      html += '<button type="button" class="' + cls + '" data-adm-cal-date="' + ds + '"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.adminCalSelected ? "true" : "false") + '">' +
+      // v18 — 칸 전체는 div[role=button] (안쪽 [🎥 입장] 버튼과 중첩 button 불가)
+      html += '<div class="' + cls + '" data-adm-cal-date="' + ds + '" role="button" tabindex="0"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.adminCalSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
         (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
         (cntHtml ? '<span class="adm-cal-counts" aria-hidden="true">' + cntHtml + '</span>' : '') +
-      '</button>';
+        (jPick ? calJoinBtnHtml(jPick, jCnt) : '') +
+      '</div>';
     }
     html += '</div>';
     box.innerHTML = html;
@@ -5447,7 +5511,7 @@ body.auth-locked #appMain { display: none; }
     (STATE.allBookings || []).forEach(function (x) { if (String(x.id) === String(id)) b = x; });
     if (!b) b = findAnyBookingById(id);
     var title = b ? classTitleOf(b) : "";
-    if (!window.confirm("이 수업을 관리자 승인 직후(수업 시작 전) 상태로 초기화하시겠습니까?\n(수업명: " + title + ")\n작성한 피드백과 종료 기록, 이전 Zoom 방 연결이 초기화됩니다.")) return;
+    if (!window.confirm("이 수업을 관리자 승인 직후(수업 시작 전) 상태로 초기화하시겠습니까?\n(수업명: " + title + ")\n작성한 피드백과 종료 상태가 초기화됩니다.\n(기존 Zoom 방 정보와 입장 기록은 그대로 보존됩니다.)")) return;
     return withBusy(btn, function () {
       return apiRpc("reset_class_booking", { p_booking_id: Number(id) }).then(function (r) {
         if (!r.ok) {
@@ -6280,6 +6344,13 @@ body.auth-locked #appMain { display: none; }
 
     // 나의 강의실: 월간 캘린더 (이전/다음 달, 오늘, 날짜 선택)
     $("mineCalendar").addEventListener("click", function (e) {
+      // v18 — 날짜 칸 안 [🎥 입장] 버튼: 날짜 선택이 아니라 기존 doJoin(enterRoom) 로직을 바로 실행 (stopPropagation)
+      var jb = e.target.closest("[data-cal-join]");
+      if (jb) {
+        e.stopPropagation();
+        doJoin(jb.getAttribute("data-cal-join"), jb);
+        return;
+      }
       var nav = e.target.closest("[data-cal-nav]");
       if (nav) {
         var d = Number(nav.getAttribute("data-cal-nav"));
@@ -6294,6 +6365,26 @@ body.auth-locked #appMain { display: none; }
         STATE.calMonth = calMonthOf(STATE.calSelected);
         renderMine();
       }
+    });
+    // v18 — 날짜 칸(div role=button) 키보드 선택(Enter/Space). 안쪽 [🎥 입장] 버튼은 네이티브 버튼이 직접 처리
+    $("mineCalendar").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      var cell = e.target.closest ? e.target.closest("[data-cal-date]") : null;
+      if (!cell || cell !== e.target) return;
+      e.preventDefault();
+      STATE.calSelected = cell.getAttribute("data-cal-date");
+      STATE.calMonth = calMonthOf(STATE.calSelected);
+      renderMine();
+    });
+    $("viewAdmin").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      var cell = e.target.closest ? e.target.closest("[data-adm-cal-date]") : null;
+      if (!cell || cell !== e.target) return;
+      e.preventDefault();
+      STATE.adminCalSelected = cell.getAttribute("data-adm-cal-date");
+      STATE.adminCalMonth = calMonthOf(STATE.adminCalSelected);
+      STATE.adminShowAll = false;
+      renderAdminBoard();
     });
 
     // 나의 강의실 액션 (위임)
@@ -6386,6 +6477,8 @@ body.auth-locked #appMain { display: none; }
     // 관리자: 매칭 승인/거절/종료 · [👨‍🏫 강사배정] 모달 열기
     $("viewAdmin").addEventListener("click", function (e) {
       var btn;
+      // v18 — 관리자 캘린더 날짜 칸 [🎥 입장] 버튼 (날짜 선택보다 먼저 처리 · stopPropagation)
+      if ((btn = e.target.closest("[data-cal-join]"))) { e.stopPropagation(); doJoin(btn.getAttribute("data-cal-join"), btn); return; }
       // v17 — 🏖️ 전체 휴일 관리: [휴일 해제]
       if ((btn = e.target.closest("[data-holiday-remove]"))) { removeAdminHoliday(btn.getAttribute("data-holiday-remove"), btn); return; }
       // v15 — 🗓️ 관리자 월간 캘린더: 이전/다음 달 · 오늘 · 날짜 선택 · [전체 보기] 토글
@@ -6672,6 +6765,12 @@ body.auth-locked #appMain { display: none; }
   }
 
   /* ================= 시작 ================= */
+  // v18 — 열려 있는 모달이 있으면 배경 자동 갱신을 캘린더 입장 버튼으로만 제한(모달 입력 포커스 방해 금지)
+  function anyModalOpen() {
+    var ms = document.querySelectorAll(".modal");
+    for (var i = 0; i < ms.length; i++) if (!ms[i].hidden) return true;
+    return false;
+  }
   function init() {
     bindEvents();
     consumeZoomQuery();
@@ -6679,8 +6778,15 @@ body.auth-locked #appMain { display: none; }
     initPWA();
     initAuth();
     recordVisit();
+    // v18 — 30초 자동 갱신: 수업 시작 10분 전/종료 시각 경계에서 새로고침 없이 캘린더 입장 버튼도 나타나고 사라진다.
+    //   모달이 열려 있으면 배경 목록을 다시 그리지 않고 캘린더(입장 버튼)만 가볍게 리렌더한다.
     setInterval(function () {
       if (document.body.classList.contains("auth-locked")) return;
+      if (anyModalOpen()) {
+        if (STATE.menu === "mine") renderMineCalendar();
+        if (STATE.menu === "admin" && isAdmin()) renderAdminCalendar();
+        return;
+      }
       if (STATE.menu === "admin" && isAdmin()) renderAdminBoard();
       if (STATE.menu === "monitor" && isAdmin()) renderMonitor();
       if (STATE.menu === "mine") renderMine();
