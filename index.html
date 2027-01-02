@@ -2914,8 +2914,8 @@ body.auth-locked #appMain { display: none; }
     if (dateStr === todayKstStr()) {
       var nowKst = new Date(Date.now() + 9 * 3600 * 1000);
       var nowMin = nowKst.getUTCHours() * 60 + nowKst.getUTCMinutes();
-      var start = Math.ceil((nowMin + 1) / step) * step;
-      if (start >= 24 * 60) start = 0;
+      var start = Math.floor(nowMin / step) * step;
+      if (start < 0) start = 0;
       for (var m = start; m < 24 * 60 && out.length < 6; m += step) out.push(hhmmOf(m));
     } else {
       var base = Math.floor((19 * 60) / step) * step;
