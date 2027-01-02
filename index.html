@@ -729,7 +729,7 @@ body.auth-locked #appMain { display: none; }
   display: inline-flex; align-items: center; padding: 0 5px; border-radius: 999px;
   background: var(--live-bg); color: var(--live-fg); font-size: 9px; font-weight: 800; line-height: 1.5; white-space: nowrap;
 }
-/* v18 — 캘린더 날짜 칸 안 [🎥 입장] 버튼 (입장 가능 시 날짜 숫자까지 덮어 박스 100% 버튼화 · 칸 크기 변화 0) */
+/* v18 — 캘린더 날짜 칸 안 [🎥 수업입장] 버튼 (입장 가능 시 날짜 숫자까지 덮어 박스 100% 버튼화 · 칸 크기 변화 0) */
 .cal-cell.join-open { position: relative; overflow: hidden; border-color: #7FB082; box-shadow: inset 0 0 0 1px rgb(127 176 130 / .45); }
 .cal-join-btn {
   appearance: none; -webkit-appearance: none; position: absolute; inset: 0; z-index: 2;
@@ -745,7 +745,7 @@ body.auth-locked #appMain { display: none; }
 .cal-join-btn .cjb-mini { display: none; }
 .cal-cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
 @media (max-width: 640px) {
-  .cal-join-btn { padding: 0 2px; font-size: 11.5px; font-weight: 900; line-height: 1; }
+  .cal-join-btn { padding: 0 1px; font-size: 10px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
   .cal-join-btn .cjb-full { display: none; }
   .cal-join-btn .cjb-mini { display: inline; }
 }
@@ -755,7 +755,7 @@ body.auth-locked #appMain { display: none; }
   .cal-join-btn:focus-visible { outline: 2px solid #93C5FD; }
   .cal-cell.join-open { border-color: #4ADE80; box-shadow: inset 0 0 0 1px rgb(74 222 128 / .35); }
 }
-/* 2027-01-02 — 캘린더 날짜 칸 [⏳ 대기] 표시 (수업 시작 30분 이내 ~ 입장 창 열리기 전 · 클릭 시 날짜 선택 유지) */
+/* 2027-01-02 — 캘린더 날짜 칸 [⏳ 수업대기] 표시 (수업 시작 30분 이내 ~ 입장 창 열리기 전 · 클릭 시 날짜 선택 유지) */
 .cal-cell.soon-wait { position: relative; overflow: hidden; border-color: #D99B26; box-shadow: inset 0 0 0 1px rgb(217 155 38 / .45); }
 .cal-wait-fill {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -766,7 +766,7 @@ body.auth-locked #appMain { display: none; }
 }
 .cal-wait-fill .cwb-mini { display: none; }
 @media (max-width: 640px) {
-  .cal-wait-fill { font-size: 11.5px; }
+  .cal-wait-fill { font-size: 10px; letter-spacing: -0.03em; }
   .cal-wait-fill .cwb-full { display: none; }
   .cal-wait-fill .cwb-mini { display: inline; }
 }
@@ -1612,7 +1612,7 @@ body.auth-locked #appMain { display: none; }
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>📊 수업관리자</b></nav>
       <h2 class="ph-title">📊 수업관리자 — 실시간 강의실 현황</h2>
-      <p class="ph-sub">오늘(KST) 진행 중인 여러 강의실을 한눈에 지켜보고, <b>학생은 입장했는데 강사가 아직 들어오지 않은 강의실</b>을 바로 찾아냅니다. 강의실은 <b>한 줄에 한 강의실</b>씩 가로로 길게 배열되어 <b>늦은 강의시간순</b>(같은 시간이면 우선순위순)으로 위에서 아래로 읽힙니다. 방이 열린 강의실은 각 줄 오른쪽 <b>[👀 참관]</b> 버튼으로 관리자가 <b>참관자</b>로 들어갈 수 있으며(강사·학생 입장 기록에는 남지 않음), 방이 아직 안 열렸거나 종료된 수업은 버튼이 <b>개설 전 · 종료됨</b>으로 비활성화됩니다. 입장 표시는 <b>[🎥 입장] 버튼 클릭 기록 기준</b>이며 실제 Zoom 접속 인원이 아닙니다. <b>실시간 Zoom 접속 인원·퇴장 시각은 Zoom 심사 후 Webhook 연동 예정</b>입니다.</p>
+      <p class="ph-sub">오늘(KST) 진행 중인 여러 강의실을 한눈에 지켜보고, <b>학생은 입장했는데 강사가 아직 들어오지 않은 강의실</b>을 바로 찾아냅니다. 강의실은 <b>한 줄에 한 강의실</b>씩 가로로 길게 배열되어 <b>늦은 강의시간순</b>(같은 시간이면 우선순위순)으로 위에서 아래로 읽힙니다. 방이 열린 강의실은 각 줄 오른쪽 <b>[👀 참관]</b> 버튼으로 관리자가 <b>참관자</b>로 들어갈 수 있으며(강사·학생 입장 기록에는 남지 않음), 방이 아직 안 열렸거나 종료된 수업은 버튼이 <b>개설 전 · 종료됨</b>으로 비활성화됩니다. 입장 표시는 <b>[🎥 수업입장] 버튼 클릭 기록 기준</b>이며 실제 Zoom 접속 인원이 아닙니다. <b>실시간 Zoom 접속 인원·퇴장 시각은 Zoom 심사 후 Webhook 연동 예정</b>입니다.</p>
     </section>
 
     <section class="panel" aria-label="실시간 강의실 현황">
@@ -1638,7 +1638,7 @@ body.auth-locked #appMain { display: none; }
     <section class="page-header ph-hero" aria-label="페이지 안내">
       <nav class="ph-crumbs" aria-label="현재 위치"><span>🏠 jskim.kr</span><span>›</span><b>🏫 Class</b><span>›</span><b>🛠️ 관리자</b></nav>
       <h2 class="ph-title">🛠️ 관리자 — 수업 승인 · 실시간 상태판 · 설정</h2>
-      <p class="ph-sub"><b>수업 요청</b>은 <b>담당 강사</b>를 고른 뒤 승인하며(방은 항상 강사 Zoom 계정으로 개설), 수업 상태(<b>⬜ 매칭 · 🟡 대기 · 🟢 수업 중 · 🔴 노쇼 의심 · ✅ 종료</b>)를 실시간으로 지켜봅니다. <b>자동 승인</b> 스위치를 켜면 수업 요청이 즉시 확정됩니다.</p>
+      <p class="ph-sub"><b>수업 요청</b>은 <b>담당 강사</b>를 고른 뒤 승인하며(방은 항상 강사 Zoom 계정으로 개설), 수업 상태(<b>⬜ 매칭 · 🟡 수업대기 · 🟢 수업 중 · 🔴 노쇼 의심 · ✅ 종료</b>)를 실시간으로 지켜봅니다. <b>자동 승인</b> 스위치를 켜면 수업 요청이 즉시 확정됩니다.</p>
     </section>
 
     <div class="notice n-info dev-link-bar" id="devMemberLinkBar">👤 회원 승인 · 보드 권한 · 강사/학생 역할 변경은 <a href="https://dev.jskim.kr/" target="_blank" rel="noopener">dev.jskim.kr ↗</a> 에서 통합 관리합니다.</div>
@@ -1833,7 +1833,7 @@ body.auth-locked #appMain { display: none; }
     <div class="notice n-warn" id="joinNotice" role="status" hidden></div>
     <ol class="join-flow" id="joinFlow" aria-label="입장 흐름 안내" hidden>
       <li>강의실은 <b>담당 강사의 Zoom 계정</b>으로 열립니다. (학생이 먼저 입장해도 강사 계정으로 개설)</li>
-      <li>학생은 Zoom 가입·연결 없이 <b>[🎥 입장]</b>만 누르면 같은 방으로 합류합니다.</li>
+      <li>학생은 Zoom 가입·연결 없이 <b>[🎥 수업입장]</b>만 누르면 같은 방으로 합류합니다.</li>
       <li>입장 버튼은 약속 <b>시작 10분 전 ~ 수업 종료 시각</b>에만 열립니다.</li>
     </ol>
     <div class="field-hint" id="joinHint"></div>
@@ -3551,7 +3551,7 @@ body.auth-locked #appMain { display: none; }
     var now = Date.now();
     return now >= t.opens && now <= t.end;
   }
-  // v18 — 날짜 칸 [🎥 입장] 버튼용: 같은 날짜에서 지금 입장 가능한 수업 중 가장 빠른 1건 선택 (조건은 joinableNow/doJoin 과 100% 동일)
+  // v18 — 날짜 칸 [🎥 수업입장] 버튼용: 같은 날짜에서 지금 입장 가능한 수업 중 가장 빠른 1건 선택 (조건은 joinableNow/doJoin 과 100% 동일)
   function joinPickOf(dayList) {
     var picked = null;
     (dayList || []).forEach(function (b) {
@@ -3580,8 +3580,8 @@ body.auth-locked #appMain { display: none; }
     var t = bookingTimes(b);
     var tip = "⏳ 곧 시작 — " + classTitleOf(b) + " (" + hmOf(t.start) + "~" + hmOf(t.end) + ")";
     return '<span class="cal-wait-fill" title="' + attr(tip) + '" aria-hidden="true">' +
-      '<span class="cwb-full">⏳ 대기</span>' +
-      '<span class="cwb-mini">대기</span>' +
+      '<span class="cwb-full">⏳ 수업대기</span>' +
+      '<span class="cwb-mini">수업대기</span>' +
     '</span>';
   }
   function calJoinBtnHtml(b, count) {
@@ -3593,8 +3593,8 @@ body.auth-locked #appMain { display: none; }
     return '<button type="button" class="cal-join-btn" data-cal-join="' + attr(b.id) + '"' +
       ' aria-label="' + attr("수업 입장 — " + title + " " + hmOf(t.start) + "~" + hmOf(t.end)) + '"' +
       ' title="' + attr(tip) + '">' +
-      '<span class="cjb-full" aria-hidden="true">🎥 입장</span>' +
-      '<span class="cjb-mini" aria-hidden="true">입장</span>' +
+      '<span class="cjb-full" aria-hidden="true">🎥 수업입장</span>' +
+      '<span class="cjb-mini" aria-hidden="true">수업입장</span>' +
     '</button>';
   }
   function ensureCalState() {
@@ -3640,7 +3640,7 @@ body.auth-locked #appMain { display: none; }
       var firstB = dayList.length ? dayList.slice().sort(sortByStartAsc)[0] : null;
       var firstTitle = firstB ? classTitleOf(firstB) : "";
       var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (hol ? ", 휴일 — " + holidayTitleOf(hol) : "") + (dayList.length ? ", 수업 " + dayList.length + "개 — " + dayList.map(classTitleOf).join(", ") : ", 수업 없음") + (joinable ? ", 지금 입장 가능" + (joinCnt > 1 ? " " + joinCnt + "건" : "") : (soonWait ? ", 30분 이내 시작 대기" : ""));
-      // v18 — 칸 전체는 div[role=button] (안쪽 [🎥 입장] 버튼과 중첩 button 불가 → 날짜 선택은 위임 클릭/키보드로 처리)
+      // v18 — 칸 전체는 div[role=button] (안쪽 [🎥 수업입장] 버튼과 중첩 button 불가 → 날짜 선택은 위임 클릭/키보드로 처리)
       html += '<div class="' + cls + '" data-cal-date="' + ds + '" role="button" tabindex="0"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.calSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
         (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
@@ -3713,7 +3713,7 @@ body.auth-locked #appMain { display: none; }
     var canJoin = joinableNow(b);
     var joinHint = "";
     if (b.status === "confirmed" && !b.ended_at && !canJoin) {
-      if (now < t.opens) joinHint = "🎥 입장은 시작 " + s.join_open_before_min + "분 전 열림 (" + hmOf(t.opens) + ")";
+      if (now < t.opens) joinHint = "🎥 수업입장은 시작 " + s.join_open_before_min + "분 전 열림 (" + hmOf(t.opens) + ")";
       else joinHint = "⏳ 수업 시간이 종료되었습니다 (" + hmOf(t.end) + " 종료)";
     }
     var actions = "";
@@ -3725,9 +3725,9 @@ body.auth-locked #appMain { display: none; }
       }
       actions += '<button type="button" class="btn danger" data-bk-cancel="' + attr(b.id) + '">요청 취소</button>';
     } else if (b.status === "confirmed") {
-      // [🎥 입장] 버튼은 입장 창(수업 시작 N분 전 ~ 수업 종료 시각) 안에서만 렌더한다.
+      // [🎥 수업입장] 버튼은 입장 창(수업 시작 N분 전 ~ 수업 종료 시각) 안에서만 렌더한다.
       // 그 전에는 버튼 자체를 숨기고 "시작 10분 전 열림" 안내만, 종료 시각이 지나면 버튼을 숨기고 종료 안내만 보여 준다.
-      if (canJoin) actions += '<button type="button" class="btn primary" data-bk-join="' + attr(b.id) + '">🎥 입장</button>';
+      if (canJoin) actions += '<button type="button" class="btn primary" data-bk-join="' + attr(b.id) + '">🎥 수업입장</button>';
       // v9 — [✅ 수업종료] 는 담당 강사 본인에게만 노출한다(학생·일반 회원에게는 절대 미노출 · DB RPC 에서도 teacher_only 로 차단).
       // 2027-01-02 — 아직 도래하지 않은 수업(입장 창 열리기 전: now < t.opens)은 [⏳ 수업대기] 로 표시한다.
       if (isAssignedTeacher(b)) {
@@ -3762,7 +3762,7 @@ body.auth-locked #appMain { display: none; }
           : otherLabel + ': <b>' + escapeHtml(profileName(otherId)) + '</b> · ' + dur + '분 수업') +
           (b.teacher_id ? ' · 👨‍🏫 담당 강사: <b>' + escapeHtml(teacherName(b.teacher_id)) + '</b>' : '') + '</div>' +
         (b.memo && b.memo !== title ? '<div class="bk-memo">📝 ' + escapeHtml(b.memo) + '</div>' : '') +
-        (b.status === "confirmed" ? '<div class="bk-window">🎥 입장 가능: ' + hmOf(t.opens) + ' ~ ' + hmOf(t.end) + ' (시작 ' + s.join_open_before_min + '분 전 ~ 수업 종료 시각 · 그 전에는 입장 버튼이 보이지 않습니다)</div>' : '') +
+        (b.status === "confirmed" ? '<div class="bk-window">🎥 수업입장 가능: ' + hmOf(t.opens) + ' ~ ' + hmOf(t.end) + ' (시작 ' + s.join_open_before_min + '분 전 ~ 수업 종료 시각 · 그 전에는 입장 버튼이 보이지 않습니다)</div>' : '') +
         times +
         (actions ? '<div class="bk-actions">' + actions + '</div>' : '') +
       '</div>'
@@ -3915,7 +3915,7 @@ body.auth-locked #appMain { display: none; }
     });
     for (var i = 0; i < firstDow; i++) html += '<span class="cal-cell blank" aria-hidden="true"></span>';
     var mw = 0, mc = 0, md = 0;
-    // v18 — 관리자 캘린더에도 본인(신청자·담당 강사 포함) 입장 가능 수업이 있는 날짜 칸에 [🎥 입장] 버튼 (일관 적용)
+    // v18 — 관리자 캘린더에도 본인(신청자·담당 강사 포함) 입장 가능 수업이 있는 날짜 칸에 [🎥 수업입장] 버튼 (일관 적용)
     var myActiveByDate = {};
     (STATE.myBookings || []).forEach(function (b) {
       if (!b || (b.status !== "requested" && b.status !== "confirmed")) return;
@@ -3940,7 +3940,7 @@ body.auth-locked #appMain { display: none; }
       });
       if (jPick) ariaParts.push("지금 입장 가능" + (jCnt > 1 ? " " + jCnt + "건" : ""));
       var aria = m + "월 " + d + "일" + (ds === today ? " (오늘)" : "") + (ariaParts.length ? ", " + ariaParts.join(", ") : ", 수업 없음");
-      // v18 — 칸 전체는 div[role=button] (안쪽 [🎥 입장] 버튼과 중첩 button 불가)
+      // v18 — 칸 전체는 div[role=button] (안쪽 [🎥 수업입장] 버튼과 중첩 button 불가)
       html += '<div class="' + cls + '" data-adm-cal-date="' + ds + '" role="button" tabindex="0"' + (hol ? ' data-holiday-date="' + attr(hol.holiday_date) + '" title="🏖️ 휴일 — ' + attr(holidayTitleOf(hol)) + '"' : '') + ' aria-label="' + attr(aria) + '" aria-pressed="' + (ds === STATE.adminCalSelected ? "true" : "false") + '">' +
         '<span class="cal-num">' + d + '</span>' +
         (hol ? '<span class="cal-holiday">🏖️ ' + escapeHtml(holidayTitleOf(hol)) + '</span>' : '') +
@@ -3991,7 +3991,7 @@ body.auth-locked #appMain { display: none; }
     });
     chips.innerHTML =
       '<span class="stage-chip c-booked">⬜ 매칭 <b>' + counts.booked + '</b></span>' +
-      '<span class="stage-chip c-wait">🟡 대기 <b>' + counts.wait + '</b></span>' +
+      '<span class="stage-chip c-wait">🟡 수업대기 <b>' + counts.wait + '</b></span>' +
       '<span class="stage-chip c-live">🟢 수업 중 <b>' + counts.live + '</b></span>' +
       '<span class="stage-chip c-noshow">🔴 노쇼 의심 <b>' + counts.noshow + '</b></span>' +
       '<span class="stage-chip c-done">✅ 종료 <b>' + counts.done + '</b></span>' +
@@ -4792,7 +4792,7 @@ body.auth-locked #appMain { display: none; }
      · v13: 가로 와이드 행 리스트(한 줄에 한 강의실) + 각 줄 오른쪽 [👀 참관] 버튼(begin_class_room v13 observer).
      · 기존 class_bookings 컬럼(status·teacher_id·host/guest_id·room_created_at·zoom_meeting_id·
        host/guest_joined_at)과 기존 Realtime 채널만 사용한다. (v13 SQL: begin_class_room 에 observer 분기만 추가 · Zoom Webhook 미연동)
-     · 입장 인원은 [🎥 입장] 버튼 클릭 기록 기준이다. 실제 Zoom 접속 인원이 아니다.
+     · 입장 인원은 [🎥 수업입장] 버튼 클릭 기록 기준이다. 실제 Zoom 접속 인원이 아니다.
      · host_joined_at = 👨‍🏫 강사, guest_joined_at = 👨‍🎓 학생 (v11 716ad58 라벨 규약과 동일). */
   var MON_PRI = { student_wait: 1, noshow: 2, teacher_wait: 3, live: 4, upcoming: 5, done: 7 };
   var MON_LABEL = {
@@ -4895,12 +4895,12 @@ body.auth-locked #appMain { display: none; }
           (firstAt ? ' · ' + escapeHtml(fmtKst(firstAt)) : '') +
           (b.zoom_meeting_id ? '<br>Zoom ID: <span class="zoom-id">' + escapeHtml(b.zoom_meeting_id) + '</span>' : '') +
         '</div>'
-      : '<div class="mon-room">🏠 방: <b>개설 전</b> (아직 아무도 [🎥 입장]을 누르지 않음)</div>';
+      : '<div class="mon-room">🏠 방: <b>개설 전</b> (아직 아무도 [🎥 수업입장]을 누르지 않음)</div>';
     var hostCls = hostIn ? "mon-join" : ("mon-join miss" + (key === "student_wait" ? " amber" : (key === "noshow" ? " alert" : "")));
     var guestCls = guestIn ? "mon-join" : ("mon-join miss" + (key === "teacher_wait" ? " amber" : (key === "noshow" ? " alert" : "")));
     var alertHtml = "";
     if (key === "student_wait") {
-      alertHtml = '<div class="mon-alert">⚠️ 학생은 [🎥 입장]을 눌렀는데 담당 강사가 아직 미입장입니다.</div>';
+      alertHtml = '<div class="mon-alert">⚠️ 학생은 [🎥 수업입장]을 눌렀는데 담당 강사가 아직 미입장입니다.</div>';
     } else if (key === "noshow") {
       alertHtml = '<div class="mon-alert mon-alert-red">⚠️ 수업 시작 후 ' + noshowMin + '분이 지났습니다. ' +
         (hostIn && !guestIn ? "학생" : (!hostIn && !guestIn ? "양쪽 모두" : "")) + ' 미입장 상태입니다.</div>';
@@ -5884,7 +5884,7 @@ body.auth-locked #appMain { display: none; }
     return "입장에 실패했습니다. (HTTP " + status + ")";
   }
   /* ===== 강의실 입장 플러그인 슬롯 (v5: Edge Function class-enter-room) =====
-     [🎥 입장] 클릭 → POST class-enter-room { booking_id }
+     [🎥 수업입장] 클릭 → POST class-enter-room { booking_id }
        · state 'creating' → retry_after_ms(기본 1500ms) 간격으로 최대 8회 자동 재시도
        · state 'created' | 'existing' → start_url(방을 만든 본인) 또는 join_url 로 Zoom 열기
        · error zoom_not_connected / 409·412 → 모달에 [Zoom 계정 연결하기] 버튼 표시
@@ -5956,7 +5956,7 @@ body.auth-locked #appMain { display: none; }
     var msg = (res && res.message) || ERR_MAP.teacher_zoom_not_connected;
     $("joinNotice").textContent = msg;
     $("joinNotice").hidden = false;
-    $("joinHint").textContent = "강사가 Zoom 계정을 연결하면 같은 [🎥 입장] 버튼으로 바로 들어갈 수 있습니다. 잠시 후 다시 시도해 주세요.";
+    $("joinHint").textContent = "강사가 Zoom 계정을 연결하면 같은 [🎥 수업입장] 버튼으로 바로 들어갈 수 있습니다. 잠시 후 다시 시도해 주세요.";
     $("joinConnectBtn").hidden = true;
     $("joinModal").hidden = false;
   }
@@ -6399,7 +6399,7 @@ body.auth-locked #appMain { display: none; }
 
     // 나의 강의실: 월간 캘린더 (이전/다음 달, 오늘, 날짜 선택)
     $("mineCalendar").addEventListener("click", function (e) {
-      // v18 — 날짜 칸 안 [🎥 입장] 버튼: 날짜 선택이 아니라 기존 doJoin(enterRoom) 로직을 바로 실행 (stopPropagation)
+      // v18 — 날짜 칸 안 [🎥 수업입장] 버튼: 날짜 선택이 아니라 기존 doJoin(enterRoom) 로직을 바로 실행 (stopPropagation)
       var jb = e.target.closest("[data-cal-join]");
       if (jb) {
         e.stopPropagation();
@@ -6421,7 +6421,7 @@ body.auth-locked #appMain { display: none; }
         renderMine();
       }
     });
-    // v18 — 날짜 칸(div role=button) 키보드 선택(Enter/Space). 안쪽 [🎥 입장] 버튼은 네이티브 버튼이 직접 처리
+    // v18 — 날짜 칸(div role=button) 키보드 선택(Enter/Space). 안쪽 [🎥 수업입장] 버튼은 네이티브 버튼이 직접 처리
     $("mineCalendar").addEventListener("keydown", function (e) {
       if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
       var cell = e.target.closest ? e.target.closest("[data-cal-date]") : null;
@@ -6532,7 +6532,7 @@ body.auth-locked #appMain { display: none; }
     // 관리자: 매칭 승인/거절/종료 · [👨‍🏫 강사배정] 모달 열기
     $("viewAdmin").addEventListener("click", function (e) {
       var btn;
-      // v18 — 관리자 캘린더 날짜 칸 [🎥 입장] 버튼 (날짜 선택보다 먼저 처리 · stopPropagation)
+      // v18 — 관리자 캘린더 날짜 칸 [🎥 수업입장] 버튼 (날짜 선택보다 먼저 처리 · stopPropagation)
       if ((btn = e.target.closest("[data-cal-join]"))) { e.stopPropagation(); doJoin(btn.getAttribute("data-cal-join"), btn); return; }
       // v17 — 🏖️ 전체 휴일 관리: [휴일 해제]
       if ((btn = e.target.closest("[data-holiday-remove]"))) { removeAdminHoliday(btn.getAttribute("data-holiday-remove"), btn); return; }
