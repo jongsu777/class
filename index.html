@@ -730,16 +730,16 @@ body.auth-locked #appMain { display: none; }
   background: var(--live-bg); color: var(--live-fg); font-size: 9px; font-weight: 800; line-height: 1.5; white-space: nowrap;
 }
 /* v18 — 캘린더 날짜 칸 안 [🎥 수업입장] 버튼 (입장 가능 시 날짜 숫자까지 덮어 박스 100% 버튼화 · 칸 크기 변화 0) */
-.cal-cell.join-open { position: relative; overflow: hidden; border-color: #7FB082; box-shadow: inset 0 0 0 1px rgb(127 176 130 / .45); }
+.cal-cell.join-open { position: relative; overflow: hidden; border-color: #60A5FA; box-shadow: inset 0 0 0 1px rgb(37 99 235 / .4); }
 .cal-join-btn {
   appearance: none; -webkit-appearance: none; position: absolute; inset: 0; z-index: 2;
   display: flex; align-items: center; justify-content: center;
   width: 100%; height: 100%; max-width: 100%; min-width: 0; min-height: 0;
   margin: 0; padding: 2px; border: 0; border-radius: inherit;
-  background: #3F6E48; color: #fff; font: inherit; font-size: 13px; font-weight: 900; line-height: 1;
+  background: #2563EB; color: #fff; font: inherit; font-size: 13px; font-weight: 900; line-height: 1;
   letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; box-shadow: none;
 }
-.cal-join-btn:hover { background: #33603D; }
+.cal-join-btn:hover { background: #1D4ED8; }
 .cal-join-btn:active { filter: brightness(0.95); }
 .cal-join-btn:focus-visible { outline: 2px solid #A8553D; outline-offset: -2px; }
 .cal-join-btn .cjb-mini { display: none; }
@@ -750,10 +750,10 @@ body.auth-locked #appMain { display: none; }
   .cal-join-btn .cjb-mini { display: inline; }
 }
 @media (prefers-color-scheme: dark) {
-  .cal-join-btn { background: #86EFAC; color: #102018; box-shadow: 0 1px 3px rgb(0 0 0 / .35); }
-  .cal-join-btn:hover { background: #A7F3C0; }
+  .cal-join-btn { background: #60A5FA; color: #0B1B33; box-shadow: 0 1px 3px rgb(0 0 0 / .35); }
+  .cal-join-btn:hover { background: #93C5FD; }
   .cal-join-btn:focus-visible { outline: 2px solid #93C5FD; }
-  .cal-cell.join-open { border-color: #4ADE80; box-shadow: inset 0 0 0 1px rgb(74 222 128 / .35); }
+  .cal-cell.join-open { border-color: #60A5FA; box-shadow: inset 0 0 0 1px rgb(96 165 250 / .4); }
 }
 /* 2027-01-02 — 캘린더 날짜 칸 [⏳ 수업대기] 표시 (수업 시작 30분 이내 ~ 입장 창 열리기 전 · 클릭 시 날짜 선택 유지) */
 .cal-cell.soon-wait { position: relative; overflow: hidden; border-color: #D99B26; box-shadow: inset 0 0 0 1px rgb(217 155 38 / .45); }
@@ -1357,15 +1357,16 @@ body.auth-locked #appMain { display: none; }
 }
 .ph-flow-step.is-req { border-color: var(--blue); background: var(--blue); color: #fff; }
 .ph-flow-step.is-wait { border-color: #D97706; background: #D97706; color: #fff; }
-.ph-flow-step.is-join { border-color: #3F6E48; background: #3F6E48; color: #fff; }
-.ph-flow-step.is-result { border-color: #3B6D80; background: #3B6D80; color: #fff; }
-.btn.result-btn { border-color: #3B6D80; background: #3B6D80; color: #fff; }
-.btn.result-btn:hover { background: #2F5A6B; border-color: #2F5A6B; }
+.ph-flow-step.is-join, .btn.join-btn { border-color: #2563EB; background: #2563EB; color: #fff; }
+.btn.join-btn:hover { background: #1D4ED8; border-color: #1D4ED8; }
+.ph-flow-step.is-result, .btn.result-btn { border-color: #16A34A; background: #16A34A; color: #fff; }
+.btn.result-btn:hover { background: #15803D; border-color: #15803D; }
 @media (prefers-color-scheme: dark) {
   .ph-flow-step.is-wait { border-color: #FBBF24; background: #FBBF24; color: #241902; }
-  .ph-flow-step.is-join { border-color: #86EFAC; background: #86EFAC; color: #102018; }
-  .ph-flow-step.is-result, .btn.result-btn { border-color: #7DD3FC; background: #7DD3FC; color: #0E1F2A; }
-  .btn.result-btn:hover { background: #9CE0FD; border-color: #9CE0FD; }
+  .ph-flow-step.is-join, .btn.join-btn { border-color: #60A5FA; background: #60A5FA; color: #0B1B33; }
+  .btn.join-btn:hover { background: #93C5FD; border-color: #93C5FD; }
+  .ph-flow-step.is-result, .btn.result-btn { border-color: #4ADE80; background: #4ADE80; color: #0B2615; }
+  .btn.result-btn:hover { background: #86EFAC; border-color: #86EFAC; }
 }
 .ph-flow-arrow { display: inline-flex; align-items: center; color: var(--quiet); flex: 0 0 auto; }
 @media (max-width: 480px) {
@@ -3736,7 +3737,7 @@ body.auth-locked #appMain { display: none; }
     } else if (b.status === "confirmed") {
       // [🎥 수업입장] 버튼은 입장 창(수업 시작 N분 전 ~ 수업 종료 시각) 안에서만 렌더한다.
       // 그 전에는 버튼 자체를 숨기고 "시작 10분 전 열림" 안내만, 종료 시각이 지나면 버튼을 숨기고 종료 안내만 보여 준다.
-      if (canJoin) actions += '<button type="button" class="btn primary" data-bk-join="' + attr(b.id) + '">🎥 수업입장</button>';
+      if (canJoin) actions += '<button type="button" class="btn join-btn" data-bk-join="' + attr(b.id) + '">🎥 수업입장</button>';
       // v9 — [✅ 수업종료] 는 담당 강사 본인에게만 노출한다(학생·일반 회원에게는 절대 미노출 · DB RPC 에서도 teacher_only 로 차단).
       // 2027-01-02 — 아직 도래하지 않은 수업(입장 창 열리기 전: now < t.opens)은 [⏳ 수업대기] 로 표시한다.
       if (isAssignedTeacher(b)) {
